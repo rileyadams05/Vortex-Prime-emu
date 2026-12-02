@@ -47,10 +47,17 @@ jobs:
           TS=$(date +%s)
           sed -i "s/__BUILD_TS__/${TS}/g" docs/app-sw.js
 
+      - name: Stage site with Discord verification
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages-site/.well-known"
+          rsync -a --exclude='.*' docs/ "$RUNNER_TEMP/pages-site/"
+          cp docs/.well-known/discord "$RUNNER_TEMP/pages-site/.well-known/discord"
+
       - name: Upload Site
         uses: actions/upload-pages-artifact@v5
         with:
-          path: docs
+          path: ${{ runner.temp }}/pages-site
+          include-hidden-files: true
 
       - name: Deploy
         id: deployment
