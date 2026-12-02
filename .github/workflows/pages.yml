@@ -59,6 +59,9 @@ jobs:
           path: ${{ runner.temp }}/pages-site
           include-hidden-files: true
 
+      - name: Wait for Pages artifact registration
+        run: sleep 10
+
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
@@ -84,7 +87,7 @@ jobs:
           fi
           ZONE_ID=$(jq -er '.result[0].id' <<< "$ZONE_RESPONSE")
 
-          if ! PURGE_RESPONSE=$(curl --silent --show-error --retry 2 --retry-all-errors --connect-timeout 10 --max-time 30 "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/purge_cache" -X POST -H "Authorization: Bearer ${CF_API_TOKEN}" -H "Content-Type: application/json" --data '{"files":["https://vortex-prime-emu.com/","https://vortex-prime-emu.com/projects/","https://vortex-prime-emu.com/assets/js/fpkg-release.js","https://vortex-prime-emu.com/assets/css/fpkg-release.css","https://vortex-prime-emu.com/bgft/","https://vortex-prime-emu.com/bgft/sw.js","https://vortex-prime-emu.com/bgft/manifest.webmanifest","https://vortex-prime-emu.com/bgft/install-ec4925880740.html","https://vortex-prime-emu.com/app-sw.js?v=refresh2"]}'); then
+          if ! PURGE_RESPONSE=$(curl --silent --show-error --retry 2 --retry-all-errors --connect-timeout 10 --max-time 30 "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/purge_cache" -X POST -H "Authorization: Bearer ${CF_API_TOKEN}" -H "Content-Type: application/json" --data '{"files":["https://vortex-prime-emu.com/","https://vortex-prime-emu.com/projects/","https://vortex-prime-emu.com/assets/js/fpkg-release.js","https://vortex-prime-emu.com/assets/css/fpkg-release.css","https://vortex-prime-emu.com/bgft/","https://vortex-prime-emu.com/bgft/sw.js","https://vortex-prime-emu.com/bgft/manifest.webmanifest","https://vortex-prime-emu.com/bgft/install-ec4925880740.html","https://vortex-prime-emu.com/app-sw.js?v=refresh2","https://vortex-prime-emu.com/.well-known/discord"]}'); then
             echo "::error::Cloudflare cache purge request failed. Check that the token allows Cache Purge for vortex-prime-emu.com."
             exit 1
           fi
@@ -94,3 +97,17 @@ jobs:
             exit 1
           fi
           echo "Cloudflare cache purge succeeded."
+
+      - name: Verify public Discord domain response
+        if: ${{ !cancelled() && steps.deployment.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error --connect-timeout 10 --max-time 20 https://vortex-prime-emu.com/.well-known/discord -o "$RUNNER_TEMP/discord-verification" && cmp -s docs/.well-known/discord "$RUNNER_TEMP/discord-verification"; then
+              echo "Public HTTPS Discord verification response matches exactly."
+              exit 0
+            fi
+            if [[ "$attempt" != 12 ]]; then sleep 10; fi
+          done
+          echo "::error::Public Discord verification response did not match the deployed file."
+          exit 1
