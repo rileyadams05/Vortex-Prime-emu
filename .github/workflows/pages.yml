@@ -67,33 +67,36 @@ jobs:
         uses: actions/deploy-pages@v5
 
       - name: Purge Cloudflare Cache
+        # Pages deployment and public verification are authoritative. A stale
+        # Cloudflare token must not turn a successful deployment into a failure.
+        continue-on-error: true
         env:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         run: |
           set -euo pipefail
           if [[ -z "${CF_API_TOKEN:-}" ]]; then
-            echo "::error::The CF_API_TOKEN repository secret is missing."
+            echo "::warning::The CF_API_TOKEN repository secret is missing; skipping cache purge."
             exit 1
           fi
 
           if ! ZONE_RESPONSE=$(curl --silent --show-error --retry 2 --retry-all-errors --connect-timeout 10 --max-time 30 "https://api.cloudflare.com/client/v4/zones?name=vortex-prime-emu.com" -H "Authorization: Bearer ${CF_API_TOKEN}" -H "Content-Type: application/json"); then
-            echo "::error::Cloudflare zone lookup request failed. Check the token and network access."
+            echo "::warning::Cloudflare zone lookup failed; cache purge was skipped."
             exit 1
           fi
           if ! jq -e '.success == true and (.result | length > 0)' <<< "$ZONE_RESPONSE" >/dev/null; then
             jq -r '(.errors // [])[] | "Cloudflare error \(.code): \(.message)"' <<< "$ZONE_RESPONSE" || true
-            echo "::error::Cloudflare rejected the zone lookup. The token must allow Zone Read for vortex-prime-emu.com."
+            echo "::warning::Cloudflare rejected the zone lookup. Check that CF_API_TOKEN is valid and allows Zone Read for vortex-prime-emu.com."
             exit 1
           fi
           ZONE_ID=$(jq -er '.result[0].id' <<< "$ZONE_RESPONSE")
 
           if ! PURGE_RESPONSE=$(curl --silent --show-error --retry 2 --retry-all-errors --connect-timeout 10 --max-time 30 "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/purge_cache" -X POST -H "Authorization: Bearer ${CF_API_TOKEN}" -H "Content-Type: application/json" --data '{"files":["https://vortex-prime-emu.com/","https://vortex-prime-emu.com/projects/","https://vortex-prime-emu.com/assets/js/fpkg-release.js","https://vortex-prime-emu.com/assets/css/fpkg-release.css","https://vortex-prime-emu.com/bgft/","https://vortex-prime-emu.com/bgft/sw.js","https://vortex-prime-emu.com/bgft/manifest.webmanifest","https://vortex-prime-emu.com/bgft/install-ec4925880740.html","https://vortex-prime-emu.com/app-sw.js?v=refresh2","https://vortex-prime-emu.com/.well-known/discord"]}'); then
-            echo "::error::Cloudflare cache purge request failed. Check that the token allows Cache Purge for vortex-prime-emu.com."
+            echo "::warning::Cloudflare cache purge request failed. Check the token and network access."
             exit 1
           fi
           if ! jq -e '.success == true' <<< "$PURGE_RESPONSE" >/dev/null; then
             jq -r '(.errors // [])[] | "Cloudflare error \(.code): \(.message)"' <<< "$PURGE_RESPONSE" || true
-            echo "::error::Cloudflare rejected the cache purge. The token must allow Cache Purge for vortex-prime-emu.com."
+            echo "::warning::Cloudflare rejected the cache purge. Check that CF_API_TOKEN allows Cache Purge for vortex-prime-emu.com."
             exit 1
           fi
           echo "Cloudflare cache purge succeeded."
