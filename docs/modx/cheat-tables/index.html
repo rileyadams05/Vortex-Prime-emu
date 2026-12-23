@@ -8,37 +8,36 @@
   <style>
     :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#09090b;color:#fafafa;--surface:#18181b;--border:#3f3f46;--muted:#a1a1aa;--green:#34d399;--blue:#93c5fd}
     *{box-sizing:border-box}body{margin:0;min-height:100vh}nav{min-height:76px;display:flex;justify-content:center;align-items:center;padding:12px;border-bottom:1px solid var(--border)}.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.nav a{min-height:44px;display:inline-flex;align-items:center;padding:10px 14px;border-radius:8px;color:var(--muted);text-decoration:none}.nav a:hover,.nav a.active{background:#27272a;color:var(--green)}
-    main{width:min(980px,100%);margin:auto;padding:52px 24px 72px}h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 14px;letter-spacing:-.035em}h2{font-size:1.3rem;margin:0 0 8px}p{color:#cbd5e1;line-height:1.7}.intro{max-width:750px;margin:0 0 30px}.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}.category-button{appearance:none;min-height:64px;padding:16px;text-align:left;border:1px solid #52525b;border-radius:10px;background:#27272a;color:#fafafa;font:inherit;font-weight:650;cursor:pointer}.category-button:hover{border-color:#71717a;background:#303036}.category-button[aria-pressed="true"]{border-color:var(--green);background:#123326}.category-button:focus-visible,.action:focus-visible{outline:2px solid var(--green);outline-offset:2px}.panel{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:26px;margin:22px 0}.action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;padding:10px 16px;border:1px solid #15803d;border-radius:8px;background:#166534;color:#fff;font-weight:650;text-decoration:none}.action:hover{background:#15803d}footer{padding:24px;border-top:1px solid var(--border);color:var(--muted);text-align:center}a{color:var(--blue)}@media(max-width:650px){main{padding:36px 16px 54px}.category-grid{grid-template-columns:1fr}.panel{padding:20px 16px}}
+    main{width:min(980px,100%);margin:auto;padding:52px 24px 72px}h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 14px;letter-spacing:-.035em}h2{font-size:1.3rem;margin:0 0 8px}p{color:#cbd5e1;line-height:1.7}.intro{max-width:750px;margin:0 0 30px}.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}.category-button{appearance:none;min-height:64px;padding:16px;text-align:left;border:1px solid #52525b;border-radius:10px;background:#27272a;color:#fafafa;font:inherit;font-weight:650;cursor:pointer}.category-button:hover{border-color:#71717a;background:#303036}.category-button[aria-pressed="true"]{border-color:var(--green);background:#123326}.category-button:focus-visible{outline:2px solid var(--green);outline-offset:2px}.panel{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:26px;margin:22px 0}footer{padding:24px;border-top:1px solid var(--border);color:var(--muted);text-align:center}a{color:var(--blue)}@media(max-width:650px){main{padding:36px 16px 54px}.category-grid{grid-template-columns:1fr}.panel{padding:20px 16px}}
   </style>
 </head>
 <body>
   <nav aria-label="Main navigation"><div class="nav">
-    <a href="/" data-no-gate="true">Home</a><a href="/modx/cheat-tables/" class="active" aria-current="page" data-no-gate="true">ModX Cheat Tables</a><a href="/modx/" data-no-gate="true">Upload</a>
+    <a href="/" data-no-gate="true">Home</a><a href="/modx/cheat-tables/" class="active" aria-current="page" data-no-gate="true">ModX Cheat Tables</a>
     <a href="https://github.com/rileyadams05/Vortex-Prime-emu/wiki" target="_blank" rel="noopener noreferrer" data-no-gate="true">Docs</a><a href="/help/" data-no-gate="true">Help</a>
   </div></nav>
   <main>
     <h1>ModX Cheat Tables</h1>
-    <p class="intro">Choose the platform or port type to explore. Community contributions are submitted separately through Upload.</p>
+    <p class="intro">Explore Riley’s ModX cheats and mods by platform or port type.</p>
     <div class="category-grid" role="group" aria-label="ModX cheat table categories">
       <button class="category-button" type="button" data-category="official_pc_port" aria-pressed="true" aria-controls="categoryDetails">Official PC port</button>
       <button class="category-button" type="button" data-category="unofficial_pc_port" aria-pressed="false" aria-controls="categoryDetails">Unofficial PC port</button>
       <button class="category-button" type="button" data-category="nxe" aria-pressed="false" aria-controls="categoryDetails">NXE · Xbox Developer Mode</button>
-      <button class="category-button" type="button" data-category="ps5" aria-pressed="false" aria-controls="categoryDetails">PS5 cheats / mods</button>
+      <button class="category-button" type="button" data-category="ps5" aria-pressed="false" aria-controls="categoryDetails">Jailbroken PS5</button>
     </div>
     <section id="categoryDetails" class="panel" aria-live="polite" aria-labelledby="categoryTitle">
       <h2 id="categoryTitle">Official PC port</h2>
-      <p id="categoryDescription">Cheat tables for games with an official PC release.</p>
-      <a id="categoryUpload" class="action" href="/modx/?category=official_pc_port" data-no-gate="true">Upload a contribution</a>
+      <p id="categoryDescription">Riley’s ModX cheats for games with an official PC release.</p>
     </section>
   </main>
   <footer>ModX Cheat Tables · Vortex Prime EMU</footer>
   <script>
     (() => {
       const categories = {
-        official_pc_port: { title: 'Official PC port', description: 'Cheat tables for games with an official PC release.' },
-        unofficial_pc_port: { title: 'Unofficial PC port', description: 'Cheat tables for community-made PC ports.' },
-        nxe: { title: 'NXE · Xbox Developer Mode', description: 'Cheats for games supported through the NXE Xbox Developer Mode project.' },
-        ps5: { title: 'PS5 cheats / mods', description: 'Cheats and mods for supported PlayStation 5 game versions.' },
+        official_pc_port: { title: 'Official PC port', description: 'Riley’s ModX cheats for games with an official PC release.' },
+        unofficial_pc_port: { title: 'Unofficial PC port', description: 'Riley’s ModX cheats for unofficial PC ports.' },
+        nxe: { title: 'NXE · Xbox Developer Mode', description: 'Riley’s cheats for games supported through the NXE Xbox Developer Mode project.' },
+        ps5: { title: 'Jailbroken PS5', description: 'Riley’s cheats and mods for jailbroken PlayStation 5 consoles.' },
       };
       const buttons = [...document.querySelectorAll('.category-button')];
       const selectCategory = (key) => {
@@ -46,7 +45,6 @@
         buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.category === key)));
         document.getElementById('categoryTitle').textContent = categories[key].title;
         document.getElementById('categoryDescription').textContent = categories[key].description;
-        document.getElementById('categoryUpload').href = `/modx/?category=${encodeURIComponent(key)}`;
       };
       buttons.forEach((button) => button.addEventListener('click', () => selectCategory(button.dataset.category)));
     })();

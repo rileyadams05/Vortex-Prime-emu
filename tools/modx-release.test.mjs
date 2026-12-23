@@ -91,6 +91,8 @@ test('homepage gives Upload and ModX Cheat Tables separate buttons', () => {
   assert.ok(modxPage.includes('<h1>Upload to ModX</h1>'));
   assert.ok(cheatTablesPage.includes('<h1>ModX Cheat Tables</h1>'));
   assert.match(cheatTablesPage, /data-category="official_pc_port"[\s\S]*data-category="unofficial_pc_port"[\s\S]*data-category="nxe"[\s\S]*data-category="ps5"/);
+  assert.match(cheatTablesPage, />Jailbroken PS5<\/button>/);
+  assert.doesNotMatch(cheatTablesPage, /Upload a contribution|href="\/modx\/\?category=/);
   assert.match(modxPage, /<a href="\/"[^>]*>Home<\/a>/);
   assert.match(modxPage, /<a href="\/help\/"[^>]*>Help<\/a>/);
 });
