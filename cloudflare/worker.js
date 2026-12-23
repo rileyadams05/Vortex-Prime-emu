@@ -80,11 +80,11 @@ export default {
         return json({ ok: false, message: 'Website sign-in and account APIs have been retired.' }, 410, allowedOrigin);
       }
 
-      if (path === 'api/modx/github/login') return handleModxGithubLogin(request, env);
-      if (path === 'api/modx/github/callback') return handleModxGithubCallback(request, env);
-      if (path === 'api/modx/github/session') return handleModxGithubSession(request, env, allowedOrigin);
-      if (path === 'api/modx/github/logout') return handleModxGithubLogout(request, env, allowedOrigin);
-      if (path === 'api/modx/contributions') return handleModxContributionRequest(request, env, allowedOrigin);
+      if (path === 'api/modx/github/login') return await handleModxGithubLogin(request, env);
+      if (path === 'api/modx/github/callback') return await handleModxGithubCallback(request, env);
+      if (path === 'api/modx/github/session') return await handleModxGithubSession(request, env, allowedOrigin);
+      if (path === 'api/modx/github/logout') return await handleModxGithubLogout(request, env, allowedOrigin);
+      if (path === 'api/modx/contributions') return await handleModxContributionRequest(request, env, allowedOrigin);
 
       if (path.startsWith('api/modx/')) {
         return json({ ok: false, message: 'ModX catalogue changes are submitted as GitHub pull requests.' }, 410, allowedOrigin);

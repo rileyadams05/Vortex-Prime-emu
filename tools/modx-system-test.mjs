@@ -12,6 +12,21 @@ const {
   parseModxMaintenanceMode,
 } = workerModule;
 
+const originalConsoleError = console.error;
+console.error = () => {};
+let unsignedContribution;
+try {
+  unsignedContribution = await workerModule.default.fetch(new Request('https://vortex-prime-emu.com/api/modx/contributions', {
+    method: 'POST',
+    headers: { Origin: 'https://vortex-prime-emu.com', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ category: 'ps5', gameName: 'Example Game' }),
+  }), {});
+} finally {
+  console.error = originalConsoleError;
+}
+assert.equal(unsignedContribution.status, 401);
+assert.match((await unsignedContribution.json()).message, /Sign in with GitHub/);
+
 const release = parseGithubReleaseUrl('https://github.com/Example-Owner/game-table/releases/tag/v1.2.0');
 assert.deepEqual(release, {
   provider: 'github',
