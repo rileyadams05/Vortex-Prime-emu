@@ -12,11 +12,12 @@
     main{width:min(980px,100%);margin:auto;padding:52px 24px 72px}h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 14px;letter-spacing:-.035em}h2{margin:0 0 8px;font-size:1.2rem}p{color:#cbd5e1;line-height:1.7}.intro{max-width:750px;margin:0 0 30px;color:#cbd5e1}
     .panel{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:26px;margin:22px 0}.auth-row,.panel-heading,.form-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.auth-row p{margin:4px 0 0;color:var(--muted)}
     .button{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid #52525b;border-radius:8px;background:#27272a;color:#fafafa;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}.button:hover{border-color:#71717a;background:#303036}.button-primary{background:#166534;border-color:#15803d}.button-primary:hover{background:#15803d;border-color:#22c55e}.button:disabled{opacity:.58;cursor:wait}
+    .category-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0}.category-tab{justify-content:flex-start;text-align:left;min-height:58px}.category-tab[aria-pressed="true"]{border-color:var(--green);background:#123326;color:#fff}.category-tab:focus-visible{outline:2px solid var(--green);outline-offset:2px}
     .user-chip{display:flex;align-items:center;gap:10px;color:#e4e4e7}.avatar{width:34px;height:34px;border-radius:50%;background:#27272a}.status{min-height:24px;margin:12px 0 0;color:var(--muted);font-size:.94rem}.status[data-kind="error"]{color:#fca5a5}.status[data-kind="success"]{color:#86efac}.status a{color:var(--blue)}
     .form-grid,.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.field{display:grid;gap:8px}.field-full{grid-column:1/-1}.field label,.field legend{font-size:.94rem;font-weight:650;color:#f4f4f5}.field input[type="text"],.field textarea,.field select{width:100%;min-height:46px;border:1px solid #52525b;border-radius:8px;background:#09090b;color:#fafafa;padding:11px 12px;font:inherit}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #34d399;outline-offset:1px}.help{margin:0;color:var(--muted);font-size:.86rem;line-height:1.5}
     fieldset{margin:0;padding:0;border:0;min-width:0}.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}.choice{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 12px;border:1px solid #3f3f46;border-radius:8px;background:var(--surface-2);color:#e4e4e7;font-size:.93rem}.choice input{width:17px;height:17px;accent-color:var(--green)}.service-list{display:grid;gap:10px;margin-top:14px}.service-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px}.service-row input[type="text"]{width:100%;min-height:46px;border:1px solid #52525b;border-radius:8px;background:#09090b;color:#fafafa;padding:11px 12px;font:inherit}.service-row button{min-width:44px;padding:0;font-size:1.35rem}.service-add{margin-top:10px;width:46px;font-size:1.35rem}.field[hidden]{display:none}.category-panel{margin-top:2px;padding:18px;border:1px solid #3f3f46;border-radius:10px;background:#111114}.category-panel[hidden]{display:none}.form-actions{margin-top:24px;justify-content:flex-end}.review-note{border-left:3px solid #34d399;padding:2px 0 2px 14px;color:var(--muted);font-size:.9rem}
     footer{padding:24px;border-top:1px solid var(--border);color:var(--muted);text-align:center}a{color:var(--blue)}
-    @media(max-width:650px){main{padding:36px 16px 54px}.panel{padding:20px 16px}.form-grid,.field-grid{grid-template-columns:1fr}.field-full{grid-column:auto}.auth-row{align-items:flex-start}.form-actions .button{width:100%}}
+    @media(max-width:650px){main{padding:36px 16px 54px}.panel{padding:20px 16px}.form-grid,.field-grid,.category-tabs{grid-template-columns:1fr}.field-full{grid-column:auto}.auth-row{align-items:flex-start}.form-actions .button{width:100%}}
   </style>
 </head>
 <body>
@@ -26,7 +27,13 @@
   </div></nav>
   <main>
     <h1>ModX Cheat Tables</h1>
-    <p class="intro">Sign in with GitHub, describe the game and where its cheats apply, then send the entry for review. Choose PC for game services, Emulators for emulator-supported games, or NXE for Riley’s NXE project.</p>
+    <p class="intro">Choose where the cheats or mods apply, then sign in with GitHub to send the game details for review.</p>
+    <div class="category-tabs" role="group" aria-label="ModX cheat and mod categories">
+      <button class="button category-tab" type="button" data-category="official_pc_port" aria-pressed="true" aria-controls="contributionForm">Official PC port</button>
+      <button class="button category-tab" type="button" data-category="unofficial_pc_port" aria-pressed="false" aria-controls="contributionForm">Unofficial PC port</button>
+      <button class="button category-tab" type="button" data-category="nxe" aria-pressed="false" aria-controls="contributionForm">NXE · Xbox Developer Mode</button>
+      <button class="button category-tab" type="button" data-category="ps5" aria-pressed="false" aria-controls="contributionForm">PS5 cheats / mods</button>
+    </div>
 
     <section class="panel" aria-labelledby="account-title">
       <div class="auth-row">
@@ -40,14 +47,15 @@
     <form id="contributionForm" class="panel" hidden>
       <div class="panel-heading"><div><h2>Game and support details</h2><p class="help">These details will be included in a ModX pull request for review.</p></div></div>
       <div class="form-grid">
-        <div class="field">
-          <label for="catalogCategory">Catalog</label>
-          <select id="catalogCategory" name="category" required>
-            <option value="pc">PC gaming services</option>
-            <option value="emulators">PC emulators</option>
+        <div class="field" hidden>
+          <label for="catalogCategory">Category</label>
+          <select id="catalogCategory" name="category">
+            <option value="official_pc_port">Official PC port</option>
+            <option value="unofficial_pc_port">Unofficial PC port</option>
             <option value="nxe">NXE</option>
+            <option value="ps5">PS5 cheats / mods</option>
           </select>
-          <p class="help">PC gaming services are the storefronts or services that support the game. PC emulators covers console games played through PC emulators. NXE is for the NXE project.</p>
+          <p class="help">Choose the version of the game that your contribution supports.</p>
         </div>
         <div class="field">
           <label for="gameName">Game name</label>
@@ -61,10 +69,15 @@
 
         <fieldset id="pcOptions" class="category-panel field field-full">
           <legend>Supported services</legend>
-          <p class="help">Type each service this game is supported on. Add another service if more than one is supported.</p>
+          <p class="help">For official PC ports, enter at least one supported store or service. For unofficial ports, add one if applicable.</p>
           <div id="serviceList" class="service-list" aria-label="Supported services"></div>
           <button id="addServiceButton" class="button service-add" type="button" aria-label="Add another supported service">+</button>
         </fieldset>
+
+        <div class="field field-full" id="unofficialPortField" hidden>
+          <label for="unofficialPortSource">Unofficial port project or source</label>
+          <input id="unofficialPortSource" name="unofficialPortSource" type="text" maxlength="240" placeholder="Project name or source URL">
+        </div>
 
         <fieldset id="emulatorOptions" class="category-panel field field-full" hidden>
           <legend>PC emulator support</legend>
@@ -79,6 +92,14 @@
           <div class="field-grid">
             <fieldset class="field"><legend>Xbox platform(s)</legend><p class="help">Enter one target per row, such as Series X/S, Original Xbox One, Xbox One S, or Xbox One X.</p><div id="nxeTargetList" class="service-list" aria-label="NXE target platforms"></div><button id="addNxeTargetButton" class="button service-add" type="button" aria-label="Add another NXE target platform">+</button></fieldset>
             <fieldset class="field"><legend>Emulator(s)</legend><p class="help">Enter each console emulator built for Xbox Developer Mode. Add or remove entries as needed.</p><div id="nxeEmulatorList" class="service-list" aria-label="NXE emulators"></div><button id="addNxeEmulatorButton" class="button service-add" type="button" aria-label="Add another emulator">+</button></fieldset>
+          </div>
+        </fieldset>
+
+        <fieldset id="ps5Options" class="category-panel field field-full" hidden>
+          <legend>PS5 support</legend>
+          <div class="field-grid">
+            <div class="field"><label for="ps5ContentType">Contribution type</label><select id="ps5ContentType" name="ps5ContentType"><option value="cheats">Cheats</option><option value="mods">Mods</option><option value="cheats_and_mods">Cheats and mods</option></select></div>
+            <div class="field"><label for="ps5GameVersion">PS5 game version or build</label><input id="ps5GameVersion" name="ps5GameVersion" type="text" maxlength="100" placeholder="e.g. 1.00"></div>
           </div>
         </fieldset>
 
@@ -99,6 +120,7 @@
     (() => {
       const form = document.getElementById('contributionForm');
       const category = document.getElementById('catalogCategory');
+      const categoryTabs = [...document.querySelectorAll('.category-tab')];
       const pcOptions = document.getElementById('pcOptions');
       const gameIdField = document.getElementById('gameIdField');
       const gameIdInput = document.getElementById('gameId');
@@ -112,6 +134,9 @@
       const addNxeEmulatorButton = document.getElementById('addNxeEmulatorButton');
       const emulatorOptions = document.getElementById('emulatorOptions');
       const nxeOptions = document.getElementById('nxeOptions');
+      const ps5Options = document.getElementById('ps5Options');
+      const unofficialPortField = document.getElementById('unofficialPortField');
+      const unofficialPortSource = document.getElementById('unofficialPortSource');
       const authStatus = document.getElementById('authStatus');
       const submitStatus = document.getElementById('submitStatus');
       const signIn = document.getElementById('signInButton');
@@ -124,7 +149,7 @@
       };
       const addServiceRow = (value = '') => {
         const row = document.createElement('div'); row.className = 'service-row';
-        const input = document.createElement('input'); input.type = 'text'; input.name = 'services'; input.maxLength = 100; input.required = true; input.autocomplete = 'off'; input.placeholder = 'e.g. Steam'; input.setAttribute('aria-label', 'Supported service'); input.value = value;
+        const input = document.createElement('input'); input.type = 'text'; input.name = 'services'; input.maxLength = 100; input.required = category.value === 'official_pc_port'; input.autocomplete = 'off'; input.placeholder = 'e.g. Steam'; input.setAttribute('aria-label', 'Supported service'); input.value = value;
         const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'button'; remove.textContent = '−'; remove.setAttribute('aria-label', 'Remove supported service'); remove.addEventListener('click', () => { row.remove(); updateServiceRows(); });
         row.append(input, remove); serviceList.append(row); updateServiceRows();
       };
@@ -168,16 +193,23 @@
       const nxeEmulators = () => [...nxeEmulatorList.querySelectorAll('input[name="nxeEmulators"]')].map((input) => input.value.trim()).filter(Boolean);
       const switchCategory = () => {
         const value = category.value;
-        pcOptions.hidden = value !== 'pc';
+        categoryTabs.forEach((tab) => { tab.setAttribute('aria-pressed', String(tab.dataset.category === value)); });
+        pcOptions.hidden = value !== 'official_pc_port' && value !== 'unofficial_pc_port';
+        unofficialPortField.hidden = value !== 'unofficial_pc_port';
+        unofficialPortSource.required = value === 'unofficial_pc_port';
         emulatorOptions.hidden = value !== 'emulators';
         nxeOptions.hidden = value !== 'nxe';
+        ps5Options.hidden = value !== 'ps5';
         gameIdField.hidden = value !== 'emulators';
         gameIdInput.required = value === 'emulators';
         consolePlatformList.querySelectorAll('input[name="consolePlatforms"]').forEach((input) => { input.required = value === 'emulators'; });
         document.getElementById('emulatorNames').required = value === 'emulators';
         nxeTargetList.querySelectorAll('input[name="nxeTargets"]').forEach((input) => { input.required = value === 'nxe'; });
         nxeEmulatorList.querySelectorAll('input[name="nxeEmulators"]').forEach((input) => { input.required = value === 'nxe'; });
+        serviceList.querySelectorAll('input[name="services"]').forEach((input) => { input.required = value === 'official_pc_port'; });
+        document.getElementById('ps5GameVersion').required = value === 'ps5';
       };
+      categoryTabs.forEach((tab) => tab.addEventListener('click', () => { category.value = tab.dataset.category; switchCategory(); (form.hidden ? document.getElementById('account-title') : form).scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
       category.addEventListener('change', switchCategory);
       addServiceButton.addEventListener('click', () => addServiceRow());
       addConsolePlatformButton.addEventListener('click', () => addConsolePlatformRow());
@@ -226,11 +258,14 @@
           gameName: document.getElementById('gameName').value.trim(),
           ...(category.value === 'emulators' ? { gameId: gameIdInput.value.trim().toLowerCase() } : {}),
           notes: document.getElementById('entryNotes').value.trim(),
-          services: category.value === 'pc' ? supportedServices() : [],
+          services: category.value === 'official_pc_port' || category.value === 'unofficial_pc_port' ? supportedServices() : [],
+          unofficialPortSource: category.value === 'unofficial_pc_port' ? unofficialPortSource.value.trim() : undefined,
           consolePlatforms: category.value === 'emulators' ? consolePlatforms() : [],
           emulators: category.value === 'emulators' ? document.getElementById('emulatorNames').value.split(',').map((item) => item.trim()).filter(Boolean) : [],
           nxeTargets: category.value === 'nxe' ? nxeTargets() : [],
           nxeEmulators: category.value === 'nxe' ? nxeEmulators() : [],
+          ps5ContentType: category.value === 'ps5' ? document.getElementById('ps5ContentType').value : undefined,
+          ps5GameVersion: category.value === 'ps5' ? document.getElementById('ps5GameVersion').value.trim() : undefined,
         };
         try {
           const response = await fetch('/api/modx/contributions', {

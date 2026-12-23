@@ -303,26 +303,37 @@ function validateModxContribution(body) {
   const gameName = cleanModxText(body.gameName, 160);
   const requestedGameId = String(body.gameId || '').trim().toLowerCase();
   const notes = cleanModxText(body.notes, 2000);
-  if (!['pc', 'emulators', 'nxe'].includes(category)) throw httpError(400, 'Choose PC, Emulators, or NXE.');
+  if (!['pc', 'emulators', 'official_pc_port', 'unofficial_pc_port', 'nxe', 'ps5'].includes(category)) throw httpError(400, 'Choose a supported ModX category.');
   if (!gameName) throw httpError(400, 'Enter the game name.');
   const gameId = category === 'emulators' ? requestedGameId : slugModxGameId(gameName);
   if (category === 'emulators' && !/^[a-z0-9][a-z0-9._-]{0,79}$/.test(gameId)) throw httpError(400, 'Enter a valid emulator game ID with lowercase letters, numbers, dots, underscores, or hyphens.');
   const payload = { category, gameName, gameId, notes };
-  if (category === 'pc') {
+  if (category === 'pc' || category === 'official_pc_port' || category === 'unofficial_pc_port') {
     const services = cleanModxTextList(body.services, 100, 12);
-    if (!services.length) throw httpError(400, 'Enter at least one supported PC gaming service.');
+    if (category !== 'unofficial_pc_port' && !services.length) throw httpError(400, 'Enter at least one supported PC gaming service.');
     Object.assign(payload, { services });
+    if (category === 'unofficial_pc_port') {
+      const unofficialPortSource = cleanModxText(body.unofficialPortSource, 240);
+      if (!unofficialPortSource) throw httpError(400, 'Enter the unofficial port project or source.');
+      payload.unofficialPortSource = unofficialPortSource;
+    }
   } else if (category === 'emulators') {
     const consolePlatformValues = Array.isArray(body.consolePlatforms) ? body.consolePlatforms : [body.consolePlatform];
     const consolePlatforms = cleanModxTextList(consolePlatformValues, 80, 12);
     const emulators = Array.isArray(body.emulators) ? body.emulators.map((item) => cleanModxText(item, 80)).filter(Boolean).slice(0, 8) : [];
     if (!consolePlatforms.length || !emulators.length) throw httpError(400, 'Enter at least one console platform and emulator.');
     Object.assign(payload, { consolePlatforms, consolePlatform: consolePlatforms[0], emulators });
-  } else {
+  } else if (category === 'nxe') {
     const nxeTargets = cleanModxTextList(body.nxeTargets, 80, 12);
     const nxeEmulators = cleanModxTextList(body.nxeEmulators, 100, 12);
     if (!nxeTargets.length || !nxeEmulators.length) throw httpError(400, 'Enter at least one Xbox platform and emulator for NXE.');
     Object.assign(payload, { nxeTargets, nxeEmulators });
+  } else {
+    const ps5ContentType = body.ps5ContentType;
+    const ps5GameVersion = cleanModxText(body.ps5GameVersion, 100);
+    if (!['cheats', 'mods', 'cheats_and_mods'].includes(ps5ContentType)) throw httpError(400, 'Choose PS5 cheats, mods, or both.');
+    if (!ps5GameVersion) throw httpError(400, 'Enter the supported PS5 game version or build.');
+    Object.assign(payload, { ps5ContentType, ps5GameVersion });
   }
   return payload;
 }
