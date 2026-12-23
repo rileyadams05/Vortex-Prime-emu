@@ -3,7 +3,6 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // Run manually after reviewing the source repos. The output is public website data.
 const sources = new Map([
-  ['wd-trainer', 'WD-Trainer'],
   ['gta-vi-trainer', 'GTA-VI-Trainer'],
 ]);
 const catalogPath = new URL('../docs/modx/cheat-tables/catalog.json', import.meta.url);
