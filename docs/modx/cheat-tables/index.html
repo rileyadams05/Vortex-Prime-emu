@@ -3,13 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore ModX cheat table categories for PC ports, NXE, and PS5.">
+  <meta name="description" content="Search Riley's ModX cheats and browse their repository files.">
   <title>ModX Cheat Tables | Vortex Prime EMU</title>
-  <style>
-    :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#09090b;color:#fafafa;--surface:#18181b;--border:#3f3f46;--muted:#a1a1aa;--green:#34d399;--blue:#93c5fd}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh}nav{min-height:76px;display:flex;justify-content:center;align-items:center;padding:12px;border-bottom:1px solid var(--border)}.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.nav a{min-height:44px;display:inline-flex;align-items:center;padding:10px 14px;border-radius:8px;color:var(--muted);text-decoration:none}.nav a:hover,.nav a.active{background:#27272a;color:var(--green)}
-    main{width:min(980px,100%);margin:auto;padding:52px 24px 72px}h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 14px;letter-spacing:-.035em}h2{font-size:1.3rem;margin:0 0 8px}p{color:#cbd5e1;line-height:1.7}.intro{max-width:750px;margin:0 0 30px}.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}.category-button{appearance:none;min-height:64px;padding:16px;text-align:left;border:1px solid #52525b;border-radius:10px;background:#27272a;color:#fafafa;font:inherit;font-weight:650;cursor:pointer}.category-button:hover{border-color:#71717a;background:#303036}.category-button[aria-pressed="true"]{border-color:var(--green);background:#123326}.category-button:focus-visible{outline:2px solid var(--green);outline-offset:2px}.panel{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:26px;margin:22px 0}footer{padding:24px;border-top:1px solid var(--border);color:var(--muted);text-align:center}a{color:var(--blue)}@media(max-width:650px){main{padding:36px 16px 54px}.category-grid{grid-template-columns:1fr}.panel{padding:20px 16px}}
-  </style>
+  <link rel="stylesheet" href="./catalogue.css">
 </head>
 <body>
   <nav aria-label="Main navigation"><div class="nav">
@@ -17,37 +13,46 @@
     <a href="https://github.com/rileyadams05/Vortex-Prime-emu/wiki" target="_blank" rel="noopener noreferrer" data-no-gate="true">Docs</a><a href="/help/" data-no-gate="true">Help</a>
   </div></nav>
   <main>
-    <h1>ModX Cheat Tables</h1>
-    <p class="intro">Explore Riley’s ModX cheats and mods by platform or port type.</p>
-    <div class="category-grid" role="group" aria-label="ModX cheat table categories">
-      <button class="category-button" type="button" data-category="official_pc_port" aria-pressed="true" aria-controls="categoryDetails">Official PC port</button>
-      <button class="category-button" type="button" data-category="unofficial_pc_port" aria-pressed="false" aria-controls="categoryDetails">Unofficial PC port</button>
-      <button class="category-button" type="button" data-category="nxe" aria-pressed="false" aria-controls="categoryDetails">NXE · Xbox Developer Mode</button>
-      <button class="category-button" type="button" data-category="ps5" aria-pressed="false" aria-controls="categoryDetails">Jailbroken PS5</button>
-    </div>
-    <section id="categoryDetails" class="panel" aria-live="polite" aria-labelledby="categoryTitle">
-      <h2 id="categoryTitle">Official PC port</h2>
-      <p id="categoryDescription">Riley’s ModX cheats for games with an official PC release.</p>
+    <section id="catalogView" aria-labelledby="pageTitle">
+      <h1 id="pageTitle">ModX Cheat Tables</h1>
+      <p class="intro">Browse Riley’s cheats and mods. Select a title to view its files and README here.</p>
+      <div class="toolbar">
+        <label for="cheatSearch">Search cheats</label>
+        <input id="cheatSearch" class="search" type="search" placeholder="Search by game or cheat name" autocomplete="off">
+        <div class="filters" role="group" aria-label="Filter by platform">
+          <button class="filter" type="button" data-category="all" aria-pressed="true">All cheats</button>
+          <button class="filter" type="button" data-category="official_pc_port" aria-pressed="false">Official PC port</button>
+          <button class="filter" type="button" data-category="unofficial_pc_port" aria-pressed="false">Unofficial PC port</button>
+          <button class="filter" type="button" data-category="nxe" aria-pressed="false">NXE · Xbox Developer Mode</button>
+          <button class="filter" type="button" data-category="ps5" aria-pressed="false">Jailbroken PS5</button>
+        </div>
+        <div id="resultCount" class="count" role="status" aria-live="polite">Loading cheats…</div>
+      </div>
+      <div id="cheatResults" class="panel" aria-label="Cheat results"></div>
+    </section>
+    <section id="repositoryView" hidden aria-labelledby="repositoryTitle">
+      <button id="backToCatalog" class="back" type="button">← All cheats</button>
+      <div class="repo-header">
+        <h1 id="repositoryTitle"></h1>
+        <p id="repositorySummary"></p>
+        <div id="repositoryMeta" class="repo-meta"></div>
+        <div id="repositoryLinks" class="repo-links"></div>
+      </div>
+      <h2 class="section-title">Files</h2>
+      <p id="repositoryPath" class="path"></p>
+      <div id="repositoryFiles" class="panel"></div>
+      <section id="previewSection" hidden>
+        <h2 id="previewTitle" class="section-title"></h2>
+        <div id="filePreview" class="panel file-preview"></div>
+        <div id="previewLinks" class="repo-links"></div>
+      </section>
+      <section id="readmeSection" hidden>
+        <h2 class="section-title">README</h2>
+        <div id="repositoryReadme" class="panel readme"></div>
+      </section>
     </section>
   </main>
   <footer>ModX Cheat Tables · Vortex Prime EMU</footer>
-  <script>
-    (() => {
-      const categories = {
-        official_pc_port: { title: 'Official PC port', description: 'Riley’s ModX cheats for games with an official PC release.' },
-        unofficial_pc_port: { title: 'Unofficial PC port', description: 'Riley’s ModX cheats for unofficial PC ports.' },
-        nxe: { title: 'NXE · Xbox Developer Mode', description: 'Riley’s cheats for games supported through the NXE Xbox Developer Mode project.' },
-        ps5: { title: 'Jailbroken PS5', description: 'Riley’s cheats and mods for jailbroken PlayStation 5 consoles.' },
-      };
-      const buttons = [...document.querySelectorAll('.category-button')];
-      const selectCategory = (key) => {
-        if (!categories[key]) return;
-        buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.category === key)));
-        document.getElementById('categoryTitle').textContent = categories[key].title;
-        document.getElementById('categoryDescription').textContent = categories[key].description;
-      };
-      buttons.forEach((button) => button.addEventListener('click', () => selectCategory(button.dataset.category)));
-    })();
-  </script>
+  <script type="module" src="./catalogue.js"></script>
 </body>
 </html>

@@ -105,7 +105,7 @@ const cheatTablesHtml = await readFile(join(root, 'docs', 'modx', 'cheat-tables'
 const uploadsHtml = await readFile(join(root, 'docs', 'modx', 'my-uploads.html'), 'utf8');
 const homepageHtml = await readFile(join(root, 'docs', 'index.html'), 'utf8');
 assert.match(publishHtml, /<h1>Upload to ModX<\/h1>/);
-assert.match(cheatTablesHtml, /<h1>ModX Cheat Tables<\/h1>/);
+assert.match(cheatTablesHtml, /<h1[^>]*>ModX Cheat Tables<\/h1>/);
 assert.match(publishHtml, /<h2>Game and support details<\/h2>/);
 assert.match(publishHtml, /Continue with GitHub/);
 assert.match(cheatTablesHtml, /data-category="official_pc_port"[\s\S]*data-category="unofficial_pc_port"[\s\S]*data-category="nxe"[\s\S]*data-category="ps5"/);

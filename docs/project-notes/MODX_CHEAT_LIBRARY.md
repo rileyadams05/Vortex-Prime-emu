@@ -1,0 +1,9 @@
+# ModX cheat library
+
+The public `/modx/cheat-tables/` page is a static catalogue served by the site's existing GitHub Pages deployment. It needs no always-running PC or additional application server. The visitor loads `catalog.json`, searches and filters it in the browser, and selects an entry to view a repository-style file tree and README snapshot.
+
+`docs/modx/cheat-tables/catalog.json` is the published index. Each entry has a stable `id`, `name`, `category`, `summary`, optional `version` and `updatedAt`, `readme`, and `files` with relative `path` values. Only explicitly reviewed text should go in `readme` or `files[].previewText`: everything in this file is public. Entries can also have optional HTTPS `githubUrl` and `backupUrl` values. The viewer shows those links only when they are present.
+
+Current WD Trainer and GTA VI Trainer entries are reviewed metadata snapshots. They do not include direct download links, private GitHub repository URLs, binary file contents, or cheat table contents. The GitHub repositories can stay private while this catalogue is prepared. Later, a public GitHub URL can be the primary link and a Google Drive sharing link can be the backup for an unofficial port. The on-site file list and README remain available even if the primary link stops working, because they are published with the site.
+
+To update an entry, review the source repository, edit `catalog.json`, run `npm test`, and deploy the site. Keep game files, credentials, tokens, private URLs, and download links out of the catalogue until they are intentionally public. Google Drive serves as an optional file backup, not as the runtime for this page. Google Drive sharing and storage limits still apply; the static viewer does not require a Google Cloud Storage bucket or a new paid server.

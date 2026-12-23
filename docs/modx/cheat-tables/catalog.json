@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "cheats": [
+    {
+      "id": "wd-trainer",
+      "name": "WD Trainer",
+      "category": "official_pc_port",
+      "summary": "Watch Dogs (2014) trainer for Windows x64 and game version 1.06.329.",
+      "version": "1.03",
+      "readme": "# WD Trainer\n\nA maintained 64-bit trainer for Watch Dogs (2014).\n\nRequirements: Windows x64, .NET Framework 4.8, and Watch Dogs v1.06.329.\n\nThe trainer connects after the game process and gameplay code are ready. Hotkeys can be reassigned in the trainer interface.",
+      "files": [
+        { "path": "README.md", "previewText": "# WD Trainer\n\nA maintained 64-bit trainer for Watch Dogs (2014).\n\nRequirements: Windows x64, .NET Framework 4.8, and Watch Dogs v1.06.329." },
+        { "path": "WD-Trainer.sln" },
+        { "path": "WD-Trainer.csproj" },
+        { "path": "Trainer/TrainerEngine.cs" },
+        { "path": "Trainer/TrainerForm.cs" },
+        { "path": "Release/WD-Trainer v1.03.CT" }
+      ]
+    },
+    {
+      "id": "gta-vi-trainer",
+      "name": "GTA VI Trainer",
+      "category": "unofficial_pc_port",
+      "summary": "Independent GTA VI trainer and mod project for an unofficial PC port.",
+      "version": "",
+      "readme": "# GTA VI Trainer\n\nAn independent trainer mod maintained separately from Mod X. The trainer has its own in-game menu and targets game build 1.0.2.1. Gameplay testing is still in progress.\n\nThe original cheat table remains a development reference in the trainer source. The DriveHUD extension is packaged as a separate mod with its own menu.",
+      "files": [
+        { "path": "README.md", "previewText": "# GTA VI Trainer\n\nAn independent trainer mod for an unofficial PC port. It targets game build 1.0.2.1. Gameplay testing is still in progress." },
+        { "path": "CREDITS.md" },
+        { "path": "LICENSE" },
+        { "path": "trainer-source/MOD X.ct" },
+        { "path": "trainer-source/Cargo.toml" },
+        { "path": "trainer-source/src/lib.rs" },
+        { "path": "installer/Program.cs" }
+      ]
+    }
+  ]
+}
