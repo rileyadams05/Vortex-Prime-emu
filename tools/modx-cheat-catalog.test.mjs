@@ -19,8 +19,11 @@ test('search starts with all cheats and filters by title and category', () => {
 
 test('repository tree contains browsable folders and files without public downloads', () => {
   const wd = cheats.find((item) => item.id === 'wd-trainer');
-  assert.deepEqual(directoryEntries(wd.files).filter((item) => item.kind === 'folder').map((item) => item.name), ['Release', 'Trainer']);
-  assert.deepEqual(directoryEntries(wd.files, 'Trainer/').map((item) => item.name), ['TrainerEngine.cs', 'TrainerForm.cs']);
+  const folders = directoryEntries(wd.files).filter((item) => item.kind === 'folder').map((item) => item.name);
+  assert.ok(folders.includes('Release') && folders.includes('Trainer'));
+  const trainerFiles = directoryEntries(wd.files, 'Trainer/').map((item) => item.name);
+  assert.ok(trainerFiles.includes('TrainerEngine.cs') && trainerFiles.includes('TrainerForm.cs'));
+  assert.ok(wd.files.length > 100);
   for (const cheat of cheats) {
     assert.equal(cheat.githubUrl, '');
     assert.equal(cheat.backupUrl, '');

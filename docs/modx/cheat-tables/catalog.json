@@ -9,12 +9,499 @@
       "version": "1.03",
       "readme": "# WD Trainer\n\nA maintained 64-bit trainer for Watch Dogs (2014).\n\nRequirements: Windows x64, .NET Framework 4.8, and Watch Dogs v1.06.329.\n\nThe trainer connects after the game process and gameplay code are ready. Hotkeys can be reassigned in the trainer interface.",
       "files": [
-        { "path": "README.md", "previewText": "# WD Trainer\n\nA maintained 64-bit trainer for Watch Dogs (2014).\n\nRequirements: Windows x64, .NET Framework 4.8, and Watch Dogs v1.06.329." },
-        { "path": "WD-Trainer.sln" },
-        { "path": "WD-Trainer.csproj" },
-        { "path": "Trainer/TrainerEngine.cs" },
-        { "path": "Trainer/TrainerForm.cs" },
-        { "path": "Release/WD-Trainer v1.03.CT" }
+        {
+          "path": "__s_GUID.cs",
+          "size": 538
+        },
+        {
+          "path": "__scrt_native_startup_state.cs",
+          "size": 407
+        },
+        {
+          "path": "__std_exception_data.cs",
+          "size": 544
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY00Q6MPEBXXZ.cs",
+          "size": 593
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY01$$CBD.cs",
+          "size": 614
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY01Q6AXXZ.cs",
+          "size": 597
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY02$$CBD.cs",
+          "size": 614
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY02Q6AXXZ.cs",
+          "size": 588
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY03$$CBD.cs",
+          "size": 614
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY04$$CBD.cs",
+          "size": 614
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY05$$CBD.cs",
+          "size": 614
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY06$$CBD.cs",
+          "size": 614
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY06D.cs",
+          "size": 596
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY07D.cs",
+          "size": 596
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY08$$CBD.cs",
+          "size": 614
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY08D.cs",
+          "size": 596
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY09D.cs",
+          "size": 597
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0A@P6AHXZ.cs",
+          "size": 594
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0A@P6AXXZ.cs",
+          "size": 594
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0BA@$$CBD.cs",
+          "size": 633
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0BA@H.cs",
+          "size": 615
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0BA@M.cs",
+          "size": 615
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0BA@N.cs",
+          "size": 616
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0BAE@D.cs",
+          "size": 609
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0BC@$$CBD.cs",
+          "size": 624
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0BD@$$CBD.cs",
+          "size": 624
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0BE@$$CBD.cs",
+          "size": 624
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0BE@D.cs",
+          "size": 606
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0BF@$$CBD.cs",
+          "size": 624
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0BG@D.cs",
+          "size": 606
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0BG@H.cs",
+          "size": 606
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0BI@$$CBD.cs",
+          "size": 624
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0BM@D.cs",
+          "size": 606
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0BPEAAAAA@E.cs",
+          "size": 640
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0CAA@D.cs",
+          "size": 620
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0CAA@E.cs",
+          "size": 620
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0CB@$$CBD.cs",
+          "size": 624
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0CB@D.cs",
+          "size": 606
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0CD@D.cs",
+          "size": 606
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0CF@D.cs",
+          "size": 606
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0CH@PEAD.cs",
+          "size": 594
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0CI@H.cs",
+          "size": 616
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0GE@E.cs",
+          "size": 607
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0HB@$$CBD.cs",
+          "size": 625
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0JE@$$CBD.cs",
+          "size": 625
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0L@D.cs",
+          "size": 604
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0N@$$CBD.cs",
+          "size": 622
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0P@$$CBD.cs",
+          "size": 622
+        },
+        {
+          "path": "_003CCppImplementationDetails_003E/$ArrayType$$$BY0P@D.cs",
+          "size": 604
+        },
+        {
+          "path": "_003CCrtImplementationDetails_003E/LanguageSupport.cs",
+          "size": 602
+        },
+        {
+          "path": "_003CCrtImplementationDetails_003E/ModuleLoadException.cs",
+          "size": 951
+        },
+        {
+          "path": "_003CCrtImplementationDetails_003E/ModuleLoadExceptionHandlerException.cs",
+          "size": 2569
+        },
+        {
+          "path": "_003CCrtImplementationDetails_003E/ModuleUninitializer.cs",
+          "size": 2108
+        },
+        {
+          "path": "_003CCrtImplementationDetails_003E/Progress.cs",
+          "size": 447
+        },
+        {
+          "path": "_003CCrtImplementationDetails_003E/ThisModule.cs",
+          "size": 541
+        },
+        {
+          "path": "_003CCrtImplementationDetails_003E/TriBool.cs",
+          "size": 445
+        },
+        {
+          "path": "_003CModule_003E.cs",
+          "size": 228688
+        },
+        {
+          "path": "_EXCEPTION_POINTERS.cs",
+          "size": 542
+        },
+        {
+          "path": "_GUID.cs",
+          "size": 532
+        },
+        {
+          "path": "_s__RTTIBaseClassDescriptor2.cs",
+          "size": 569
+        },
+        {
+          "path": "_s__RTTIClassHierarchyDescriptor.cs",
+          "size": 558
+        },
+        {
+          "path": "_s__RTTICompleteObjectLocator2.cs",
+          "size": 554
+        },
+        {
+          "path": "_s__ThrowInfo.cs",
+          "size": 520
+        },
+        {
+          "path": ".gitignore",
+          "size": 167
+        },
+        {
+          "path": "$_s__RTTIBaseClassArray$_extraBytes_8.cs",
+          "size": 578
+        },
+        {
+          "path": "$_TypeDescriptor$_extraBytes_20.cs",
+          "size": 586
+        },
+        {
+          "path": "App.config",
+          "size": 214
+        },
+        {
+          "path": "app.manifest",
+          "size": 680
+        },
+        {
+          "path": "AssemblyInfo.cs",
+          "size": 532
+        },
+        {
+          "path": "Assets/1.m4a",
+          "size": 23952
+        },
+        {
+          "path": "Assets/2.m4a",
+          "size": 36468
+        },
+        {
+          "path": "Assets/app icon .png",
+          "size": 80073
+        },
+        {
+          "path": "Assets/app icon.ico",
+          "size": 419110
+        },
+        {
+          "path": "Assets/cheat activated.m4a",
+          "size": 12634
+        },
+        {
+          "path": "Assets/cheat applied successful.m4a",
+          "size": 16554
+        },
+        {
+          "path": "Assets/cheat deactivated.m4a",
+          "size": 13345
+        },
+        {
+          "path": "Assets/the cheat you applied failed p...m4a",
+          "size": 29136
+        },
+        {
+          "path": "Assets/Watch Dogs (2014).png",
+          "size": 832763
+        },
+        {
+          "path": "gcroot_003CSystem_003A_003AString ^_003E.cs",
+          "size": 572
+        },
+        {
+          "path": "HHOOK__.cs",
+          "size": 507
+        },
+        {
+          "path": "ICLRRuntimeHost.cs",
+          "size": 524
+        },
+        {
+          "path": "ICorRuntimeHost.cs",
+          "size": 524
+        },
+        {
+          "path": "IUnknown.cs",
+          "size": 510
+        },
+        {
+          "path": "MODERNIZATION_REPORT.md",
+          "size": 15952
+        },
+        {
+          "path": "NewCheat.cs",
+          "size": 512
+        },
+        {
+          "path": "Program.cs",
+          "size": 534
+        },
+        {
+          "path": "README.md",
+          "size": 635,
+          "previewText": "# WD Trainer\n\nA maintained 64-bit trainer for Watch Dogs (2014).\n\nRequirements: Windows x64, .NET Framework 4.8, and Watch Dogs v1.06.329."
+        },
+        {
+          "path": "Release/WD-Trainer v1.03.CT",
+          "size": 14935
+        },
+        {
+          "path": "Release/WD-Trainer.exe",
+          "size": 2176000
+        },
+        {
+          "path": "std/_Compressed_pair_003Cstd_003A_003A_Wrap_alloc_003C.cs",
+          "size": 861
+        },
+        {
+          "path": "std/_Container_base0.cs",
+          "size": 497
+        },
+        {
+          "path": "std/_Iterator_base0.cs",
+          "size": 495
+        },
+        {
+          "path": "std/_Nil.cs",
+          "size": 473
+        },
+        {
+          "path": "std/_One_then_variadic_args_t.cs",
+          "size": 515
+        },
+        {
+          "path": "std/_String_alloc_003Cstd_003A_003A_String_base_types_.cs",
+          "size": 744
+        },
+        {
+          "path": "std/_String_const_iterator_003Cstd_003A_003A_String_va.cs",
+          "size": 712
+        },
+        {
+          "path": "std/_String_iterator_003Cstd_003A_003A_String_val_003C.cs",
+          "size": 700
+        },
+        {
+          "path": "std/_String_val_003Cstd_003A_003A_Simple_types_003Ccha.cs",
+          "size": 906
+        },
+        {
+          "path": "std/_Wrap_alloc_003Cstd_003A_003Aallocator_003Cchar_00.cs",
+          "size": 729
+        },
+        {
+          "path": "std/_Zero_then_variadic_args_t.cs",
+          "size": 517
+        },
+        {
+          "path": "std/allocator_003Cchar_003E.cs",
+          "size": 505
+        },
+        {
+          "path": "std/basic_string_003Cchar,std_003A_003Achar_traits_003.cs",
+          "size": 1710
+        },
+        {
+          "path": "std/exception.cs",
+          "size": 535
+        },
+        {
+          "path": "std/integral_constant_003Cbool,1_003E.cs",
+          "size": 530
+        },
+        {
+          "path": "tagKBDLLHOOKSTRUCT.cs",
+          "size": 550
+        },
+        {
+          "path": "Tests/ActivationSignatureProbe.ps1",
+          "size": 2835
+        },
+        {
+          "path": "Tests/CheatTableActivationTest.lua",
+          "size": 1144
+        },
+        {
+          "path": "Tests/DummyGame.c",
+          "size": 1846
+        },
+        {
+          "path": "Tests/DummyGame.cs",
+          "size": 416
+        },
+        {
+          "path": "Tests/ReadLiveContexts.ps1",
+          "size": 1305
+        },
+        {
+          "path": "Trainer/ApplyActionButton.cs",
+          "size": 2814
+        },
+        {
+          "path": "Trainer/GameSession.cs",
+          "size": 13109
+        },
+        {
+          "path": "Trainer/HotkeyManager.cs",
+          "size": 7801
+        },
+        {
+          "path": "Trainer/MemoryFeatures.cs",
+          "size": 7019
+        },
+        {
+          "path": "Trainer/NativeMethods.cs",
+          "size": 7513
+        },
+        {
+          "path": "Trainer/ToggleSwitch.cs",
+          "size": 2662
+        },
+        {
+          "path": "Trainer/TrainerEngine.cs",
+          "size": 16760
+        },
+        {
+          "path": "Trainer/TrainerForm.cs",
+          "size": 71318
+        },
+        {
+          "path": "Trainer/TrainerForm.Modern.cs",
+          "size": 55049
+        },
+        {
+          "path": "Trainer/TrainerForm.resx",
+          "size": 498530
+        },
+        {
+          "path": "Trainer/VoicePromptPlayer.cs",
+          "size": 5408
+        },
+        {
+          "path": "WD-Trainer.csproj",
+          "size": 3853
+        },
+        {
+          "path": "WD-Trainer.sln",
+          "size": 921
+        }
       ]
     },
     {
@@ -25,13 +512,779 @@
       "version": "",
       "readme": "# GTA VI Trainer\n\nAn independent trainer mod maintained separately from Mod X. The trainer has its own in-game menu and targets game build 1.0.2.1. Gameplay testing is still in progress.\n\nThe original cheat table remains a development reference in the trainer source. The DriveHUD extension is packaged as a separate mod with its own menu.",
       "files": [
-        { "path": "README.md", "previewText": "# GTA VI Trainer\n\nAn independent trainer mod for an unofficial PC port. It targets game build 1.0.2.1. Gameplay testing is still in progress." },
-        { "path": "CREDITS.md" },
-        { "path": "LICENSE" },
-        { "path": "trainer-source/MOD X.ct" },
-        { "path": "trainer-source/Cargo.toml" },
-        { "path": "trainer-source/src/lib.rs" },
-        { "path": "installer/Program.cs" }
+        {
+          "path": ".gitignore",
+          "size": 561
+        },
+        {
+          "path": "CREDITS.md",
+          "size": 3304
+        },
+        {
+          "path": "drivehud-source/.gitattributes",
+          "size": 86
+        },
+        {
+          "path": "drivehud-source/.github/ISSUE_TEMPLATE/1-problem.yml",
+          "size": 2208
+        },
+        {
+          "path": "drivehud-source/.github/ISSUE_TEMPLATE/2-idea.yml",
+          "size": 527
+        },
+        {
+          "path": "drivehud-source/.github/ISSUE_TEMPLATE/config.yml",
+          "size": 27
+        },
+        {
+          "path": "drivehud-source/.gitignore",
+          "size": 26
+        },
+        {
+          "path": "drivehud-source/drivehud/build.rs",
+          "size": 1254
+        },
+        {
+          "path": "drivehud-source/drivehud/Cargo.lock",
+          "size": 5118
+        },
+        {
+          "path": "drivehud-source/drivehud/Cargo.toml",
+          "size": 1566
+        },
+        {
+          "path": "drivehud-source/drivehud/examples/rough_overlay.rs",
+          "size": 6790
+        },
+        {
+          "path": "drivehud-source/drivehud/examples/testapp.rs",
+          "size": 22233
+        },
+        {
+          "path": "drivehud-source/drivehud/minhook/AUTHORS.txt",
+          "size": 222
+        },
+        {
+          "path": "drivehud-source/drivehud/minhook/include/MinHook.h",
+          "size": 7689
+        },
+        {
+          "path": "drivehud-source/drivehud/minhook/LICENSE.txt",
+          "size": 4446
+        },
+        {
+          "path": "drivehud-source/drivehud/minhook/src/buffer.c",
+          "size": 10121
+        },
+        {
+          "path": "drivehud-source/drivehud/minhook/src/buffer.h",
+          "size": 1862
+        },
+        {
+          "path": "drivehud-source/drivehud/minhook/src/hde/hde32.c",
+          "size": 9709
+        },
+        {
+          "path": "drivehud-source/drivehud/minhook/src/hde/hde32.h",
+          "size": 2555
+        },
+        {
+          "path": "drivehud-source/drivehud/minhook/src/hde/hde64.c",
+          "size": 9909
+        },
+        {
+          "path": "drivehud-source/drivehud/minhook/src/hde/hde64.h",
+          "size": 2714
+        },
+        {
+          "path": "drivehud-source/drivehud/minhook/src/hde/pstdint.h",
+          "size": 1701
+        },
+        {
+          "path": "drivehud-source/drivehud/minhook/src/hde/table32.h",
+          "size": 3581
+        },
+        {
+          "path": "drivehud-source/drivehud/minhook/src/hde/table64.h",
+          "size": 3651
+        },
+        {
+          "path": "drivehud-source/drivehud/minhook/src/hook.c",
+          "size": 30940
+        },
+        {
+          "path": "drivehud-source/drivehud/minhook/src/trampoline.c",
+          "size": 10890
+        },
+        {
+          "path": "drivehud-source/drivehud/minhook/src/trampoline.h",
+          "size": 3864
+        },
+        {
+          "path": "drivehud-source/drivehud/README.md",
+          "size": 1201
+        },
+        {
+          "path": "drivehud-source/drivehud/src/beside.rs",
+          "size": 8997
+        },
+        {
+          "path": "drivehud-source/drivehud/src/bindings.rs",
+          "size": 13119
+        },
+        {
+          "path": "drivehud-source/drivehud/src/bindings/larp.rs",
+          "size": 13935
+        },
+        {
+          "path": "drivehud-source/drivehud/src/draw.rs",
+          "size": 387
+        },
+        {
+          "path": "drivehud-source/drivehud/src/draw/canvas.rs",
+          "size": 11642
+        },
+        {
+          "path": "drivehud-source/drivehud/src/draw/gauge.rs",
+          "size": 69418
+        },
+        {
+          "path": "drivehud-source/drivehud/src/draw/gauge/layer.rs",
+          "size": 26675
+        },
+        {
+          "path": "drivehud-source/drivehud/src/draw/gauge/route.rs",
+          "size": 6971
+        },
+        {
+          "path": "drivehud-source/drivehud/src/draw/gauge/styles.rs",
+          "size": 28718
+        },
+        {
+          "path": "drivehud-source/drivehud/src/draw/list.rs",
+          "size": 1401
+        },
+        {
+          "path": "drivehud-source/drivehud/src/game.rs",
+          "size": 14134
+        },
+        {
+          "path": "drivehud-source/drivehud/src/game/check.rs",
+          "size": 19804
+        },
+        {
+          "path": "drivehud-source/drivehud/src/game/find.rs",
+          "size": 7587
+        },
+        {
+          "path": "drivehud-source/drivehud/src/game/iat.rs",
+          "size": 4709
+        },
+        {
+          "path": "drivehud-source/drivehud/src/game/link.rs",
+          "size": 10257
+        },
+        {
+          "path": "drivehud-source/drivehud/src/game/mem.rs",
+          "size": 10329
+        },
+        {
+          "path": "drivehud-source/drivehud/src/game/page.rs",
+          "size": 3719
+        },
+        {
+          "path": "drivehud-source/drivehud/src/game/patch.rs",
+          "size": 21012
+        },
+        {
+          "path": "drivehud-source/drivehud/src/hooks.rs",
+          "size": 12104
+        },
+        {
+          "path": "drivehud-source/drivehud/src/host.rs",
+          "size": 59951
+        },
+        {
+          "path": "drivehud-source/drivehud/src/input.rs",
+          "size": 24999
+        },
+        {
+          "path": "drivehud-source/drivehud/src/lib.rs",
+          "size": 4767
+        },
+        {
+          "path": "drivehud-source/drivehud/src/log.rs",
+          "size": 5465
+        },
+        {
+          "path": "drivehud-source/drivehud/src/screen/aside.rs",
+          "size": 58229
+        },
+        {
+          "path": "drivehud-source/drivehud/src/screen/glass.rs",
+          "size": 22138
+        },
+        {
+          "path": "drivehud-source/drivehud/src/screen/gpu.rs",
+          "size": 13279
+        },
+        {
+          "path": "drivehud-source/drivehud/src/screen/mod.rs",
+          "size": 32883
+        },
+        {
+          "path": "drivehud-source/drivehud/src/screen/present.rs",
+          "size": 65975
+        },
+        {
+          "path": "drivehud-source/drivehud/src/screen/rescue.rs",
+          "size": 20845
+        },
+        {
+          "path": "drivehud-source/evail/.gitignore",
+          "size": 183
+        },
+        {
+          "path": "drivehud-source/evail/Cargo.toml",
+          "size": 353
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-layout/Cargo.toml",
+          "size": 355
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-layout/src/game.rs",
+          "size": 230720
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-layout/src/lib.rs",
+          "size": 25441
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/Cargo.toml",
+          "size": 438
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/audio.rs",
+          "size": 1761
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/bus.rs",
+          "size": 29679
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/command.rs",
+          "size": 17697
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/config.rs",
+          "size": 18605
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/engine.rs",
+          "size": 113923
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/engine/files.rs",
+          "size": 11409
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/engine/fire.rs",
+          "size": 10178
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/engine/gameui.rs",
+          "size": 15521
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/hash.rs",
+          "size": 2178
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/hooks.rs",
+          "size": 18092
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/hot.rs",
+          "size": 18058
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/keys.rs",
+          "size": 22145
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/lib.rs",
+          "size": 1778
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/link.rs",
+          "size": 3526
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/log.rs",
+          "size": 3063
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/math.rs",
+          "size": 6876
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/script.rs",
+          "size": 19879
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/sys.rs",
+          "size": 20905
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/ui.rs",
+          "size": 35419
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox-rt/src/win32.rs",
+          "size": 18686
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/Cargo.toml",
+          "size": 326
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/menu/build.sh",
+          "size": 827
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/menu/DejaVu-LICENSE",
+          "size": 9003
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/menu/DejaVuSans-Bold.ttf",
+          "size": 705684
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/menu/DejaVuSans.ttf",
+          "size": 757076
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/menu/menu.gfx",
+          "size": 58012
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/menu/Menu.hx",
+          "size": 9922
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/menu/menu.swf",
+          "size": 58005
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/menu/MenuBuild.hx",
+          "size": 480
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/menu/swf2gfx.py",
+          "size": 1413
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/appearance.rs",
+          "size": 8621
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/audio.rs",
+          "size": 4876
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/camera.rs",
+          "size": 17602
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/catalog.rs",
+          "size": 10646
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/commands.rs",
+          "size": 7110
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/console.rs",
+          "size": 9402
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/controls.rs",
+          "size": 6269
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/cutscene.rs",
+          "size": 2140
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/entity.rs",
+          "size": 16864
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/error.rs",
+          "size": 3482
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/events.rs",
+          "size": 35305
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/files.rs",
+          "size": 9382
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/fire.rs",
+          "size": 6465
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/game.rs",
+          "size": 48135
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/gearsok.rs",
+          "size": 2435
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/groups.rs",
+          "size": 13543
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/guide.rs",
+          "size": 65579
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/hot.rs",
+          "size": 17023
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/hud.rs",
+          "size": 13097
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/ids.rs",
+          "size": 3450
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/interior.rs",
+          "size": 3016
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/items.rs",
+          "size": 7415
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/lib.rs",
+          "size": 17468
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/menu.rs",
+          "size": 16901
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/particles.rs",
+          "size": 11330
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/ped_state.rs",
+          "size": 14133
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/player_ped.rs",
+          "size": 5357
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/profile.rs",
+          "size": 6290
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/prompt.rs",
+          "size": 6023
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/query.rs",
+          "size": 7732
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/registry.rs",
+          "size": 12884
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/route.rs",
+          "size": 56963
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/runtime.rs",
+          "size": 74826
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/scaleform.rs",
+          "size": 7002
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/schedule.rs",
+          "size": 22128
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/scripts.rs",
+          "size": 6238
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/spawn.rs",
+          "size": 5500
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/stats.rs",
+          "size": 4129
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/storage.rs",
+          "size": 22661
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/story.rs",
+          "size": 15180
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/streaming.rs",
+          "size": 13261
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/tasks.rs",
+          "size": 21147
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/textures.rs",
+          "size": 13011
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/vehicle_style.rs",
+          "size": 9199
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/vehicles.rs",
+          "size": 10308
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/weapons.rs",
+          "size": 10392
+        },
+        {
+          "path": "drivehud-source/evail/crates/zrox/src/world.rs",
+          "size": 11739
+        },
+        {
+          "path": "drivehud-source/evail/docs/architecture.md",
+          "size": 19178
+        },
+        {
+          "path": "drivehud-source/evail/docs/interfaces.md",
+          "size": 10171
+        },
+        {
+          "path": "drivehud-source/evail/docs/pitfalls.md",
+          "size": 5034
+        },
+        {
+          "path": "drivehud-source/evail/docs/writing-a-mod.md",
+          "size": 51705
+        },
+        {
+          "path": "drivehud-source/evail/LICENSE",
+          "size": 35823
+        },
+        {
+          "path": "drivehud-source/evail/mods/examples/speedometer/.cargo/config.toml",
+          "size": 460
+        },
+        {
+          "path": "drivehud-source/evail/mods/examples/speedometer/Cargo.lock",
+          "size": 598
+        },
+        {
+          "path": "drivehud-source/evail/mods/examples/speedometer/Cargo.toml",
+          "size": 641
+        },
+        {
+          "path": "drivehud-source/evail/mods/examples/speedometer/data/vehicles.txt",
+          "size": 11321
+        },
+        {
+          "path": "drivehud-source/evail/mods/examples/speedometer/src/corner.rs",
+          "size": 6135
+        },
+        {
+          "path": "drivehud-source/evail/mods/examples/speedometer/src/functions.rs",
+          "size": 3059
+        },
+        {
+          "path": "drivehud-source/evail/mods/examples/speedometer/src/gauge.rs",
+          "size": 14657
+        },
+        {
+          "path": "drivehud-source/evail/mods/examples/speedometer/src/lib.rs",
+          "size": 14948
+        },
+        {
+          "path": "drivehud-source/evail/mods/examples/speedometer/src/natives.rs",
+          "size": 12030
+        },
+        {
+          "path": "drivehud-source/evail/mods/examples/speedometer/src/route.rs",
+          "size": 21690
+        },
+        {
+          "path": "drivehud-source/evail/mods/examples/speedometer/src/vehicle_kinds.rs",
+          "size": 9526
+        },
+        {
+          "path": "drivehud-source/evail/mods/examples/speedometer/zrox.toml",
+          "size": 239
+        },
+        {
+          "path": "drivehud-source/evail/README.md",
+          "size": 600
+        },
+        {
+          "path": "drivehud-source/evail/rustfmt.toml",
+          "size": 17
+        },
+        {
+          "path": "drivehud-source/images/banner-speedometer.jpg",
+          "size": 626349
+        },
+        {
+          "path": "drivehud-source/images/gallery-1-speedometer.jpg",
+          "size": 295460
+        },
+        {
+          "path": "drivehud-source/images/gallery-2-speedometer-menu.jpg",
+          "size": 232116
+        },
+        {
+          "path": "drivehud-source/images/gallery-3-own-keys.jpg",
+          "size": 207114
+        },
+        {
+          "path": "drivehud-source/images/gallery-4-vehicles.jpg",
+          "size": 225084
+        },
+        {
+          "path": "drivehud-source/images/gallery-5-choices.jpg",
+          "size": 304263
+        },
+        {
+          "path": "drivehud-source/images/gallery-6-route.jpg",
+          "size": 388319
+        },
+        {
+          "path": "drivehud-source/images/gallery-7-styles.jpg",
+          "size": 210061
+        },
+        {
+          "path": "drivehud-source/images/gallery-8-meters.jpg",
+          "size": 208294
+        },
+        {
+          "path": "drivehud-source/images/icon-speedometer.png",
+          "size": 98682
+        },
+        {
+          "path": "drivehud-source/install/install.cmd",
+          "size": 480
+        },
+        {
+          "path": "drivehud-source/install/uninstall.cmd",
+          "size": 436
+        },
+        {
+          "path": "drivehud-source/LICENSE",
+          "size": 35823
+        },
+        {
+          "path": "drivehud-source/LOCAL_CHANGES.md",
+          "size": 613
+        },
+        {
+          "path": "drivehud-source/README.md",
+          "size": 13616
+        },
+        {
+          "path": "installer/ModUpdater.cs",
+          "size": 5743
+        },
+        {
+          "path": "installer/Program.cs",
+          "size": 7298
+        },
+        {
+          "path": "installer/TrainerSetup.csproj",
+          "size": 521
+        },
+        {
+          "path": "installer/UpdateState.cs",
+          "size": 237
+        },
+        {
+          "path": "LICENSE",
+          "size": 35823
+        },
+        {
+          "path": "README.md",
+          "size": 2579,
+          "previewText": "# GTA VI Trainer\n\nAn independent trainer mod for an unofficial PC port. It targets game build 1.0.2.1. Gameplay testing is still in progress."
+        },
+        {
+          "path": "trainer-source/.gitignore",
+          "size": 8
+        },
+        {
+          "path": "trainer-source/Cargo.lock",
+          "size": 158
+        },
+        {
+          "path": "trainer-source/Cargo.toml",
+          "size": 116
+        },
+        {
+          "path": "trainer-source/KEROSENE-LICENSE.txt",
+          "size": 1176
+        },
+        {
+          "path": "trainer-source/MOD X.ct",
+          "size": 82704
+        },
+        {
+          "path": "trainer-source/src/armor.rs",
+          "size": 5686
+        },
+        {
+          "path": "trainer-source/src/bank.rs",
+          "size": 7207
+        },
+        {
+          "path": "trainer-source/src/heat.rs",
+          "size": 6204
+        },
+        {
+          "path": "trainer-source/src/lib.rs",
+          "size": 31785
+        },
+        {
+          "path": "trainer-source/src/menu.rs",
+          "size": 6842
+        },
+        {
+          "path": "trainer-source/src/progress.rs",
+          "size": 11007
+        },
+        {
+          "path": "trainer-source/src/vehicle.rs",
+          "size": 3842
+        },
+        {
+          "path": "trainer-source/vodka-panel.lua",
+          "size": 8912
+        }
       ]
     }
   ]
