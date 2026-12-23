@@ -3,37 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Submit a community game and cheat catalogue entry to ModX.">
-  <title>ModX Cheat Tables | Vortex Prime EMU</title>
+  <meta name="description" content="Upload a community game and cheat catalogue contribution to ModX.">
+  <title>Upload to ModX | Vortex Prime EMU</title>
   <style>
     :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#09090b;color:#fafafa;--surface:#18181b;--surface-2:#111114;--border:#3f3f46;--muted:#a1a1aa;--green:#34d399;--blue:#93c5fd}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh}nav{min-height:76px;display:flex;justify-content:center;align-items:center;padding:12px;border-bottom:1px solid var(--border)}
+    *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh}nav{min-height:76px;display:flex;justify-content:center;align-items:center;padding:12px;border-bottom:1px solid var(--border)}
     .nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.nav a{min-height:44px;display:inline-flex;align-items:center;padding:10px 14px;border-radius:8px;color:var(--muted);text-decoration:none}.nav a:hover,.nav a.active{background:#27272a;color:var(--green)}
     main{width:min(980px,100%);margin:auto;padding:52px 24px 72px}h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 14px;letter-spacing:-.035em}h2{margin:0 0 8px;font-size:1.2rem}p{color:#cbd5e1;line-height:1.7}.intro{max-width:750px;margin:0 0 30px;color:#cbd5e1}
     .panel{border:1px solid var(--border);border-radius:14px;background:var(--surface);padding:26px;margin:22px 0}.auth-row,.panel-heading,.form-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.auth-row p{margin:4px 0 0;color:var(--muted)}
     .button{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid #52525b;border-radius:8px;background:#27272a;color:#fafafa;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s}.button:hover{border-color:#71717a;background:#303036}.button-primary{background:#166534;border-color:#15803d}.button-primary:hover{background:#15803d;border-color:#22c55e}.button:disabled{opacity:.58;cursor:wait}
-    .category-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:24px 0}.category-tab{justify-content:flex-start;text-align:left;min-height:58px}.category-tab[aria-pressed="true"]{border-color:var(--green);background:#123326;color:#fff}.category-tab:focus-visible{outline:2px solid var(--green);outline-offset:2px}
     .user-chip{display:flex;align-items:center;gap:10px;color:#e4e4e7}.avatar{width:34px;height:34px;border-radius:50%;background:#27272a}.status{min-height:24px;margin:12px 0 0;color:var(--muted);font-size:.94rem}.status[data-kind="error"]{color:#fca5a5}.status[data-kind="success"]{color:#86efac}.status a{color:var(--blue)}
     .form-grid,.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.field{display:grid;gap:8px}.field-full{grid-column:1/-1}.field label,.field legend{font-size:.94rem;font-weight:650;color:#f4f4f5}.field input[type="text"],.field textarea,.field select{width:100%;min-height:46px;border:1px solid #52525b;border-radius:8px;background:#09090b;color:#fafafa;padding:11px 12px;font:inherit}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #34d399;outline-offset:1px}.help{margin:0;color:var(--muted);font-size:.86rem;line-height:1.5}
     fieldset{margin:0;padding:0;border:0;min-width:0}.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}.choice{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 12px;border:1px solid #3f3f46;border-radius:8px;background:var(--surface-2);color:#e4e4e7;font-size:.93rem}.choice input{width:17px;height:17px;accent-color:var(--green)}.service-list{display:grid;gap:10px;margin-top:14px}.service-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px}.service-row input[type="text"]{width:100%;min-height:46px;border:1px solid #52525b;border-radius:8px;background:#09090b;color:#fafafa;padding:11px 12px;font:inherit}.service-row button{min-width:44px;padding:0;font-size:1.35rem}.service-add{margin-top:10px;width:46px;font-size:1.35rem}.field[hidden]{display:none}.category-panel{margin-top:2px;padding:18px;border:1px solid #3f3f46;border-radius:10px;background:#111114}.category-panel[hidden]{display:none}.form-actions{margin-top:24px;justify-content:flex-end}.review-note{border-left:3px solid #34d399;padding:2px 0 2px 14px;color:var(--muted);font-size:.9rem}
     footer{padding:24px;border-top:1px solid var(--border);color:var(--muted);text-align:center}a{color:var(--blue)}
-    @media(max-width:650px){main{padding:36px 16px 54px}.panel{padding:20px 16px}.form-grid,.field-grid,.category-tabs{grid-template-columns:1fr}.field-full{grid-column:auto}.auth-row{align-items:flex-start}.form-actions .button{width:100%}}
+    @media(max-width:650px){main{padding:36px 16px 54px}.panel{padding:20px 16px}.form-grid,.field-grid{grid-template-columns:1fr}.field-full{grid-column:auto}.auth-row{align-items:flex-start}.form-actions .button{width:100%}}
   </style>
 </head>
 <body>
   <nav aria-label="Main navigation"><div class="nav">
-    <a href="/" data-no-gate="true">Home</a><a href="/modx/" class="active" aria-current="page" data-no-gate="true">ModX Cheat Tables</a>
+    <a href="/" data-no-gate="true">Home</a><a href="/modx/cheat-tables/" data-no-gate="true">ModX Cheat Tables</a><a href="/modx/" class="active" aria-current="page" data-no-gate="true">Upload</a>
     <a href="https://github.com/rileyadams05/Vortex-Prime-emu/wiki" target="_blank" rel="noopener noreferrer" data-no-gate="true">Docs</a><a href="/help/" data-no-gate="true">Help</a>
   </div></nav>
   <main>
-    <h1>ModX Cheat Tables</h1>
-    <p class="intro">Choose where the cheats or mods apply, then sign in with GitHub to send the game details for review.</p>
-    <div class="category-tabs" role="group" aria-label="ModX cheat and mod categories">
-      <button class="button category-tab" type="button" data-category="official_pc_port" aria-pressed="true" aria-controls="contributionForm">Official PC port</button>
-      <button class="button category-tab" type="button" data-category="unofficial_pc_port" aria-pressed="false" aria-controls="contributionForm">Unofficial PC port</button>
-      <button class="button category-tab" type="button" data-category="nxe" aria-pressed="false" aria-controls="contributionForm">NXE · Xbox Developer Mode</button>
-      <button class="button category-tab" type="button" data-category="ps5" aria-pressed="false" aria-controls="contributionForm">PS5 cheats / mods</button>
-    </div>
+    <h1>Upload to ModX</h1>
+    <p class="intro">Sign in with GitHub, describe the game and where its cheats or mods apply, then submit the details for review.</p>
 
     <section class="panel" aria-labelledby="account-title">
       <div class="auth-row">
@@ -47,7 +40,7 @@
     <form id="contributionForm" class="panel" hidden>
       <div class="panel-heading"><div><h2>Game and support details</h2><p class="help">These details will be included in a ModX pull request for review.</p></div></div>
       <div class="form-grid">
-        <div class="field" hidden>
+        <div class="field">
           <label for="catalogCategory">Category</label>
           <select id="catalogCategory" name="category">
             <option value="official_pc_port">Official PC port</option>
@@ -115,12 +108,11 @@
 
     <p>Read the <a href="https://github.com/rileyadams05/ModX" target="_blank" rel="noopener noreferrer">ModX repository</a>.</p>
   </main>
-  <footer>ModX Cheat Tables · Vortex Prime EMU</footer>
+  <footer>ModX Upload · Vortex Prime EMU</footer>
   <script>
     (() => {
       const form = document.getElementById('contributionForm');
       const category = document.getElementById('catalogCategory');
-      const categoryTabs = [...document.querySelectorAll('.category-tab')];
       const pcOptions = document.getElementById('pcOptions');
       const gameIdField = document.getElementById('gameIdField');
       const gameIdInput = document.getElementById('gameId');
@@ -193,7 +185,6 @@
       const nxeEmulators = () => [...nxeEmulatorList.querySelectorAll('input[name="nxeEmulators"]')].map((input) => input.value.trim()).filter(Boolean);
       const switchCategory = () => {
         const value = category.value;
-        categoryTabs.forEach((tab) => { tab.setAttribute('aria-pressed', String(tab.dataset.category === value)); });
         pcOptions.hidden = value !== 'official_pc_port' && value !== 'unofficial_pc_port';
         unofficialPortField.hidden = value !== 'unofficial_pc_port';
         unofficialPortSource.required = value === 'unofficial_pc_port';
@@ -209,12 +200,13 @@
         serviceList.querySelectorAll('input[name="services"]').forEach((input) => { input.required = value === 'official_pc_port'; });
         document.getElementById('ps5GameVersion').required = value === 'ps5';
       };
-      categoryTabs.forEach((tab) => tab.addEventListener('click', () => { category.value = tab.dataset.category; switchCategory(); (form.hidden ? document.getElementById('account-title') : form).scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
       category.addEventListener('change', switchCategory);
       addServiceButton.addEventListener('click', () => addServiceRow());
       addConsolePlatformButton.addEventListener('click', () => addConsolePlatformRow());
       addNxeTargetButton.addEventListener('click', () => addNxeTargetRow());
       addNxeEmulatorButton.addEventListener('click', () => addNxeEmulatorRow());
+      const requestedCategory = new URLSearchParams(location.search).get('category');
+      if (['official_pc_port', 'unofficial_pc_port', 'nxe', 'ps5'].includes(requestedCategory)) category.value = requestedCategory;
       resetServiceRows();
       resetConsolePlatformRows();
       resetNxeTargetRows();

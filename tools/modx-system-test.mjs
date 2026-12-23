@@ -101,12 +101,15 @@ assert.equal(normalized.release.asset.downloadUrl, 'https://github.com/Riley/wat
 assert.equal('downloadUrl' in normalized, false);
 
 const publishHtml = await readFile(join(root, 'docs', 'modx', 'index.html'), 'utf8');
+const cheatTablesHtml = await readFile(join(root, 'docs', 'modx', 'cheat-tables', 'index.html'), 'utf8');
 const uploadsHtml = await readFile(join(root, 'docs', 'modx', 'my-uploads.html'), 'utf8');
 const homepageHtml = await readFile(join(root, 'docs', 'index.html'), 'utf8');
-assert.match(publishHtml, /<h1>ModX Cheat Tables<\/h1>/);
+assert.match(publishHtml, /<h1>Upload to ModX<\/h1>/);
+assert.match(cheatTablesHtml, /<h1>ModX Cheat Tables<\/h1>/);
 assert.match(publishHtml, /<h2>Game and support details<\/h2>/);
 assert.match(publishHtml, /Continue with GitHub/);
-assert.match(publishHtml, /data-category="official_pc_port"[\s\S]*data-category="unofficial_pc_port"[\s\S]*data-category="nxe"[\s\S]*data-category="ps5"/);
+assert.match(cheatTablesHtml, /data-category="official_pc_port"[\s\S]*data-category="unofficial_pc_port"[\s\S]*data-category="nxe"[\s\S]*data-category="ps5"/);
+assert.doesNotMatch(publishHtml, /class="category-button"/);
 assert.match(publishHtml, /id="ps5ContentType"[\s\S]*id="ps5GameVersion"/);
 assert.match(publishHtml, /id="unofficialPortSource"/);
 assert.match(worker, /'official_pc_port', 'unofficial_pc_port', 'nxe', 'ps5'/);
@@ -133,12 +136,13 @@ assert.match(uploadsHtml, /<h1>ModX submissions are being prepared<\/h1>/);
 assert.match(uploadsHtml, /old account uploads view is retired/i);
 assert.match(uploadsHtml, /href="\/modx\/"/);
 assert.doesNotMatch(uploadsHtml, /<form\b|\/api\/modx\/my-tables/i, 'retired uploads view must not expose inactive controls');
-for (const html of [publishHtml, homepageHtml, uploadsHtml]) {
+for (const html of [publishHtml, cheatTablesHtml, homepageHtml, uploadsHtml]) {
   assert.equal(html.includes('community.html'), false, 'public community catalogue link remains');
   assert.equal(html.includes('View Community Tables'), false, 'public community catalogue label remains');
   assert.equal(html.includes('Manage my listings'), false, 'website listing-management label remains');
 }
-assert.match(homepageHtml, /href="\/modx\/"[^>]*>ModX Cheat Tables<\/a>/);
+assert.match(homepageHtml, /href="\/modx\/"[^>]*>Upload<\/a>/);
+assert.match(homepageHtml, /href="\/modx\/cheat-tables\/"[^>]*>ModX Cheat Tables<\/a>/);
 assert.doesNotMatch(homepageHtml, /\/modx\/my-uploads\.html|accountModxToggle|accountModxMenu/, 'retired uploads controls remain on the homepage');
 assert.equal(worker.includes("request.formData()\n  const file = form.get('file')"), false);
 assert.equal(worker.includes('ModX catalogue requests must use JSON; file uploads are not accepted.'), true);

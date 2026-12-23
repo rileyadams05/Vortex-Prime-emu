@@ -7,6 +7,7 @@ const source = await readFile(new URL('../docs/assets/js/fpkg-release.js', impor
 const releaseModule = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
 const home = await readFile(new URL('../docs/index.html', import.meta.url), 'utf8');
 const modxPage = await readFile(new URL('../docs/modx/index.html', import.meta.url), 'utf8');
+const cheatTablesPage = await readFile(new URL('../docs/modx/cheat-tables/index.html', import.meta.url), 'utf8');
 const workflow = await readFile(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8');
 const retirement = await readFile(new URL('../docs/bgft/index.html', import.meta.url), 'utf8');
 const retirementWorker = await readFile(new URL('../docs/bgft/sw.js', import.meta.url), 'utf8');
@@ -75,11 +76,11 @@ function restoreGlobals() {
 }
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-test('homepage places ModX Cheat Tables between Repository and Install in the ModX card', () => {
+test('homepage gives Upload and ModX Cheat Tables separate buttons', () => {
   const cards = [...home.matchAll(/<div class="project-card" aria-label="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(cards, ['NXE project', 'FPKG Builder project', 'ModX project']);
   assert.ok(home.includes('href="https://github.com/rileyadams05/ModX" target="_blank" rel="noopener noreferrer">Repository</a>'));
-  assert.match(home, /<div class="project-links" aria-label="ModX project actions">\s*<a[^>]*>Repository<\/a>\s*<a[^>]*href="\/modx\/"[^>]*>ModX Cheat Tables<\/a>\s*<button[^>]*id="modxInstallButton"/);
+  assert.match(home, /<div class="project-links" aria-label="ModX project actions">\s*<a[^>]*>Repository<\/a>\s*<a[^>]*href="\/modx\/"[^>]*>Upload<\/a>\s*<a[^>]*href="\/modx\/cheat-tables\/"[^>]*>ModX Cheat Tables<\/a>\s*<button[^>]*id="modxInstallButton"/);
   assert.doesNotMatch(home, /class="(?:mobile-)?nav-link"[^>]*>ModX Cheat Tables/);
   assert.match(home, /id="modxInstallButton"[^>]+aria-controls="modxReleaseDialog"/);
   assert.match(home, /id="modxReleaseDialog"/);
@@ -87,7 +88,9 @@ test('homepage places ModX Cheat Tables between Repository and Install in the Mo
   assert.match(home, /id="modxProjectInstallers">Not released yet/);
   assert.doesNotMatch(home, /BGFT|bgft/i);
   assert.doesNotMatch(home, /bgft-pwa-install|pwa-install-0.7.0/);
-  assert.ok(modxPage.includes('<h1>ModX Cheat Tables</h1>'));
+  assert.ok(modxPage.includes('<h1>Upload to ModX</h1>'));
+  assert.ok(cheatTablesPage.includes('<h1>ModX Cheat Tables</h1>'));
+  assert.match(cheatTablesPage, /data-category="official_pc_port"[\s\S]*data-category="unofficial_pc_port"[\s\S]*data-category="nxe"[\s\S]*data-category="ps5"/);
   assert.match(modxPage, /<a href="\/"[^>]*>Home<\/a>/);
   assert.match(modxPage, /<a href="\/help\/"[^>]*>Help<\/a>/);
 });
