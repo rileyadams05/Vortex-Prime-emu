@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 // Run manually after reviewing the source repos. The output is public website data.
 const sources = new Map([
   ['gta-vi-trainer', 'GTA-VI-Trainer'],
+  ['watch-dogs-trainer', 'Watch-Dogs-ModX'],
 ]);
 const catalogPath = new URL('../docs/modx/cheat-tables/catalog.json', import.meta.url);
 const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));

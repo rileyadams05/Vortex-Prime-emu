@@ -11,8 +11,9 @@ const css = await readFile(new URL('catalogue.css', root), 'utf8');
 const cheats = normalizeCatalog(data);
 
 test('search starts with all cheats and filters by title and category', () => {
-  assert.deepEqual(cheats.map((item) => item.name), ['GTA VI Trainer']);
-  assert.deepEqual(filterCheats(cheats, 'all', 'watch dogs'), []);
+  assert.deepEqual(cheats.map((item) => item.name), ['GTA VI Trainer', 'Watch Dogs Trainer']);
+  assert.deepEqual(filterCheats(cheats, 'all', 'watch dogs').map((item) => item.id), ['watch-dogs-trainer']);
+  assert.deepEqual(filterCheats(cheats, 'official_pc_port').map((item) => item.id), ['watch-dogs-trainer']);
   assert.deepEqual(filterCheats(cheats, 'unofficial_pc_port', '').map((item) => item.id), ['gta-vi-trainer']);
   assert.deepEqual(filterCheats(cheats, 'ps5', ''), []);
 });
@@ -40,8 +41,11 @@ test('repository tree contains browsable folders and files without public downlo
   const trainerFiles = directoryEntries(gta.files, 'trainer-source/').map((item) => item.name);
   assert.ok(trainerFiles.includes('MOD X.ct') && trainerFiles.includes('Cargo.toml'));
   assert.ok(gta.files.length > 100);
+  assert.equal(gta.githubUrl, '');
+  const watchDogs = cheats.find((item) => item.id === 'watch-dogs-trainer');
+  assert.equal(watchDogs.githubUrl, 'https://github.com/rileyadams05/Watch-Dogs-ModX');
+  assert.ok(directoryEntries(watchDogs.files).some((item) => item.name === 'WD-Trainer v1.04.CT'));
   for (const cheat of cheats) {
-    assert.equal(cheat.githubUrl, '');
     assert.equal(cheat.backupUrl, '');
     assert.ok(cheat.files.every((file) => !('downloadUrl' in file)));
   }

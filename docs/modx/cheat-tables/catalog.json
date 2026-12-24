@@ -783,6 +783,81 @@
           "size": 8912
         }
       ]
+    },
+    {
+      "id": "watch-dogs-trainer",
+      "name": "Watch Dogs Trainer",
+      "category": "official_pc_port",
+      "summary": "18 single-player cheats for Watch Dogs (2014) on PC by BUDM4N. Steam verified by the project.",
+      "version": "1.04",
+      "readme": "# Watch Dogs | Mod X\n\nBUDM4N’s trainer adds 18 single-player cheats to Watch Dogs (2014), PC game build 1.06.329.\n\n## Compatibility\n\n- Steam: verified by the project.\n- Ubisoft Connect (standalone): awaiting community testing.\n- Epic Games Store: awaiting community testing.\n\n## Available cheats\n\n- Player: Infinite Health, Infinite Focus, Fast Kill\n- Weapons & Items: Infinite Ammo & Items, No Reload\n- Vehicles: Infinite Vehicle Health\n- Hacking & Digital Trips: Infinite Phone Battery, Freeze Hacking Timer, Infinite Digital Trip Time, Infinite Spider-Tank Energy\n- Stealth & Police: Undetected in Missions, Undetected by Police, No Wanted Level\n- Progression: Infinite Cash, Infinite Skill Points, Full Reputation, Max Level (50), Max XP (127,500)\n\nThe trainer is licensed under GNU GPL v3.0. The GitHub repository has the cheat table and tracks compatibility reports.",
+      "githubUrl": "https://github.com/rileyadams05/Watch-Dogs-ModX",
+      "files": [
+        {
+          "path": ".gitattributes",
+          "size": 102
+        },
+        {
+          "path": ".gitignore",
+          "size": 448
+        },
+        {
+          "path": "LICENSE",
+          "size": 35149
+        },
+        {
+          "path": "README.md",
+          "size": 1199
+        },
+        {
+          "path": "WD-Trainer v1.04.CT",
+          "size": 32820
+        },
+        {
+          "path": "modx.json",
+          "size": 3295
+        },
+        {
+          "path": "tools/audit-trainer.js",
+          "size": 3301
+        },
+        {
+          "path": "tools/ce-bridge-client.js",
+          "size": 1156
+        },
+        {
+          "path": "tools/check-build.js",
+          "size": 1136
+        },
+        {
+          "path": "tools/compatibility.json",
+          "size": 558
+        },
+        {
+          "path": "tools/file-drop/Drag.cs",
+          "size": 2295
+        },
+        {
+          "path": "tools/file-drop/file-drop.csproj",
+          "size": 299
+        },
+        {
+          "path": "tools/game-files.js",
+          "size": 1397
+        },
+        {
+          "path": "tools/input-runner/Runner.cs",
+          "size": 7192
+        },
+        {
+          "path": "tools/input-runner/input-runner.csproj",
+          "size": 412
+        },
+        {
+          "path": "tools/verify-live-sites.js",
+          "size": 1080
+        }
+      ]
     }
   ]
 }
