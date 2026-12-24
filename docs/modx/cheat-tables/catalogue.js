@@ -1,6 +1,7 @@
 export const CATEGORY_LABELS = Object.freeze({
   official_pc_port: 'Official PC port',
   unofficial_pc_port: 'Unofficial PC port',
+  emulators: 'PC EMU',
   nxe: 'NXE · Xbox Developer Mode',
   ps5: 'Jailbroken PS5',
 });

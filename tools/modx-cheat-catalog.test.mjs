@@ -17,6 +17,22 @@ test('search starts with all cheats and filters by title and category', () => {
   assert.deepEqual(filterCheats(cheats, 'ps5', ''), []);
 });
 
+test('PC EMU only shows emulator cheats and supports search', () => {
+  assert.match(page, /data-category="emulators" aria-pressed="false">PC EMU<\/button>/);
+  assert.deepEqual(filterCheats(cheats, 'emulators'), []);
+
+  const emulatorCheat = {
+    id: 'test-emulator-cheat',
+    name: 'Test emulator game',
+    category: 'emulators',
+    files: [],
+  };
+  const entries = normalizeCatalog({ schemaVersion: 1, cheats: [...data.cheats, emulatorCheat] });
+  assert.deepEqual(filterCheats(entries, 'emulators', 'test game').map((item) => item.id), [emulatorCheat.id]);
+  assert.deepEqual(filterCheats(entries, 'emulators', 'GTA VI'), []);
+  assert.equal(filterCheats(entries, 'all').length, entries.length);
+});
+
 test('repository tree contains browsable folders and files without public downloads', () => {
   const gta = cheats.find((item) => item.id === 'gta-vi-trainer');
   const folders = directoryEntries(gta.files).filter((item) => item.kind === 'folder').map((item) => item.name);
