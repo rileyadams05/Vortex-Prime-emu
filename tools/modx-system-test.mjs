@@ -143,7 +143,7 @@ for (const html of [publishHtml, cheatTablesHtml, homepageHtml, uploadsHtml]) {
   assert.equal(html.includes('View Community Tables'), false, 'public community catalogue label remains');
   assert.equal(html.includes('Manage my listings'), false, 'website listing-management label remains');
 }
-assert.match(homepageHtml, /href="\/modx\/"[^>]*>Upload<\/a>/);
+assert.doesNotMatch(homepageHtml, /href="\/modx\/"[^>]*>Upload<\/a>/);
 assert.match(homepageHtml, /href="\/modx\/cheat-tables\/"[^>]*>ModX Cheat Tables<\/a>/);
 assert.doesNotMatch(homepageHtml, /\/modx\/my-uploads\.html|accountModxToggle|accountModxMenu/, 'retired uploads controls remain on the homepage');
 assert.equal(worker.includes("request.formData()\n  const file = form.get('file')"), false);
