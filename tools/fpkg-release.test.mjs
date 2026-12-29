@@ -9,7 +9,7 @@ const { formatAssetSize, getReleaseVersion, selectInstallerAssets } = releaseMod
 assert.doesNotMatch(source, /Cached release information · checked/);
 assert.doesNotMatch(source, /\$\{version\} \(cached\)/);
 assert.match(source, /setStatus\(freshness\.retry \? freshness\.message/);
-assert.match(source, /repository: 'rileyadams05\/FPKG-Builder'/);
+assert.doesNotMatch(source, /repository: 'rileyadams05\/FPKG-Builder'/);
 assert.match(source, /api\.github\.com\/repos\/\$\{config\.repository\}\/releases\/latest/);
 assert.match(source, /link\.dataset\.noGate = 'true'/);
 

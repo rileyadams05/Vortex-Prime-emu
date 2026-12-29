@@ -257,11 +257,6 @@ function initializeDialog(config) {
 
 const RELEASE_DIALOGS = [
     {
-        repository: 'rileyadams05/FPKG-Builder', projectName: 'FPKG Builder', assetMode: 'fpkg', cacheKey: 'vortex-prime:fpkg-builder:latest-release:v1',
-        buttonId: 'fpkgBuilderInstallButton', dialogId: 'fpkgReleaseDialog', prefix: 'fpkgRelease',
-        cardVersionId: 'fpkgProjectVersion'
-    },
-    {
         repository: 'rileyadams05/ModX', projectName: 'ModX', assetMode: 'modx',
         buttonId: 'modxInstallButton', dialogId: 'modxReleaseDialog', prefix: 'modxRelease',
         cardVersionId: 'modxProjectVersion', cardInstallersId: 'modxProjectInstallers'

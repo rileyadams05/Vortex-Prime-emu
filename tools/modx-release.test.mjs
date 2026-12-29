@@ -78,7 +78,9 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 test('homepage offers ModX Cheat Tables and downloads', () => {
   const cards = [...home.matchAll(/<div class="project-card" aria-label="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(cards, ['NXE project', 'FPKG Builder project', 'ModX project']);
+  assert.deepEqual(cards, ['NXE project', 'VODKA project', 'ModX project']);
+  assert.match(home, /aria-label="VODKA project"[\s\S]*href="https:\/\/git\.vodka\.build\/skuza\/vodka"[\s\S]*href="https:\/\/git\.vodka\.build\/skuza\/vodka\/releases"/);
+  assert.doesNotMatch(home, /FPKG Builder|fpkgReleaseDialog|fpkgBuilderInstallButton/);
   assert.ok(home.includes('href="https://github.com/rileyadams05/ModX" target="_blank" rel="noopener noreferrer">Repository</a>'));
   assert.match(home, /<div class="project-links" aria-label="ModX project actions">\s*<a[^>]*>Repository<\/a>\s*<a[^>]*href="\/modx\/cheat-tables\/"[^>]*>ModX Cheat Tables<\/a>\s*<button[^>]*id="modxInstallButton"/);
   assert.doesNotMatch(home, /class="(?:mobile-)?nav-link"[^>]*>ModX Cheat Tables/);
