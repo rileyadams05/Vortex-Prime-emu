@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const worker = await readFile(join(root, 'cloudflare', 'worker.js'), 'utf8');
-const workerModule = await import(`data:text/javascript;base64,${Buffer.from(worker).toString('base64')}`);
+const workerModule = await import(new URL('../cloudflare/worker.js', import.meta.url));
 const {
   normalizeModxTableRecord,
   parseGithubReleaseUrl,

@@ -1,3 +1,5 @@
+import { handleVodkaFluxer } from './vodka-fluxer.js';
+
 const PRODUCTION_ORIGINS = [
   'https://vortex-prime-emu.com',
   'https://rileyadams05.github.io',
@@ -72,6 +74,11 @@ export default {
     const path = url.pathname.replace(/^\/+/, '');
 
     try {
+      if (path.startsWith('api/vodka/fluxer/')) {
+        const response = await handleVodkaFluxer(request, env, path);
+        if (response) return response;
+      }
+
       if (path === 'api/auth/logout') {
         return handleLogout(env, allowedOrigin);
       }

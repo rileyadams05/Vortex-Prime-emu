@@ -20,3 +20,6 @@ class_name = "NxePairSession"
 [[migrations]]
 tag = "nxe-pair-v1"
 new_sqlite_classes = ["NxePairSession"]
+
+[vars]
+FLUXER_CLIENT_ID = "1587453530149490691"

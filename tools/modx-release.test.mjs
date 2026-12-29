@@ -81,7 +81,7 @@ test('homepage links public repositories and keeps downloads pending', () => {
   assert.deepEqual(cards, ['NXE project', 'VODKA project', 'ModX project']);
   const vodkaCard = home.match(/<div class="project-card" aria-label="VODKA project">([\s\S]*?)<div class="project-card" aria-label="ModX project">/)?.[1];
   assert.ok(vodkaCard);
-  assert.match(vodkaCard, /href="https:\/\/git\.gtahub\.st\/BUDM4N\/VODKA"[^>]*>Repository<\/a>[\s\S]*<button[^>]*disabled[^>]*>Download<\/button>[\s\S]*<button[^>]*disabled[^>]*>GTA VI online<\/button>/);
+  assert.match(vodkaCard, /href="https:\/\/git\.gtahub\.st\/BUDM4N\/VODKA"[^>]*>Repository<\/a>[\s\S]*<button[^>]*disabled[^>]*>Download<\/button>[\s\S]*<a[^>]*href="\/vodka\/online\/"[^>]*>GTA VI online<\/a>/);
   assert.doesNotMatch(vodkaCard, /skuza|git\.vodka\.build/);
   assert.doesNotMatch(home, /FPKG Builder|fpkgReleaseDialog|fpkgBuilderInstallButton/);
   const modxCard = home.match(/<div class="project-card" aria-label="ModX project">([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>\s*<!-- Help Page -->/)?.[1];

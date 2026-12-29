@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VODKA Online: optional FasterMP integration and Fluxer website sign-in.">
+  <meta name="theme-color" content="#09090b">
+  <title>VODKA Online | Vortex Prime EMU</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #09090b; color: #fafafa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.6; }
+    a { color: #6ee7b7; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #6ee7b7; outline-offset: 3px; }
+    .wrap { width: min(1060px, calc(100% - 2rem)); margin: 0 auto; }
+    header { border-bottom: 1px solid #303036; padding: 1.1rem 0; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { color: #fff; font-weight: 800; text-decoration: none; }
+    main { padding: 3rem 0 5rem; }
+    h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.08; margin: .5rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 0 0 .8rem; }
+    p { color: #c4c4cc; margin: .4rem 0 1rem; }
+    .eyebrow { color: #6ee7b7; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: .75rem; }
+    .lead { font-size: 1.15rem; max-width: 750px; }
+    .status { display: inline-block; color: #fcd34d; border: 1px solid #785e23; background: #302815; border-radius: 999px; padding: .3rem .75rem; font-weight: 700; font-size: .8rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.5rem 0 2rem; align-items: center; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .7rem 1rem; border-radius: 10px; background: #27272a; border: 1px solid #52525b; color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .button:hover { background: #34343a; }
+    .button.primary { background: #059669; border-color: #34d399; }
+    .button.primary:hover { background: #047857; }
+    .button:disabled { opacity: .6; cursor: not-allowed; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 1.2rem; margin: 2rem 0; }
+    .panel { border: 1px solid #3f3f46; border-radius: 16px; background: #18181b; padding: 1.4rem; }
+    .panel p:last-child { margin-bottom: 0; }
+    .steps { padding-left: 1.4rem; color: #c4c4cc; }
+    .steps li { margin: .85rem 0; padding-left: .2rem; }
+    #fluxerStatus { min-height: 1.6em; }
+    footer { border-top: 1px solid #303036; padding: 2rem 0; color: #a1a1aa; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a class="brand" href="/">Vortex Prime EMU</a><a href="/">Back to projects</a></div></header>
+  <main class="wrap">
+    <span class="eyebrow">VODKA Online</span>
+    <h1>Multiplayer through VODKA</h1>
+    <p class="lead">VODKA Online is the planned optional launcher integration for <a href="https://fastermp.app/" target="_blank" rel="noopener noreferrer">FasterMP</a>. Players will be able to install FasterMP from VODKA, browse its live public servers and player counts, and join compatible servers from VODKA’s Online screen. FasterMP provides the multiplayer client and server network; VODKA provides the launcher experience.</p>
+    <span class="status">Launcher integration in progress</span>
+
+    <div class="actions">
+      <a class="button" href="https://fastermp.app/servers" target="_blank" rel="noopener noreferrer">Browse live FasterMP servers</a>
+      <a class="button" href="https://fastermp.app/hosting" target="_blank" rel="noopener noreferrer">Host or manage a server at FasterMP</a>
+    </div>
+
+    <div class="grid">
+      <section class="panel" aria-labelledby="plan-title">
+        <h2 id="plan-title">How VODKA Online is planned to work</h2>
+        <ol class="steps">
+          <li>Choose the optional FasterMP client in VODKA. VODKA will download it from FasterMP and verify the release before installing it.</li>
+          <li>Open VODKA’s Online screen to see the same public server directory and current player counts published by FasterMP.</li>
+          <li>Choose a compatible server. VODKA will start the game with FasterMP enabled for that session and join the server you selected.</li>
+          <li>Guest servers will remain available without a Fluxer account. For a server that requires Fluxer, the player will choose that server and approve the account sharing needed for that join.</li>
+        </ol>
+        <p>This is the integration plan. Server joining and installation from VODKA have not been verified as complete.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="fluxer-title">
+        <h2 id="fluxer-title">Sign in with Fluxer</h2>
+        <p>Connect your Fluxer account to this website. You will enter your credentials and approve access only on Fluxer’s official pages. This sign-in uses the <code>identify</code> permission.</p>
+        <form action="/api/vodka/fluxer/login" method="get">
+          <button class="button primary" id="fluxerLogin" type="submit" disabled>Sign in with Fluxer</button>
+        </form>
+        <p id="fluxerStatus" role="status" aria-live="polite">Checking sign-in availability…</p>
+        <button class="button" id="fluxerLogout" type="button" hidden>Disconnect on this website</button>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="ownership-title">
+      <h2 id="ownership-title">FasterMP servers and hosting</h2>
+      <p>Public servers, player counts, multiplayer software, and hosting are provided by FasterMP and independent server hosts. Vortex Prime does not create or operate those servers. To create, configure, list, or manage a server, use <a href="https://fastermp.app/hosting" target="_blank" rel="noopener noreferrer">FasterMP’s official hosting page</a>.</p>
+      <p>FasterMP is an independent open source project. See its <a href="https://fastermp.app/docs" target="_blank" rel="noopener noreferrer">documentation</a> and <a href="https://fastermp.app/about" target="_blank" rel="noopener noreferrer">project credits</a>. VODKA is an optional integration and retains the applicable license notices when FasterMP components are distributed.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">Vortex Prime EMU · <a href="/privacy/">Privacy information</a></div></footer>
+  <script src="/assets/js/vodka-online.js" defer></script>
+</body>
+</html>
