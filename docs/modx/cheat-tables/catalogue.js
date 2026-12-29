@@ -15,34 +15,35 @@ const safeLink = (value) => {
   } catch { return ''; }
 };
 
+// Only uploaded release downloads from the configured repositories are accepted.
+export const RELEASE_SOURCES = Object.freeze({
+  'gta-vi-trainer': 'https://git.gtahub.st/BUDM4N/GTA-VI-Trainer',
+  'watch-dogs-trainer': 'https://github.com/rileyadams05/Watch-Dogs-ModX',
+});
+
 export function normalizeCatalog(data) {
-  if (data?.schemaVersion !== 1 || !Array.isArray(data.cheats)) throw new Error('The cheat catalogue is unavailable.');
+  if (data?.schemaVersion !== 2 || !Array.isArray(data.cheats)) throw new Error('The cheat catalogue is unavailable.');
   const ids = new Set();
   return data.cheats.map((item) => {
     if (!item || typeof item !== 'object' || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(item.id) || ids.has(item.id) || !CATEGORY_LABELS[item.category] || !safeText(item.name, 160).trim()) {
       throw new Error('The cheat catalogue contains an invalid entry.');
     }
     ids.add(item.id);
-    const files = Array.isArray(item.files) ? item.files.map((file) => {
-      const path = safeText(file?.path, 300);
-      if (!path || path.startsWith('/') || path.split('/').some((part) => !part || part === '.' || part === '..')) throw new Error('The cheat catalogue contains an invalid file path.');
-      return {
-        path,
-        size: Number.isSafeInteger(file.size) && file.size >= 0 ? file.size : null,
-        previewText: safeText(file.previewText, 200000),
-      };
-    }) : [];
+    const source = RELEASE_SOURCES[item.id];
+    const releaseUrl = safeLink(item.releaseUrl);
+    if (!source || !releaseUrl.startsWith(source + '/releases/tag/')) throw new Error('Invalid release URL.');
+    if (!Array.isArray(item.assets)) throw new Error('Invalid release assets.');
+    const assets = item.assets.map((asset) => {
+      const name = safeText(asset?.name, 200);
+      const url = safeLink(asset?.url);
+      if (!name || /[\\/]/.test(name) || !url.startsWith(source + '/releases/download/')) throw new Error('Invalid release asset.');
+      return { name, url, size: Number.isSafeInteger(asset.size) && asset.size >= 0 ? asset.size : null };
+    });
     return {
-      id: item.id,
-      name: safeText(item.name, 160),
-      category: item.category,
-      summary: safeText(item.summary, 500),
-      version: safeText(item.version, 80),
-      updatedAt: safeText(item.updatedAt, 40),
-      readme: safeText(item.readme, 100000),
-      files,
-      githubUrl: safeLink(item.githubUrl),
-      backupUrl: safeLink(item.backupUrl),
+      id: item.id, name: safeText(item.name, 160), category: item.category,
+      summary: safeText(item.summary, 500), version: safeText(item.version, 80),
+      updatedAt: safeText(item.updatedAt, 40), releaseUrl, assets,
+      githubUrl: safeLink(item.githubUrl), backupUrl: safeLink(item.backupUrl),
     };
   }).sort((a, b) => a.name.localeCompare(b.name));
 }
@@ -51,22 +52,6 @@ export function filterCheats(cheats, category = 'all', query = '') {
   const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   return cheats.filter((cheat) => (category === 'all' || cheat.category === category) && terms.every((term) =>
     `${cheat.name} ${cheat.summary} ${CATEGORY_LABELS[cheat.category]}`.toLocaleLowerCase().includes(term)));
-}
-
-export function directoryEntries(files, directory = '') {
-  const folders = new Set();
-  const directFiles = [];
-  for (const file of files) {
-    if (!file.path.startsWith(directory)) continue;
-    const remaining = file.path.slice(directory.length);
-    const slash = remaining.indexOf('/');
-    if (slash >= 0) folders.add(remaining.slice(0, slash));
-    else if (remaining) directFiles.push(file);
-  }
-  return [
-    ...[...folders].sort((a, b) => a.localeCompare(b)).map((name) => ({ kind: 'folder', name, path: `${directory}${name}/` })),
-    ...directFiles.sort((a, b) => a.path.localeCompare(b.path)).map((file) => ({ kind: 'file', name: file.path.slice(directory.length), file })),
-  ];
 }
 
 if (typeof document !== 'undefined') {
@@ -79,7 +64,6 @@ if (typeof document !== 'undefined') {
   let cheats = [];
   let category = 'all';
   let selected = null;
-  let directory = '';
 
   const empty = (container, message) => {
     const node = document.createElement('div');
@@ -103,24 +87,6 @@ if (typeof document !== 'undefined') {
     link.rel = 'noopener noreferrer';
     container.append(link);
   };
-  const renderReadme = (container, markdown) => {
-    const nodes = [];
-    let list = null;
-    for (const line of markdown.split(/\r?\n/)) {
-      if (!line.trim()) { list = null; continue; }
-      const heading = /^(#{1,3})\s+(.+)$/.exec(line);
-      if (heading) {
-        const node = document.createElement(heading[1].length === 1 ? 'h2' : 'h3');
-        node.textContent = heading[2]; nodes.push(node); list = null;
-      } else if (/^[-*]\s+/.test(line)) {
-        if (!list) { list = document.createElement('ul'); nodes.push(list); }
-        const item = document.createElement('li'); item.textContent = line.replace(/^[-*]\s+/, ''); list.append(item);
-      } else {
-        const node = document.createElement('p'); node.textContent = line; nodes.push(node); list = null;
-      }
-    }
-    container.replaceChildren(...nodes);
-  };
   const renderResults = () => {
     const shown = filterCheats(cheats, category, search.value);
     byId('resultCount').textContent = `${shown.length} ${shown.length === 1 ? 'cheat' : 'cheats'}`;
@@ -143,49 +109,40 @@ if (typeof document !== 'undefined') {
   };
   const renderFiles = () => {
     const container = byId('repositoryFiles');
-    const entries = directoryEntries(selected.files, directory);
-    byId('repositoryPath').textContent = directory ? `${selected.name} / ${directory}` : `${selected.name} /`;
-    byId('previewSection').hidden = true;
-    const rows = [];
-    if (directory) {
-      const up = document.createElement('button'); up.type = 'button'; up.className = 'file-row'; up.textContent = '↰ Parent directory';
-      up.addEventListener('click', () => { directory = directory.slice(0, -1).replace(/[^/]+$/, ''); renderFiles(); });
-      rows.push(up);
+    if (!selected.assets.length) {
+      empty(container, 'No release downloads have been published yet.');
+      return;
     }
-    for (const entry of entries) {
-      const row = document.createElement('button'); row.type = 'button'; row.className = 'file-row';
-      const name = document.createElement('strong'); name.className = 'file-name'; name.textContent = `${entry.kind === 'folder' ? '📁' : '📄'} ${entry.name}`;
-      row.append(name);
-      if (entry.kind === 'folder') row.addEventListener('click', () => { directory = entry.path; renderFiles(); });
-      else row.addEventListener('click', () => {
-        byId('previewTitle').textContent = entry.file.path;
-        byId('filePreview').textContent = entry.file.previewText || 'No public preview is available for this file.';
-        byId('previewLinks').replaceChildren();
-        byId('previewSection').hidden = false;
-      });
-      rows.push(row);
-    }
-    if (rows.length) container.replaceChildren(...rows);
-    else empty(container, 'No public files are listed for this cheat yet.');
+    container.replaceChildren(...selected.assets.map((asset) => {
+      const row = document.createElement('a');
+      row.className = 'file-row';
+      row.href = asset.url;
+      row.target = '_blank';
+      row.rel = 'noopener noreferrer';
+      const name = document.createElement('strong');
+      name.className = 'file-name';
+      name.textContent = asset.name;
+      const action = document.createElement('span');
+      action.textContent = 'Download';
+      row.append(name, action);
+      return row;
+    }));
   };
   const showRepository = (id, push = false) => {
     const cheat = cheats.find((item) => item.id === id);
     if (!cheat) return;
     selected = cheat;
-    directory = '';
     catalogView.hidden = true;
     repositoryView.hidden = false;
     byId('repositoryTitle').textContent = cheat.name;
     byId('repositorySummary').textContent = cheat.summary;
     const meta = byId('repositoryMeta'); meta.replaceChildren();
     addBadge(meta, CATEGORY_LABELS[cheat.category]);
-    addBadge(meta, cheat.version ? `Version ${cheat.version}` : 'In development');
+    addBadge(meta, cheat.version || 'Latest release');
     addBadge(meta, cheat.updatedAt ? `Updated ${cheat.updatedAt}` : '');
     const links = byId('repositoryLinks'); links.replaceChildren();
-    addLink(links, 'GitHub repository', cheat.githubUrl);
+    addLink(links, 'Release notes', cheat.releaseUrl);
     addLink(links, 'Google Drive backup', cheat.backupUrl);
-    byId('readmeSection').hidden = !cheat.readme;
-    renderReadme(byId('repositoryReadme'), cheat.readme);
     renderFiles();
     if (push) history.pushState(null, '', `?cheat=${encodeURIComponent(id)}`);
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -224,3 +181,4 @@ if (typeof document !== 'undefined') {
     empty(results, error instanceof Error ? error.message : 'The cheat catalogue could not be loaded.');
   });
 }
+
