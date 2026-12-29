@@ -81,6 +81,14 @@ function json(payload, status = 200, headers = {}) {
   });
 }
 
+function avatarUrl(user) {
+  if (!user?.id || !/^\d{15,24}$/.test(String(user.id))) return null;
+  if (user.avatar && /^(?:a_)?[A-Za-z0-9_-]{1,128}$/.test(user.avatar)) {
+    return `https://fluxerusercontent.com/avatars/${user.id}/${user.avatar}.webp?size=128&animated=false`;
+  }
+  return `https://fluxerstatic.com/avatars/${BigInt(user.id) % 6n}.png`;
+}
+
 async function revokeTokens(env, tokens) {
   if (!tokens?.refresh_token) return false;
   const response = await fetch(`${FLUXER_API}/token/revoke`, {
@@ -145,8 +153,11 @@ export async function handleVodkaFluxer(request, env, path) {
       const profile = await profileResponse.json().catch(() => null);
       if (!profileResponse.ok || !/^\d{15,24}$/.test(String(profile?.sub || '')) || profile.bot === true) throw new Error('Profile lookup failed');
       if (!await revokeTokens(env, tokens)) throw new Error('Token revocation failed');
-      const name = String(profile.global_name || profile.username || 'Fluxer player').slice(0, 100);
-      const session = await seal(env, 'session', { id: String(profile.sub), name, exp: Date.now() + SESSION_SECONDS * 1000 });
+      const username = typeof profile.username === 'string' ? profile.username.trim().slice(0, 100) : '';
+      if (!username) throw new Error('Invalid username');
+      const avatar = typeof profile.avatar === 'string' && /^(?:a_)?[A-Za-z0-9_-]{1,128}$/.test(profile.avatar)
+        ? profile.avatar : null;
+      const session = await seal(env, 'session', { id: String(profile.sub), username, avatar, exp: Date.now() + SESSION_SECONDS * 1000 });
       return redirect('connected', [clearTransaction, cookie(SESSION_COOKIE, session, SESSION_SECONDS)]);
     } catch {
       if (tokens?.refresh_token) await revokeTokens(env, tokens).catch(() => false);
@@ -156,7 +167,10 @@ export async function handleVodkaFluxer(request, env, path) {
   if (path === 'api/vodka/fluxer/session') {
     if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405);
     const session = await open(env, 'session', readCookie(request, SESSION_COOKIE));
-    return json({ connected: Boolean(session), user: session ? { name: session.name } : null, gameAuthenticated: false });
+    return json({ connected: Boolean(session), user: session ? {
+      username: session.username || session.name,
+      avatarUrl: avatarUrl(session),
+    } : null, gameAuthenticated: false });
   }
   if (path === 'api/vodka/fluxer/logout') {
     if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);

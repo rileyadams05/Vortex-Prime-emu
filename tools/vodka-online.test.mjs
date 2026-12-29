@@ -20,7 +20,11 @@ test('VODKA Online page links the button, FasterMP directory, and hosting', asyn
   const home = await readFile(new URL('../docs/index.html', import.meta.url), 'utf8');
   const page = await readFile(new URL('../docs/vodka/online/index.html', import.meta.url), 'utf8');
   assert.match(home, /href="\/vodka\/online\/"[^>]*>GTA VI online<\/a>/);
-  assert.match(page, /action="\/api\/vodka\/fluxer\/login"/);
+  assert.match(home, /data-fluxer-account/);
+  assert.match(page, /data-fluxer-account/);
+  assert.match(page, /data-fluxer-login/);
+  assert.match(page, /data-fluxer-logout/);
+  assert.doesNotMatch(page, /Disconnect on this website/);
   assert.match(page, /https:\/\/fastermp\.app\/servers/);
   assert.match(page, /Host or manage a server at FasterMP/);
   assert.match(page, /Guest servers will remain available without a Fluxer account/);
@@ -55,7 +59,7 @@ test('callback checks state and PKCE, exchanges tokens on server, and creates on
   globalThis.fetch = async (url, options) => {
     calls.push({ url, options });
     if (url.endsWith('/token')) return Response.json({ access_token: 'temporary-access', refresh_token: 'temporary-refresh', scope: 'identify' });
-    if (url.endsWith('/userinfo')) return Response.json({ sub: '1501314400000098183', username: 'player', global_name: 'Player One', bot: false });
+    if (url.endsWith('/userinfo')) return Response.json({ sub: '1501314400000098183', username: 'player', global_name: 'Player One', avatar: 'abc123', bot: false });
     if (url.endsWith('/token/revoke')) return new Response(null, { status: 200 });
     throw new Error('Unexpected request');
   };
@@ -76,7 +80,11 @@ test('callback checks state and PKCE, exchanges tokens on server, and creates on
     assert.ok(!sessionCookie.includes('temporary-access'));
     assert.ok(!sessionCookie.includes('temporary-refresh'));
     const session = await call('api/vodka/fluxer/session', new Request(`${base}/api/vodka/fluxer/session`, { headers: { Cookie: sessionCookie } }));
-    assert.deepEqual(await session.json(), { connected: true, user: { name: 'Player One' }, gameAuthenticated: false });
+    assert.deepEqual(await session.json(), {
+      connected: true,
+      user: { username: 'player', avatarUrl: 'https://fluxerusercontent.com/avatars/1501314400000098183/abc123.webp?size=128&animated=false' },
+      gameAuthenticated: false,
+    });
   } finally {
     globalThis.fetch = originalFetch;
   }

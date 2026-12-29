@@ -32,6 +32,7 @@
     <meta name="version" content="2026-06-14">
     
     <title>Vortex Prime EMU</title>
+    <link rel="stylesheet" href="/assets/css/fluxer-account.css">
     
     <style>
         :root {
@@ -2596,7 +2597,7 @@
             /* Desktop nav links are hidden; hamburger shows instead */
             .nav-links { display: none !important; }
             .nav-hamburger { display: flex; }
-            .nav-auth { margin-left: 0; }
+            .nav-auth { margin-left: auto; }
             .user-badge { max-width: calc(100vw - 7rem); }
             .user-badge .name { max-width: 110px; }
             .hero h1 { font-size: 2rem; }
@@ -2660,6 +2661,17 @@
                     <button class="nav-hamburger" id="navHamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer" type="button">
                         <span></span><span></span><span></span>
                     </button>
+
+                    <div class="nav-auth fluxer-account" data-fluxer-account>
+                        <button class="fluxer-account__toggle" type="button" data-fluxer-toggle aria-label="Account" aria-expanded="false" aria-haspopup="menu">
+                            <span class="fluxer-account__guest" data-fluxer-guest aria-hidden="true">◎</span><img class="fluxer-account__avatar" data-fluxer-avatar alt="" hidden><span class="fluxer-account__name" data-fluxer-name>Account</span><span class="fluxer-account__chevron" aria-hidden="true">⌄</span>
+                        </button>
+                        <div class="fluxer-account__menu" data-fluxer-menu role="menu" hidden>
+                            <a href="/api/vodka/fluxer/login" data-fluxer-login role="menuitem" data-no-gate="true">Log in</a>
+                            <button type="button" data-fluxer-logout role="menuitem" hidden>Log out</button>
+                            <p data-fluxer-error role="alert" hidden></p>
+                        </div>
+                    </div>
 
                     
                 </div>
@@ -2965,6 +2977,7 @@
         }());
         </script>
 
+        <script src="/assets/js/fluxer-account.js" defer></script>
         <script type="module" src="/assets/js/security-gate.js"></script>
         </body>
         </html>

@@ -6,6 +6,7 @@
   <meta name="description" content="VODKA Online: optional FasterMP integration and Fluxer website sign-in.">
   <meta name="theme-color" content="#09090b">
   <title>VODKA Online | Vortex Prime EMU</title>
+  <link rel="stylesheet" href="/assets/css/fluxer-account.css">
   <style>
     :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #09090b; color: #fafafa; }
     * { box-sizing: border-box; }
@@ -15,6 +16,8 @@
     .wrap { width: min(1060px, calc(100% - 2rem)); margin: 0 auto; }
     header { border-bottom: 1px solid #303036; padding: 1.1rem 0; }
     header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .header-actions { display: flex; align-items: center; gap: 1.4rem; }
+    @media (max-width: 560px) { .header-actions > a { display: none; } }
     .brand { color: #fff; font-weight: 800; text-decoration: none; }
     main { padding: 3rem 0 5rem; }
     h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.08; margin: .5rem 0 1rem; }
@@ -26,20 +29,24 @@
     .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.5rem 0 2rem; align-items: center; }
     .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .7rem 1rem; border-radius: 10px; background: #27272a; border: 1px solid #52525b; color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
     .button:hover { background: #34343a; }
-    .button.primary { background: #059669; border-color: #34d399; }
-    .button.primary:hover { background: #047857; }
-    .button:disabled { opacity: .6; cursor: not-allowed; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 1.2rem; margin: 2rem 0; }
-    .panel { border: 1px solid #3f3f46; border-radius: 16px; background: #18181b; padding: 1.4rem; }
+    .panel { border: 1px solid #3f3f46; border-radius: 16px; background: #18181b; padding: 1.4rem; margin: 2rem 0; }
     .panel p:last-child { margin-bottom: 0; }
     .steps { padding-left: 1.4rem; color: #c4c4cc; }
     .steps li { margin: .85rem 0; padding-left: .2rem; }
-    #fluxerStatus { min-height: 1.6em; }
     footer { border-top: 1px solid #303036; padding: 2rem 0; color: #a1a1aa; font-size: .9rem; }
   </style>
 </head>
 <body>
-  <header><div class="wrap"><a class="brand" href="/">Vortex Prime EMU</a><a href="/">Back to projects</a></div></header>
+  <header><div class="wrap"><a class="brand" href="/">Vortex Prime EMU</a><div class="header-actions"><a href="/">Back to projects</a><div class="fluxer-account" data-fluxer-account>
+    <button class="fluxer-account__toggle" type="button" data-fluxer-toggle aria-label="Account" aria-expanded="false" aria-haspopup="menu">
+      <span class="fluxer-account__guest" data-fluxer-guest aria-hidden="true">◎</span><img class="fluxer-account__avatar" data-fluxer-avatar alt="" hidden><span class="fluxer-account__name" data-fluxer-name>Account</span><span class="fluxer-account__chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="fluxer-account__menu" data-fluxer-menu role="menu" hidden>
+      <a href="/api/vodka/fluxer/login" data-fluxer-login role="menuitem">Log in</a>
+      <button type="button" data-fluxer-logout role="menuitem" hidden>Log out</button>
+      <p data-fluxer-error role="alert" hidden></p>
+    </div>
+  </div></div></div></header>
   <main class="wrap">
     <span class="eyebrow">VODKA Online</span>
     <h1>Multiplayer through VODKA</h1>
@@ -51,28 +58,16 @@
       <a class="button" href="https://fastermp.app/hosting" target="_blank" rel="noopener noreferrer">Host or manage a server at FasterMP</a>
     </div>
 
-    <div class="grid">
-      <section class="panel" aria-labelledby="plan-title">
-        <h2 id="plan-title">How VODKA Online is planned to work</h2>
-        <ol class="steps">
-          <li>Choose the optional FasterMP client in VODKA. VODKA will download it from FasterMP and verify the release before installing it.</li>
-          <li>Open VODKA’s Online screen to see the same public server directory and current player counts published by FasterMP.</li>
-          <li>Choose a compatible server. VODKA will start the game with FasterMP enabled for that session and join the server you selected.</li>
-          <li>Guest servers will remain available without a Fluxer account. For a server that requires Fluxer, the player will choose that server and approve the account sharing needed for that join.</li>
-        </ol>
-        <p>This is the integration plan. Server joining and installation from VODKA have not been verified as complete.</p>
-      </section>
-
-      <section class="panel" aria-labelledby="fluxer-title">
-        <h2 id="fluxer-title">Sign in with Fluxer</h2>
-        <p>Connect your Fluxer account to this website. You will enter your credentials and approve access only on Fluxer’s official pages. This sign-in uses the <code>identify</code> permission.</p>
-        <form action="/api/vodka/fluxer/login" method="get">
-          <button class="button primary" id="fluxerLogin" type="submit" disabled>Sign in with Fluxer</button>
-        </form>
-        <p id="fluxerStatus" role="status" aria-live="polite">Checking sign-in availability…</p>
-        <button class="button" id="fluxerLogout" type="button" hidden>Disconnect on this website</button>
-      </section>
-    </div>
+    <section class="panel" aria-labelledby="plan-title">
+      <h2 id="plan-title">How VODKA Online is planned to work</h2>
+      <ol class="steps">
+        <li>Choose the optional FasterMP client in VODKA. VODKA will download it from FasterMP and verify the release before installing it.</li>
+        <li>Open VODKA’s Online screen to see the same public server directory and current player counts published by FasterMP.</li>
+        <li>Choose a compatible server. VODKA will start the game with FasterMP enabled for that session and join the server you selected.</li>
+        <li>Guest servers will remain available without a Fluxer account. For a server that requires Fluxer, the player will choose that server and approve the account sharing needed for that join.</li>
+      </ol>
+      <p>This is the integration plan. Server joining and installation from VODKA have not been verified as complete.</p>
+    </section>
 
     <section class="panel" aria-labelledby="ownership-title">
       <h2 id="ownership-title">FasterMP servers and hosting</h2>
@@ -81,6 +76,6 @@
     </section>
   </main>
   <footer><div class="wrap">Vortex Prime EMU · <a href="/privacy/">Privacy information</a></div></footer>
-  <script src="/assets/js/vodka-online.js" defer></script>
+  <script src="/assets/js/fluxer-account.js" defer></script>
 </body>
 </html>
