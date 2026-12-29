@@ -4,9 +4,9 @@ The website features these projects:
 
 - **NXE** — an Aurora-inspired Xbox dashboard for Developer Mode.
 - **ModX** — a Windows desktop trainer library for discovering games and saving running-process selections. Community table execution is not connected yet.
-- **VODKA** — a Windows x64 Xbox Series compatibility layer and desktop launcher. Public repository and download links are pending.
+- **VODKA** — a Windows x64 Xbox Series compatibility layer and desktop launcher, with its public repository on GTAHub. Downloads are pending.
 
-The static website is published from `docs/` by GitHub Pages. Cloudflare Workers provide the retained API and ModX integrations. Public repository and download links on the homepage are pending.
+The static website is published from `docs/` by GitHub Pages. Cloudflare Workers provide the retained API and ModX integrations. Homepage repository buttons link to the public NXE, VODKA, and ModX repositories; downloads are pending.
 
 ## Development
 

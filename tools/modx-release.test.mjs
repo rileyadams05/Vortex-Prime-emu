@@ -76,18 +76,18 @@ function restoreGlobals() {
 }
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-test('homepage keeps project links pending and offers ModX Cheat Tables', () => {
+test('homepage links public repositories and keeps downloads pending', () => {
   const cards = [...home.matchAll(/<div class="project-card" aria-label="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(cards, ['NXE project', 'VODKA project', 'ModX project']);
   const vodkaCard = home.match(/<div class="project-card" aria-label="VODKA project">([\s\S]*?)<div class="project-card" aria-label="ModX project">/)?.[1];
   assert.ok(vodkaCard);
-  assert.match(vodkaCard, /<button[^>]*disabled[^>]*>Repository<\/button>[\s\S]*<button[^>]*disabled[^>]*>Download<\/button>[\s\S]*<button[^>]*disabled[^>]*>GTA VI online<\/button>/);
-  assert.doesNotMatch(vodkaCard, /href=|skuza|git\.vodka\.build/);
+  assert.match(vodkaCard, /href="https:\/\/git\.gtahub\.st\/BUDM4N\/VODKA"[^>]*>Repository<\/a>[\s\S]*<button[^>]*disabled[^>]*>Download<\/button>[\s\S]*<button[^>]*disabled[^>]*>GTA VI online<\/button>/);
+  assert.doesNotMatch(vodkaCard, /skuza|git\.vodka\.build/);
   assert.doesNotMatch(home, /FPKG Builder|fpkgReleaseDialog|fpkgBuilderInstallButton/);
   const modxCard = home.match(/<div class="project-card" aria-label="ModX project">([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>\s*<!-- Help Page -->/)?.[1];
   assert.ok(modxCard);
-  assert.match(modxCard, /<button[^>]*disabled[^>]*>Repository<\/button>[\s\S]*<a[^>]*href="\/modx\/cheat-tables\/"[^>]*>ModX Cheat Tables<\/a>[\s\S]*<button[^>]*disabled[^>]*>Download<\/button>/);
-  assert.doesNotMatch(modxCard, /https:\/\/github\.com\/rileyadams05\/ModX|modxReleaseDialog/);
+  assert.match(modxCard, /href="https:\/\/github\.com\/rileyadams05\/ModX"[^>]*>Repository<\/a>[\s\S]*<a[^>]*href="\/modx\/cheat-tables\/"[^>]*>ModX Cheat Tables<\/a>[\s\S]*<button[^>]*disabled[^>]*>Download<\/button>/);
+  assert.doesNotMatch(modxCard, /modxReleaseDialog/);
   assert.doesNotMatch(home, /class="(?:mobile-)?nav-link"[^>]*>ModX Cheat Tables/);
   assert.doesNotMatch(home, /id="modxInstallButton"|id="modxReleaseDialog"|id="modxProjectVersion"|id="modxProjectInstallers"|src="\/assets\/js\/fpkg-release\.js"/);
   assert.doesNotMatch(home, /BGFT|bgft/i);
