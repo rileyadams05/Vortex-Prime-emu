@@ -168,7 +168,7 @@ if (typeof document !== 'undefined') {
     else showCatalog();
   });
 
-  fetch('./catalog.json', { cache: 'no-store' }).then((response) => {
+  fetch('./catalog.json?v=release-assets-2', { cache: 'no-store' }).then((response) => {
     if (!response.ok) throw new Error('The cheat catalogue could not be loaded.');
     return response.json();
   }).then((data) => {
