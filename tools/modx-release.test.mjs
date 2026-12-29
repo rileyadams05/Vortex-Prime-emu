@@ -79,7 +79,10 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 test('homepage offers ModX Cheat Tables and downloads', () => {
   const cards = [...home.matchAll(/<div class="project-card" aria-label="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(cards, ['NXE project', 'VODKA project', 'ModX project']);
-  assert.match(home, /aria-label="VODKA project"[\s\S]*href="https:\/\/git\.vodka\.build\/skuza\/vodka"[\s\S]*href="https:\/\/git\.vodka\.build\/skuza\/vodka\/releases"/);
+  const vodkaCard = home.match(/<div class="project-card" aria-label="VODKA project">([\s\S]*?)<div class="project-card" aria-label="ModX project">/)?.[1];
+  assert.ok(vodkaCard);
+  assert.match(vodkaCard, /<button[^>]*disabled[^>]*>Repository<\/button>[\s\S]*<button[^>]*disabled[^>]*>Download<\/button>/);
+  assert.doesNotMatch(vodkaCard, /href=|skuza|git\.vodka\.build/);
   assert.doesNotMatch(home, /FPKG Builder|fpkgReleaseDialog|fpkgBuilderInstallButton/);
   assert.ok(home.includes('href="https://github.com/rileyadams05/ModX" target="_blank" rel="noopener noreferrer">Repository</a>'));
   assert.match(home, /<div class="project-links" aria-label="ModX project actions">\s*<a[^>]*>Repository<\/a>\s*<a[^>]*href="\/modx\/cheat-tables\/"[^>]*>ModX Cheat Tables<\/a>\s*<button[^>]*id="modxInstallButton"/);

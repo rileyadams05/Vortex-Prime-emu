@@ -857,6 +857,16 @@
             border-color: rgba(255, 255, 255, 0.35);
         }
 
+        .btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+
+        .btn-secondary:disabled:hover {
+            background: var(--color-bg-elevated);
+            border-color: var(--color-border);
+        }
+
         .hero-hint {
             font-size: 0.875rem;
             color: var(--color-text-muted);
@@ -2694,7 +2704,7 @@
             <div class="page active" id="page-home">
                 <section class="store-hero">
                     <h1>Vortex Prime EMU</h1>
-                    <p>Projects from Vortex Prime and software featured by the community.</p>
+                    <p>Software and applications featured by Vortex Prime. Public project links are added as they become available.</p>
                 </section>
 
                 <div class="projects-grid" aria-label="Vortex Prime projects">
@@ -2724,15 +2734,15 @@
                                 <h2>VODKA</h2>
                             </div>
                         </div>
-                        <p class="project-description">A Windows x64 Xbox Series compatibility layer and desktop launcher by skuza. Supply your own copy of the game.</p>
+                        <p class="project-description">A Windows x64 Xbox Series compatibility layer and desktop launcher. Public repository and downloads will be added here when available.</p>
                         <div class="project-meta" aria-label="VODKA project details">
                             <div class="project-meta-row"><span>Platform</span><strong>Windows x64</strong></div>
-                            <div class="project-meta-row"><span>Current version</span><strong>See releases</strong></div>
-                            <div class="project-meta-row"><span>Downloads</span><strong>Official releases</strong></div>
+                            <div class="project-meta-row"><span>Current version</span><strong>Not published here yet</strong></div>
+                            <div class="project-meta-row"><span>Downloads</span><strong>Coming soon</strong></div>
                         </div>
                         <div class="project-links" aria-label="VODKA project actions">
-                            <a class="btn btn-secondary" href="https://git.vodka.build/skuza/vodka" target="_blank" rel="noopener noreferrer">Repository</a>
-                            <a class="btn btn-secondary" href="https://git.vodka.build/skuza/vodka/releases" target="_blank" rel="noopener noreferrer">Download</a>
+                            <button class="btn btn-secondary" type="button" disabled title="VODKA public repository will be available later">Repository</button>
+                            <button class="btn btn-secondary" type="button" disabled title="VODKA downloads will be available later">Download</button>
                         </div>
                     </div>
                     <div class="project-card" aria-label="ModX project">
@@ -2816,7 +2826,7 @@
                         <a href="https://github.com/rileyadams05/Vortex-Prime-emu/issues" target="_blank">Report Issue</a>
                         <a href="https://github.com/rileyadams05/Vortex-Prime-emu/discussions" target="_blank">Community</a>
                     </div>
-                    <div class="footer-copy">© 2026 Vortex Prime EMU. NXE and ModX are Vortex Prime projects. VODKA is by skuza.</div>
+                    <div class="footer-copy">© 2026 Vortex Prime EMU. NXE, ModX, and VODKA are featured here.</div>
                 </div>
             </footer>
 
