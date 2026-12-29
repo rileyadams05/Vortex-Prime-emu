@@ -1,31 +1,43 @@
-import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFile, writeFile } from 'node:fs/promises';
 
-// Run manually after reviewing the source repos. The output is public website data.
+// Refresh only uploaded release assets. No repository tree or source archive is read.
 const sources = new Map([
-  ['gta-vi-trainer', 'GTA-VI-Trainer'],
-  ['watch-dogs-trainer', 'Watch-Dogs-ModX'],
+  ['gta-vi-trainer', {
+    web: 'https://git.gtahub.st/BUDM4N/GTA-VI-Trainer',
+    api: 'https://git.gtahub.st/api/v1/repos/BUDM4N/GTA-VI-Trainer/releases/latest',
+  }],
+  ['watch-dogs-trainer', {
+    web: 'https://github.com/rileyadams05/Watch-Dogs-ModX',
+    api: 'https://api.github.com/repos/rileyadams05/Watch-Dogs-ModX/releases/latest',
+  }],
 ]);
 const catalogPath = new URL('../docs/modx/cheat-tables/catalog.json', import.meta.url);
-const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
-const github = (path) => JSON.parse(execFileSync('gh', ['api', path], { encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 }));
-const privateName = /(^|\/)(\.env[^/]*|[^/]*secret[^/]*|[^/]*credential[^/]*|[^/]*\.(pem|key|p12|pfx))$/i;
-
+const catalog = JSON.parse(await readFile(catalogPath, 'utf8'));
 for (const cheat of catalog.cheats) {
-  const repo = sources.get(cheat.id);
-  if (!repo) continue;
-  const root = `repos/rileyadams05/${repo}`;
-  const branch = github(root).default_branch;
-  const tree = github(`${root}/git/trees/${encodeURIComponent(branch)}?recursive=1`);
-  if (tree.truncated || !Array.isArray(tree.tree)) throw new Error(`Incomplete tree for ${repo}`);
-  const previews = new Map(cheat.files.map((file) => [file.path, file.previewText]).filter(([, text]) => text));
-  cheat.files = tree.tree.filter((item) => item.type === 'blob' && !privateName.test(item.path))
-    .map((item) => ({
-      path: item.path,
-      size: item.size,
-      ...(previews.has(item.path) ? { previewText: previews.get(item.path) } : {}),
-    })).sort((a, b) => a.path.localeCompare(b.path));
-  console.log(`${repo}: ${cheat.files.length} file names staged for public review`);
+  const source = sources.get(cheat.id);
+  if (!source) continue;
+  const response = await fetch(source.api, {
+    headers: { Accept: 'application/json', 'User-Agent': 'Vortex-Prime-ModX-catalogue' },
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!response.ok) throw new Error(`${cheat.id}: release API returned ${response.status}`);
+  const release = await response.json();
+  if (!release.tag_name || release.draft || release.prerelease || !Array.isArray(release.assets)) {
+    throw new Error(`${cheat.id}: invalid stable release`);
+  }
+  const assets = release.assets.map((asset) => {
+    if (typeof asset.name !== 'string' || !asset.name || /[\\\\/]/.test(asset.name) ||
+        typeof asset.browser_download_url !== 'string' ||
+        !asset.browser_download_url.startsWith(source.web + '/releases/download/')) {
+      throw new Error(`${cheat.id}: invalid release asset`);
+    }
+    return { name: asset.name, url: asset.browser_download_url,
+      ...(Number.isSafeInteger(asset.size) && asset.size >= 0 ? { size: asset.size } : {}) };
+  });
+  cheat.version = release.tag_name;
+  cheat.releaseUrl = source.web + '/releases/tag/' + encodeURIComponent(release.tag_name);
+  cheat.assets = assets;
+  delete cheat.files;
+  delete cheat.readme;
 }
-
-writeFileSync(catalogPath, `${JSON.stringify(catalog, null, 2)}\n`);
+await writeFile(catalogPath, JSON.stringify(catalog, null, 2) + '\n');
