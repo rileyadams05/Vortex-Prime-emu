@@ -11,8 +11,9 @@
     :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #09090b; color: #fafafa; }
     * { box-sizing: border-box; }
     body { margin: 0; line-height: 1.6; }
-    a { color: #6ee7b7; }
-    a:focus-visible, button:focus-visible { outline: 3px solid #6ee7b7; outline-offset: 3px; }
+    a { color: #fafafa; text-underline-offset: .16em; }
+    a:hover { color: #d4d4d8; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #fafafa; outline-offset: 3px; }
     .wrap { width: min(1060px, calc(100% - 2rem)); margin: 0 auto; }
     header { border-bottom: 1px solid #303036; padding: 1.1rem 0; }
     header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -23,7 +24,6 @@
     h2 { font-size: 1.45rem; margin: 0 0 .8rem; }
     h3 { font-size: 1.1rem; margin: 0 0 .65rem; }
     p { color: #c4c4cc; margin: .4rem 0 1rem; }
-    .eyebrow { color: #6ee7b7; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: .75rem; }
     .lead { font-size: 1.15rem; max-width: 750px; }
     .status { display: inline-block; color: #fcd34d; border: 1px solid #785e23; background: #302815; border-radius: 999px; padding: .3rem .75rem; font-weight: 700; font-size: .8rem; }
     .panel { border: 1px solid #3f3f46; border-radius: 16px; background: #18181b; padding: 1.4rem; margin: 2rem 0; }
@@ -50,8 +50,7 @@
     </div>
   </div></div></div></header>
   <main class="wrap">
-    <span class="eyebrow">VODKA Online</span>
-    <h1>Multiplayer through VODKA</h1>
+    <h1>VODKA Online</h1>
     <p class="lead">VODKA Online is the planned optional launcher integration for <a href="https://fastermp.app/" target="_blank" rel="noopener noreferrer">FasterMP</a>. Players will be able to install FasterMP from VODKA, browse its live public servers and player counts, and join compatible servers from VODKA’s Online screen. FasterMP provides the multiplayer client and server network; VODKA provides the launcher experience.</p>
     <span class="status">Launcher integration in progress</span>
 
