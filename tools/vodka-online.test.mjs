@@ -16,7 +16,7 @@ const cookieValue = (response, name) => {
   return entry.split(';', 1)[0];
 };
 
-test('VODKA Online page links the button, FasterMP directory, and hosting', async () => {
+test('VODKA Online page links the button and one FasterMP setup guide', async () => {
   const home = await readFile(new URL('../docs/index.html', import.meta.url), 'utf8');
   const page = await readFile(new URL('../docs/vodka/online/index.html', import.meta.url), 'utf8');
   assert.match(home, /href="\/vodka\/online\/"[^>]*>GTA VI online<\/a>/);
@@ -26,9 +26,13 @@ test('VODKA Online page links the button, FasterMP directory, and hosting', asyn
   assert.match(page, /data-fluxer-logout/);
   assert.doesNotMatch(page, /Disconnect on this website/);
   assert.match(page, /https:\/\/fastermp\.app\/servers/);
+  assert.match(page, /https:\/\/fastermp\.app\/docs\/quick-play/);
+  assert.match(page, /https:\/\/fastermp\.app\/widgets/);
+  assert.match(page, /https:\/\/fastermp\.app\/hosting/);
   assert.match(page, /Host or manage a server at FasterMP/);
-  assert.match(page, /Guest servers will remain available without a Fluxer account/);
+  assert.match(page, /Guest servers will remain usable without Fluxer/);
   assert.match(page, /Launcher integration in progress/);
+  assert.equal((page.match(/class="panel"/g) || []).length, 1);
 });
 
 test('each login gets new state and S256 challenge, with no secret in the URL', async () => {
