@@ -29,7 +29,7 @@ test('VODKA Online page links the button and one FasterMP setup guide', async ()
   assert.match(page, /https:\/\/fastermp\.app\/docs\/quick-play/);
   assert.match(page, /https:\/\/fastermp\.app\/widgets/);
   assert.match(page, /https:\/\/fastermp\.app\/hosting/);
-  assert.match(page, /Host or manage a server at FasterMP/);
+  assert.doesNotMatch(page, /Browse live FasterMP servers|Host or manage a server at FasterMP/);
   assert.match(page, /Guest servers will remain usable without Fluxer/);
   assert.match(page, /Launcher integration in progress/);
   assert.equal((page.match(/class="panel"/g) || []).length, 1);
