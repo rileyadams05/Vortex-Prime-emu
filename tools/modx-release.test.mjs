@@ -76,21 +76,20 @@ function restoreGlobals() {
 }
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-test('homepage offers ModX Cheat Tables and downloads', () => {
+test('homepage keeps project links pending and offers ModX Cheat Tables', () => {
   const cards = [...home.matchAll(/<div class="project-card" aria-label="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(cards, ['NXE project', 'VODKA project', 'ModX project']);
   const vodkaCard = home.match(/<div class="project-card" aria-label="VODKA project">([\s\S]*?)<div class="project-card" aria-label="ModX project">/)?.[1];
   assert.ok(vodkaCard);
-  assert.match(vodkaCard, /<button[^>]*disabled[^>]*>Repository<\/button>[\s\S]*<button[^>]*disabled[^>]*>Download<\/button>/);
+  assert.match(vodkaCard, /<button[^>]*disabled[^>]*>Repository<\/button>[\s\S]*<button[^>]*disabled[^>]*>Download<\/button>[\s\S]*<button[^>]*disabled[^>]*>GTA VI online<\/button>/);
   assert.doesNotMatch(vodkaCard, /href=|skuza|git\.vodka\.build/);
   assert.doesNotMatch(home, /FPKG Builder|fpkgReleaseDialog|fpkgBuilderInstallButton/);
-  assert.ok(home.includes('href="https://github.com/rileyadams05/ModX" target="_blank" rel="noopener noreferrer">Repository</a>'));
-  assert.match(home, /<div class="project-links" aria-label="ModX project actions">\s*<a[^>]*>Repository<\/a>\s*<a[^>]*href="\/modx\/cheat-tables\/"[^>]*>ModX Cheat Tables<\/a>\s*<button[^>]*id="modxInstallButton"/);
+  const modxCard = home.match(/<div class="project-card" aria-label="ModX project">([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>\s*<!-- Help Page -->/)?.[1];
+  assert.ok(modxCard);
+  assert.match(modxCard, /<button[^>]*disabled[^>]*>Repository<\/button>[\s\S]*<a[^>]*href="\/modx\/cheat-tables\/"[^>]*>ModX Cheat Tables<\/a>[\s\S]*<button[^>]*disabled[^>]*>Download<\/button>/);
+  assert.doesNotMatch(modxCard, /https:\/\/github\.com\/rileyadams05\/ModX|modxReleaseDialog/);
   assert.doesNotMatch(home, /class="(?:mobile-)?nav-link"[^>]*>ModX Cheat Tables/);
-  assert.match(home, /id="modxInstallButton"[^>]+aria-controls="modxReleaseDialog">Download<\/button>/);
-  assert.match(home, /id="modxReleaseDialog"/);
-  assert.match(home, /id="modxProjectVersion">Not released yet/);
-  assert.match(home, /id="modxProjectInstallers">Not released yet/);
+  assert.doesNotMatch(home, /id="modxInstallButton"|id="modxReleaseDialog"|id="modxProjectVersion"|id="modxProjectInstallers"|src="\/assets\/js\/fpkg-release\.js"/);
   assert.doesNotMatch(home, /BGFT|bgft/i);
   assert.doesNotMatch(home, /bgft-pwa-install|pwa-install-0.7.0/);
   assert.ok(modxPage.includes('<h1>Upload to ModX</h1>'));
@@ -158,7 +157,7 @@ test('ModX release dialog fetches the latest API record and links its real asset
   } finally { restoreGlobals(); }
 });
 
-test('ModX with no published release shows no fake downloads and keeps a repository route', async () => {
+test('ModX release helper shows no fake downloads when no release is published', async () => {
   const h = harness();
   const cache = new Map();
   setGlobals({
@@ -175,7 +174,6 @@ test('ModX with no published release shows no fake downloads and keeps a reposit
     assert.equal(h.elements.modxReleaseDownloads.children.length, 0);
     assert.equal(h.elements.modxProjectVersion.textContent, 'Not released yet');
     assert.equal(h.elements.modxProjectInstallers.textContent, 'Not released yet');
-    assert.ok(home.includes('href="https://github.com/rileyadams05/ModX/releases"'));
   } finally { restoreGlobals(); }
 });
 

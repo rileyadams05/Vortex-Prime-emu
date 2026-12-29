@@ -32,7 +32,6 @@
     <meta name="version" content="2026-06-14">
     
     <title>Vortex Prime EMU</title>
-    <link rel="stylesheet" href="/assets/css/fpkg-release.css">
     
     <style>
         :root {
@@ -2719,12 +2718,12 @@
                         <p class="project-description">An Aurora-inspired Xbox dashboard for Developer Mode. Support on older consoles depends on which emulators each model can run.</p>
                         <div class="project-meta" aria-label="NXE project details">
                             <div class="project-meta-row"><span>Platform</span><strong>Xbox Series S / Xbox Series X</strong></div>
-                            <div class="project-meta-row"><span>Current version</span><strong>1.0</strong></div>
-                            <div class="project-meta-row"><span>Installers</span><strong>.UWP</strong></div>
+                            <div class="project-meta-row"><span>Current version</span><strong>Not published here yet</strong></div>
+                            <div class="project-meta-row"><span>Downloads</span><strong>Coming soon</strong></div>
                         </div>
                         <div class="project-links">
-                            <a class="btn btn-secondary" href="https://github.com/rileyadams05/NXE" target="_blank" rel="noopener">Repository</a>
-                            <button class="btn btn-secondary" id="nxeInstallButton" type="button" disabled title="NXE installer will be available later">Install</button>
+                            <button class="btn btn-secondary" type="button" disabled title="NXE public repository will be available later">Repository</button>
+                            <button class="btn btn-secondary" type="button" disabled title="NXE downloads will be available later">Download</button>
                         </div>
                     </div>
 
@@ -2743,6 +2742,7 @@
                         <div class="project-links" aria-label="VODKA project actions">
                             <button class="btn btn-secondary" type="button" disabled title="VODKA public repository will be available later">Repository</button>
                             <button class="btn btn-secondary" type="button" disabled title="VODKA downloads will be available later">Download</button>
+                            <button class="btn btn-secondary" type="button" disabled title="GTA VI online will be available later">GTA VI online</button>
                         </div>
                     </div>
                     <div class="project-card" aria-label="ModX project">
@@ -2754,13 +2754,13 @@
                         <p class="project-description">A Windows desktop trainer library that discovers games in user-configured libraries and lets users add running processes to saved game entries. Community table execution is not connected yet.</p>
                         <div class="project-meta" aria-label="ModX project details">
                             <div class="project-meta-row"><span>Platform</span><strong>Windows</strong></div>
-                            <div class="project-meta-row"><span>Current version</span><strong id="modxProjectVersion">Not released yet</strong></div>
-                            <div class="project-meta-row"><span>Installers</span><strong id="modxProjectInstallers">Not released yet</strong></div>
+                            <div class="project-meta-row"><span>Current version</span><strong>Not published here yet</strong></div>
+                            <div class="project-meta-row"><span>Downloads</span><strong>Coming soon</strong></div>
                         </div>
                         <div class="project-links" aria-label="ModX project actions">
-                            <a class="btn btn-secondary" href="https://github.com/rileyadams05/ModX" target="_blank" rel="noopener noreferrer">Repository</a>
+                            <button class="btn btn-secondary" type="button" disabled title="ModX public repository will be available later">Repository</button>
                             <a class="btn btn-secondary" href="/modx/cheat-tables/" data-no-gate="true">ModX Cheat Tables</a>
-                            <button class="btn btn-secondary" id="modxInstallButton" type="button" aria-haspopup="dialog" aria-controls="modxReleaseDialog">Download</button>
+                            <button class="btn btn-secondary" type="button" disabled title="ModX downloads will be available later">Download</button>
                         </div>
                     </div>
                 </div>
@@ -2965,32 +2965,6 @@
         }());
         </script>
 
-        <dialog class="fpkg-release-dialog" id="modxReleaseDialog" aria-labelledby="modxReleaseHeading" aria-describedby="modxReleaseStatus">
-            <div class="fpkg-release-dialog__surface">
-                <button class="fpkg-release-dialog__close" type="button" data-release-close aria-label="Close downloads">&times;</button>
-                <header class="fpkg-release-dialog__header">
-                    <span class="fpkg-release-dialog__eyebrow">Vortex Prime downloads</span>
-                    <h2 id="modxReleaseHeading">ModX</h2>
-                    <p>Latest published Windows installer files from the official ModX release.</p>
-                </header>
-                <p class="fpkg-release-status" id="modxReleaseStatus" role="status" aria-live="polite">Release information will load when you open this panel.</p>
-                <button class="fpkg-release-retry" id="modxReleaseRetry" type="button" hidden>Retry</button>
-                <section id="modxReleaseContent" hidden>
-                    <div class="fpkg-release-version-row">
-                        <strong class="fpkg-release-version" id="modxReleaseVersion">Version</strong>
-                        <time class="fpkg-release-date" id="modxReleaseDate"></time>
-                    </div>
-                    <div class="fpkg-release-downloads" id="modxReleaseDownloads" aria-label="Available Windows installers"></div>
-                    <p class="fpkg-release-asset-warning" id="modxReleaseAssetWarning" role="status" hidden></p>
-                    <details class="fpkg-release-notes" id="modxReleaseNotes" hidden>
-                        <summary>Release notes</summary>
-                        <pre id="modxReleaseNotesBody"></pre>
-                    </details>
-                </section>
-                <p class="fpkg-release-extra-details"><a id="modxReleasePageLink" href="https://github.com/rileyadams05/ModX/releases" target="_blank" rel="noopener noreferrer" data-no-gate="true">View ModX releases on GitHub</a></p>
-            </div>
-        </dialog>
-        <script type="module" src="/assets/js/fpkg-release.js"></script>
         <script type="module" src="/assets/js/security-gate.js"></script>
         </body>
         </html>
