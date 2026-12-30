@@ -16,23 +16,15 @@ const cookieValue = (response, name) => {
   return entry.split(';', 1)[0];
 };
 
-test('VODKA Online page links the button and one FasterMP setup guide', async () => {
-  const home = await readFile(new URL('../docs/index.html', import.meta.url), 'utf8');
+test('VODKA Online exposes its own directory and preserves website sign-in', async () => {
   const page = await readFile(new URL('../docs/vodka/online/index.html', import.meta.url), 'utf8');
-  assert.match(home, /href="\/vodka\/online\/"[^>]*>GTA VI online<\/a>/);
-  assert.match(home, /data-fluxer-account/);
+  const script = await readFile(new URL('../docs/assets/js/vodka-online.js', import.meta.url), 'utf8');
   assert.match(page, /data-fluxer-account/);
   assert.match(page, /data-fluxer-login/);
-  assert.match(page, /data-fluxer-logout/);
-  assert.doesNotMatch(page, /Disconnect on this website/);
-  assert.match(page, /https:\/\/fastermp\.app\/servers/);
-  assert.match(page, /https:\/\/fastermp\.app\/docs\/quick-play/);
-  assert.match(page, /https:\/\/fastermp\.app\/widgets/);
-  assert.match(page, /https:\/\/fastermp\.app\/hosting/);
-  assert.doesNotMatch(page, /Browse live FasterMP servers|Host or manage a server at FasterMP/);
-  assert.match(page, /Guest servers will remain usable without Fluxer/);
-  assert.match(page, /Launcher integration in progress/);
-  assert.equal((page.match(/class="panel"/g) || []).length, 1);
+  assert.match(page, /id="server-list"/);
+  assert.match(page, /id="register-form"/);
+  assert.match(script, /\/api\/vodka\/fluxer\/servers/);
+  assert.doesNotMatch(page, /https:\/\/fastermp\.app/);
 });
 
 test('each login gets new state and S256 challenge, with no secret in the URL', async () => {
@@ -102,4 +94,38 @@ test('unconfigured login is unavailable and logout requires the website origin',
   const logout = await call('api/vodka/fluxer/logout', new Request(`${base}/api/vodka/fluxer/logout`, { method: 'POST', headers: { Origin: base } }));
   assert.equal(logout.status, 200);
   assert.match(logout.headers.get('Set-Cookie'), /Max-Age=0/);
+});
+
+test('directory requires sign-in and restricts listing ownership', async () => {
+  const { handleVodkaDirectory, VodkaDirectory } = await import('../cloudflare/vodka-directory.js');
+  const basePath = '/api/vodka/fluxer/servers';
+  const denied = await handleVodkaDirectory(new Request(base + basePath, {
+    method: 'POST', headers: { Origin: base }, body: '{}',
+  }), { ...env, NXE_PAIR_SESSIONS: {} }, basePath);
+  assert.equal(denied.status, 401);
+  const values = new Map();
+  const storage = {
+    transaction: async fn => fn(),
+    get: async k => values.get(k),
+    put: async (k,v) => values.set(k,v),
+    delete: async k => values.delete(k),
+    list: async () => new Map(values),
+  };
+  const directory = new VodkaDirectory({ storage });
+  const act = (payload) => directory.fetch(new Request('https://directory.internal/vodka-directory', {
+    method: 'POST', body: JSON.stringify(payload),
+  }));
+  const created = await act({ action: 'create', owner: 'owner', body: {
+    name: 'Test server', host: 'server.example.com', port: 30120, capacity: 32, mode: 'freeroam',
+  } });
+  assert.equal(created.status, 201);
+  const { server, heartbeatToken } = await created.json();
+  assert.deepEqual((await (await act({ action: 'list' })).json()).servers, []);
+  assert.equal((await act({ action: 'heartbeat', id: server.id, token: 'wrong', body: { players: 2 } })).status, 401);
+  assert.equal((await act({ action: 'heartbeat', id: server.id, token: heartbeatToken, body: { players: 2 } })).status, 200);
+  const publicList = await (await act({ action: 'list' })).json();
+  assert.equal(publicList.servers[0].players, 2);
+  assert.equal(publicList.servers[0].tokenHash, undefined);
+  assert.equal((await act({ action: 'delete', id: server.id, owner: 'other' })).status, 403);
+  assert.equal((await act({ action: 'delete', id: server.id, owner: 'owner' })).status, 200);
 });
