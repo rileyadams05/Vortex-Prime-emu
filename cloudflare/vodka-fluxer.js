@@ -188,3 +188,8 @@ function safeEqual(left, right) {
   for (let index = 0; index < a.length; index += 1) difference |= a[index] ^ b[index];
   return difference === 0;
 }
+
+// Read the existing website session for owner-managed directory listings.
+export async function readVodkaWebsiteSession(request, env) {
+  return open(env, 'session', readCookie(request, SESSION_COOKIE));
+}

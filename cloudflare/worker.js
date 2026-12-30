@@ -1,4 +1,5 @@
 import { handleVodkaFluxer } from './vodka-fluxer.js';
+import { handleVodkaDirectory, VodkaDirectory } from './vodka-directory.js';
 
 const PRODUCTION_ORIGINS = [
   'https://vortex-prime-emu.com',
@@ -74,6 +75,9 @@ export default {
     const path = url.pathname.replace(/^\/+/, '');
 
     try {
+      if (path === 'api/vodka/fluxer/servers' || path.startsWith('api/vodka/fluxer/servers/')) {
+        return await handleVodkaDirectory(request, env, '/' + path);
+      }
       if (path.startsWith('api/vodka/fluxer/')) {
         const response = await handleVodkaFluxer(request, env, path);
         if (response) return response;
@@ -394,6 +398,10 @@ export class NxePairSession {
   }
 
   async fetch(request) {
+    // The directory uses its own named object in the existing storage namespace.
+    if (new URL(request.url).pathname === '/vodka-directory') {
+      return new VodkaDirectory(this.state).fetch(request);
+    }
     if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') {
       return new Response('WebSocket upgrade required.', { status: 426 });
     }
