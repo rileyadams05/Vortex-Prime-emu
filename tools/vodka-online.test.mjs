@@ -178,7 +178,7 @@ test('server filters use all four original WebP artworks', async () => {
 test('root redirects to Servers, preserving login query and legacy links', async () => {
   const root = await readFile(new URL('../docs/vodka/online/index.html', import.meta.url), 'utf8');
   const script = await readFile(new URL('../docs/assets/js/vodka-online-entry-v1.js', import.meta.url), 'utf8');
-  const css = await readFile(new URL('../docs/assets/css/vodka-online-servers-v3.css', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../docs/assets/css/vodka-online-servers-v4.css', import.meta.url), 'utf8');
   assert.match(root, /rel="canonical" href="https:\/\/vortex-prime-emu\.com\/vodka\/online\/servers\/"/);
   for (const [hash,search,expected] of [['','?fluxer=connected','/vodka/online/servers/?fluxer=connected'],['#hosting','','/vodka/online/hosting/'],['#constructor','','/vodka/online/servers/']]) {
     let target;
@@ -186,7 +186,8 @@ test('root redirects to Servers, preserving login query and legacy links', async
     assert.equal(target,expected);
   }
   assert.match(css, /repeat\(4, minmax\(0, 1fr\)\)/);
-  assert.match(css, /object-fit: contain/);
+  assert.match(css, /object-fit: cover/);
+  assert.doesNotMatch(css, /object-fit: contain/);
 });
 
 
