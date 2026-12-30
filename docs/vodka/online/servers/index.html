@@ -9,6 +9,7 @@
 <link rel="icon" type="image/webp" href="/assets/images/vodka-online-icon.webp">
 <link rel="stylesheet" href="/assets/css/fluxer-account.css">
 <link rel="stylesheet" href="/assets/css/vodka-online.css">
+<link rel="stylesheet" href="/assets/css/vodka-online-servers-v2.css">
 </head>
 <body>
 <header class="top"><div class="shell nav">
@@ -27,8 +28,13 @@
 <main class="shell page-shell" data-page="servers">
 <section id="servers" class="section">
 <div class="section-head"><div><div class="eyebrow">SERVER DIRECTORY</div><h1 class="page-title">Live servers</h1></div><button class="secondary" id="refresh" type="button">Refresh</button></div>
-<div class="filters"><label class="search"><span class="sr">Search servers</span><input id="search" type="search" placeholder="Search servers or game modes"></label>
-<label><span class="sr">Game mode</span><select id="mode"><option value="all">All modes</option><option value="roleplay">Roleplay</option><option value="freeroam">Freeroam</option><option value="racing">Racing</option></select></label>
+<div class="server-mode-filters" role="group" aria-label="Filter by game mode">
+<button type="button" class="server-mode-filter" data-server-mode="all" aria-pressed="true">All servers</button>
+<button type="button" class="server-mode-filter" data-server-mode="roleplay" aria-pressed="false">Roleplay</button>
+<button type="button" class="server-mode-filter" data-server-mode="freeroam" aria-pressed="false">Freeroam</button>
+<button type="button" class="server-mode-filter" data-server-mode="racing" aria-pressed="false">Racing</button>
+</div>
+<div class="filters"><label class="search"><span class="sr">Search by server or developer name</span><input id="search" type="search" placeholder="Search by server or developer name"></label>
 <label><span class="sr">Sort servers</span><select id="sort"><option value="players">Most players</option><option value="name">Name A–Z</option></select></label></div>
 <p id="list-status" class="muted" role="status" aria-live="polite">Loading directory…</p>
 <div id="server-list" class="server-list"></div>
@@ -36,5 +42,5 @@
 </main>
 <footer><div class="shell">VODKA Online · Vortex Prime <a href="/privacy/">Privacy</a> <a href="/">Vortex Prime home</a></div></footer>
 <script src="/assets/js/fluxer-account.js" defer></script>
-<script src="/assets/js/vodka-online.js" defer></script>
+<script src="/assets/js/vodka-online-v3.js" defer></script>
 </body></html>

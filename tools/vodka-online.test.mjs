@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
+import vm from 'node:vm';
 import { handleVodkaFluxer } from '../cloudflare/vodka-fluxer.js';
 
 const env = {
@@ -40,10 +41,10 @@ test('VODKA Online has separate pages, three modes and shared sign-in', async ()
   assert.match(pages[4], /official VODKA Online community is coming soon/);
   assert.doesNotMatch(pages[4], /discord\.gg|Join Discord/i);
   assert.match(pages[7], /id="player-count"/);
-  assert.match(pages[1], /value="racing"/);
+  assert.match(pages[1], /data-server-mode="racing"/);
   assert.match(pages[2], /value="racing"/);
   assert.doesNotMatch(pages[1] + pages[2], /value="other"/);
-  const script = await readFile(new URL('../docs/assets/js/vodka-online.js', import.meta.url), 'utf8');
+  const script = await readFile(new URL('../docs/assets/js/vodka-online-v3.js', import.meta.url), 'utf8');
   assert.match(script, /\/api\/vodka\/fluxer\/servers/);
 });
 
@@ -136,7 +137,7 @@ test('directory requires sign-in and restricts listing ownership', async () => {
     method: 'POST', body: JSON.stringify(payload),
   }));
   const created = await act({ action: 'create', owner: 'owner', body: {
-    name: 'Test server', host: 'server.example.com', port: 30120, capacity: 32, mode: 'racing',
+    name: 'Test server', developer: 'Example Studio', host: 'server.example.com', port: 30120, capacity: 32, mode: 'racing',
   } });
   assert.equal(created.status, 201);
   const { server, heartbeatToken } = await created.json();
@@ -146,6 +147,8 @@ test('directory requires sign-in and restricts listing ownership', async () => {
   const publicList = await (await act({ action: 'list' })).json();
   assert.equal(publicList.servers[0].players, 2);
   assert.equal(publicList.servers[0].mode, 'racing');
+  assert.equal(publicList.servers[0].developer, 'Example Studio');
+  assert.equal(publicList.servers[0].owner, undefined);
   const invalid = await act({ action: 'create', owner: 'owner', body: { name: 'Other', host: 'other.example.com', port: 30120, capacity: 32, mode: 'other' } });
   assert.equal(invalid.status, 400);
   assert.equal(publicList.servers[0].tokenHash, undefined);
@@ -159,8 +162,7 @@ test('homepage uses the four supplied WebP artworks without a duplicate headline
   const css = await readFile(new URL('../docs/assets/css/vodka-online.css', import.meta.url), 'utf8');
   assert.match(home, /class="home-banner-image" src="\/assets\/images\/vodka-online-play-your-way\.webp" alt="Play Your Way"/);
   assert.doesNotMatch(home, /<h1\b|Make it yours\./i);
-  assert.match(home, /href="\/vodka\/online\/servers\/">Browse servers/);
-  assert.match(home, /href="\/vodka\/online\/hosting\/">Host a server/);
+  assert.doesNotMatch(home, /Find your community|Browse servers|Host a server|Multiplayer installation and updates/);
   assert.doesNotMatch(css, /vodka-online-modes\.webp|vodka-online-hero\.webp/);
   for (const mode of ['roleplay','freeroam','racing']) {
     assert.ok(home.includes('data-mode="' + mode + '"><img class="home-mode-image" src="/assets/images/vodka-online-' + mode + '.webp"'));
@@ -179,11 +181,60 @@ test('homepage uses the four supplied WebP artworks without a duplicate headline
 
 test('homepage layout has a fresh isolated stylesheet and responsive uncropped image sizing', async () => {
   const home = await readFile(new URL('../docs/vodka/online/index.html', import.meta.url), 'utf8');
-  const css = await readFile(new URL('../docs/assets/css/vodka-online-home-v2.css', import.meta.url), 'utf8');
-  assert.match(home, /href="\/assets\/css\/vodka-online-home-v2\.css"/);
+  const css = await readFile(new URL('../docs/assets/css/vodka-online-home-v3.css', import.meta.url), 'utf8');
+  assert.match(home, /href="\/assets\/css\/vodka-online-home-v3\.css"/);
   assert.doesNotMatch(home, /class="(?:hero|mode-card|mode-grid|shell hero|shell content-shell)(?:\s|")/);
   assert.match(css, /\.home-banner-image\s*\{[^}]*width:\s*100%;[^}]*height:\s*auto/);
   assert.match(css, /\.home-mode-image\s*\{[^}]*width:\s*100%;[^}]*height:\s*auto/);
   assert.match(css, /\.home-mode-grid\s*\{[^}]*repeat\(3, minmax\(0, 1fr\)\)/);
   assert.doesNotMatch(css, /url\(|background-image|object-fit:\s*cover/);
+});
+
+
+test('server mode buttons and search work independently against real directory-shaped data', async () => {
+  const page = await readFile(new URL('../docs/vodka/online/servers/index.html', import.meta.url), 'utf8');
+  const hosting = await readFile(new URL('../docs/vodka/online/hosting/index.html', import.meta.url), 'utf8');
+  const script = await readFile(new URL('../docs/assets/js/vodka-online-v3.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(page, /<select id="mode"|Search servers or game modes/);
+  assert.match(page, /placeholder="Search by server or developer name"/);
+  assert.match(hosting, /name="developer" maxlength="64" required/);
+  function node(tag, value = '') {
+    return { tag, value, textContent: '', children: [], attributes: {}, listeners: {}, dataset: {},
+      append(...nodes) { this.children.push(...nodes); }, replaceChildren() { this.children = []; },
+      setAttribute(k,v) { this.attributes[k]=v; }, addEventListener(k,fn) { this.listeners[k]=fn; },
+      querySelectorAll() { return []; }, contains() { return false; } };
+  }
+  const modes = ['all','roleplay','freeroam','racing'].map(mode => {
+    const button = node('button'); button.dataset.serverMode = mode; return button;
+  });
+  const list = node('list'), search = node('input'), sort = node('select','players'), status = node('p');
+  const elements = {'server-list':list, search, sort, 'list-status':status};
+  const records = [
+    {name:'Strait City', developer:'North Studio', mode:'roleplay', description:'Racing is fun', players:4, capacity:32},
+    {name:'Coastal Sprint', developer:'South Studio', mode:'racing', description:'North Studio fans', players:6, capacity:32},
+    {name:'Island Escape', mode:'freeroam', description:'North Studio', players:2, capacity:32},
+  ];
+  const location = new URL('https://vortex-prime-emu.com/vodka/online/servers/?mode=racing');
+  const context = { URL, URLSearchParams, location, history:{replaceState(a,b,url){location.href=url.href;}},
+    document:{getElementById:id=>elements[id]||null, createElement:node,
+      querySelectorAll:q=>q==='[data-server-mode]'?modes:[], querySelector:q=>q==='.more'?node('details'):null, addEventListener(){}},
+    fetch:async()=>({ok:true,json:async()=>({servers:records})}), setInterval(){}, navigator:{} };
+  vm.runInNewContext(script,context);
+  await new Promise(resolve=>setImmediate(resolve));
+  const names=()=>list.children.filter(n=>n.tag==='article').map(n=>n.children[0].children[0].textContent);
+  assert.deepEqual(names(),['Coastal Sprint']);
+  assert.equal(modes[3].attributes['aria-pressed'],'true');
+  modes[0].listeners.click();
+  assert.equal(location.search,'');
+  search.value='north studio'; search.listeners.input();
+  assert.deepEqual(names(),['Strait City']);
+  search.value='racing'; search.listeners.input();
+  assert.deepEqual(names(),[]);
+  search.value='coastal'; search.listeners.input();
+  assert.deepEqual(names(),['Coastal Sprint']);
+  modes[1].listeners.click();
+  assert.deepEqual(names(),[]);
+  search.value=''; search.listeners.input();
+  assert.deepEqual(names(),['Strait City']);
+  assert.equal(location.search,'?mode=roleplay');
 });

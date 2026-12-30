@@ -61,15 +61,17 @@ function listing(body) {
   const name = typeof body.name === 'string' ? body.name.trim() : '';
   const host = typeof body.host === 'string' ? body.host.trim().toLowerCase() : '';
   const description = typeof body.description === 'string' ? body.description.trim() : '';
+  const developer = typeof body.developer === 'string' ? body.developer.trim() : '';
+  if (body.developer !== undefined && (typeof body.developer !== 'string' || !developer || developer.length > 64)) return null;
   const port = Number(body.port), capacity = Number(body.capacity);
   if (!name || name.length > 64 || !validHost(host) || description.length > 240 ||
       !Number.isInteger(port) || port < 1 || port > 65535 || !Number.isInteger(capacity) || capacity < 1 ||
       capacity > 65535 || !MODES.includes(body.mode)) return null;
-  return { name, host, port, capacity, description, mode: body.mode };
+  return { name, host, port, capacity, description, developer, mode: body.mode };
 }
 const publicEntry = (entry) => ({
   id: entry.id, name: entry.name, host: entry.host, port: entry.port, capacity: entry.capacity,
-  description: entry.description, mode: entry.mode, players: entry.players, updatedAt: entry.updatedAt,
+  description: entry.description, developer: entry.developer || '', mode: entry.mode, players: entry.players, updatedAt: entry.updatedAt,
 });
 
 export class VodkaDirectory {

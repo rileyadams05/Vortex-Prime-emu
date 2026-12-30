@@ -1,0 +1,36 @@
+/* Isolated homepage layout. Unique classes intentionally avoid cached legacy hero/card rules. */
+.home-layout { width: 100%; margin: 0; padding: 0 0 38px; }
+.home-banner { display: block; background: none; min-height: 0; }
+.home-banner-frame { overflow: hidden; background: #17171b; }
+.home-banner-image { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 1672 / 941; }
+.home-categories { width: min(1310px, calc(100% - 64px)); margin: 26px auto 0; }
+.home-mode-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.home-mode-card {
+  position: relative; display: block; isolation: isolate;
+  min-width: 0; overflow: hidden; border: 1px solid #ffffff24;
+  border-radius: 9px; background: #17171b;
+  transition: border-color .2s, transform .2s;
+}
+.home-mode-image { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 2 / 1; }
+.home-mode-card::after { content: ""; pointer-events: none; position: absolute; inset: 0; background: linear-gradient(0deg, #0d0d15df, transparent 56%); }
+.home-mode-card > div, .home-mode-card > span { position: absolute; z-index: 1; bottom: 15px; }
+.home-mode-card > div { left: 17px; }
+.home-mode-card > span { right: 17px; color: #fff; font-size: 1.35rem; }
+.home-mode-card h2 { font-family: Impact, "Arial Black", system-ui, sans-serif; text-transform: uppercase; font-size: clamp(1.45rem, 2.3vw, 2.45rem); line-height: 1; margin: 0 0 6px; font-style: italic; letter-spacing: -.025em; text-shadow: 0 1px 5px #000; }
+.home-mode-card div span { font-size: .85rem; font-weight: 700; }
+.home-mode-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+@media (max-width: 900px) {
+  .home-categories { width: calc(100% - 32px); margin-top: 16px; }
+  .home-mode-grid { gap: 10px; }
+  .home-mode-card > div, .home-mode-card > span { bottom: 10px; }
+  .home-mode-card > div { left: 10px; }
+  .home-mode-card > span { right: 10px; }
+}
+@media (max-width: 640px) {
+  .home-mode-grid { grid-template-columns: 1fr; gap: 12px; }
+  .home-mode-card h2 { font-size: clamp(1.8rem, 6vw, 2.7rem); }
+  .home-mode-card > div, .home-mode-card > span { bottom: 15px; }
+  .home-mode-card > div { left: 16px; }
+  .home-mode-card > span { right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .home-mode-card { transition: none; } }
