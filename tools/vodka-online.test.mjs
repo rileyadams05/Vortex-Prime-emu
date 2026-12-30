@@ -25,6 +25,8 @@ test('VODKA Online has separate pages, three modes and shared sign-in', async ()
     assert.match(page, /data-fluxer-account/);
     assert.match(page, /data-fluxer-login/);
     assert.match(page, /vodka-online-icon\.webp/);
+    assert.equal((page.match(/class="menu-icon"/g) || []).length, 4);
+    assert.match(page, /class="menu-chevron"/);
     assert.equal((page.match(/aria-current="page"/g) || []).length, 1);
     for (const route of routes) assert.ok(page.includes('href="/vodka/online/' + route + '/"'));
   }
@@ -34,7 +36,8 @@ test('VODKA Online has separate pages, three modes and shared sign-in', async ()
   assert.match(pages[1], /id="server-list"/);
   assert.match(pages[2], /id="register-form"/);
   assert.match(pages[3], /VODKA Online guide/);
-  assert.match(pages[4], /Join Discord/);
+  assert.match(pages[4], /official VODKA Online community is coming soon/);
+  assert.doesNotMatch(pages[4], /discord\.gg|Join Discord/i);
   assert.match(pages[7], /id="player-count"/);
   assert.match(pages[1], /value="racing"/);
   assert.match(pages[2], /value="racing"/);
