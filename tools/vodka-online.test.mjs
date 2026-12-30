@@ -22,8 +22,10 @@ test('VODKA Online has separate pages, three modes and shared sign-in', async ()
   const readPage = (route = '') => readFile(new URL('../docs/vodka/online/' + route + 'index.html', import.meta.url), 'utf8');
   const home = await readPage();
   const routes = ['servers','hosting','docs','community','release-notes','resources','player-stats','about'];
-  const pages = [home, ...await Promise.all(routes.map(route => readPage(route + '/')))];
-  for (const page of pages) {
+  const pages = [null, ...await Promise.all(routes.map(route => readPage(route + '/')))];
+  for (const page of pages.slice(1)) {
+    assert.doesNotMatch(page, /<a[^>]*>Home<\/a>/);
+    assert.match(page, /class="brand" href="\/vodka\/online\/servers\/"/);
     assert.match(page, /data-fluxer-account/);
     assert.match(page, /data-fluxer-login/);
     assert.match(page, /vodka-online-icon\.webp/);
@@ -32,9 +34,8 @@ test('VODKA Online has separate pages, three modes and shared sign-in', async ()
     assert.equal((page.match(/aria-current="page"/g) || []).length, 1);
     for (const route of routes) assert.ok(page.includes('href="/vodka/online/' + route + '/"'));
   }
-  assert.deepEqual([...home.matchAll(/data-mode="([^"]+)"/g)].map(m => m[1]), ['roleplay','freeroam','racing']);
-  for (const mode of ['roleplay','freeroam','racing']) assert.ok(home.includes('/servers/?mode=' + mode));
-  assert.doesNotMatch(home, /id="(?:server-list|register-form|stats|community|docs|releases|resources|about)"|VODKA Online guide|Live servers/);
+  assert.match(home, /vodka-online-entry-v1\.js/);
+  assert.doesNotMatch(home, /<nav|home-banner|home-mode-card/);
   assert.match(pages[1], /id="server-list"/);
   assert.match(pages[2], /id="register-form"/);
   assert.match(pages[3], /VODKA Online guide/);
@@ -44,7 +45,7 @@ test('VODKA Online has separate pages, three modes and shared sign-in', async ()
   assert.match(pages[1], /data-server-mode="racing"/);
   assert.match(pages[2], /value="racing"/);
   assert.doesNotMatch(pages[1] + pages[2], /value="other"/);
-  const script = await readFile(new URL('../docs/assets/js/vodka-online-v3.js', import.meta.url), 'utf8');
+  const script = await readFile(new URL('../docs/assets/js/vodka-online-v4.js', import.meta.url), 'utf8');
   assert.match(script, /\/api\/vodka\/fluxer\/servers/);
 });
 
@@ -157,15 +158,10 @@ test('directory requires sign-in and restricts listing ownership', async () => {
 });
 
 
-test('homepage uses the four supplied WebP artworks without a duplicate headline', async () => {
-  const home = await readFile(new URL('../docs/vodka/online/index.html', import.meta.url), 'utf8');
-  const css = await readFile(new URL('../docs/assets/css/vodka-online.css', import.meta.url), 'utf8');
-  assert.match(home, /class="home-banner-image" src="\/assets\/images\/vodka-online-play-your-way\.webp" alt="Play Your Way"/);
-  assert.doesNotMatch(home, /<h1\b|Make it yours\./i);
-  assert.doesNotMatch(home, /Find your community|Browse servers|Host a server|Multiplayer installation and updates/);
-  assert.doesNotMatch(css, /vodka-online-modes\.webp|vodka-online-hero\.webp/);
-  for (const mode of ['roleplay','freeroam','racing']) {
-    assert.ok(home.includes('data-mode="' + mode + '"><img class="home-mode-image" src="/assets/images/vodka-online-' + mode + '.webp"'));
+test('server filters use all four original WebP artworks', async () => {
+  const page = await readFile(new URL('../docs/vodka/online/servers/index.html', import.meta.url), 'utf8');
+  for (const [mode, asset] of Object.entries({all:'play-your-way',roleplay:'roleplay',freeroam:'freeroam',racing:'racing'})) {
+    assert.match(page, new RegExp('data-server-mode="' + mode + '"[^>]*><span class="server-art-frame"><img src="/assets/images/vodka-online-' + asset + '\\.webp"'));
   }
   for (const [name, expected] of Object.entries({
     roleplay: '6ffbc7a72d7bb11326c0257280f018d0c31b36fff6ff050af5ea45e37ebfe287',
@@ -179,23 +175,26 @@ test('homepage uses the four supplied WebP artworks without a duplicate headline
 });
 
 
-test('homepage layout has a fresh isolated stylesheet and responsive uncropped image sizing', async () => {
-  const home = await readFile(new URL('../docs/vodka/online/index.html', import.meta.url), 'utf8');
-  const css = await readFile(new URL('../docs/assets/css/vodka-online-home-v3.css', import.meta.url), 'utf8');
-  assert.match(home, /href="\/assets\/css\/vodka-online-home-v3\.css"/);
-  assert.doesNotMatch(home, /class="(?:hero|mode-card|mode-grid|shell hero|shell content-shell)(?:\s|")/);
-  assert.match(css, /\.home-banner-image\s*\{[^}]*width:\s*100%;[^}]*height:\s*auto/);
-  assert.match(css, /\.home-mode-image\s*\{[^}]*width:\s*100%;[^}]*height:\s*auto/);
-  assert.match(css, /\.home-mode-grid\s*\{[^}]*repeat\(3, minmax\(0, 1fr\)\)/);
-  assert.doesNotMatch(css, /url\(|background-image|object-fit:\s*cover/);
+test('root redirects to Servers, preserving login query and legacy links', async () => {
+  const root = await readFile(new URL('../docs/vodka/online/index.html', import.meta.url), 'utf8');
+  const script = await readFile(new URL('../docs/assets/js/vodka-online-entry-v1.js', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../docs/assets/css/vodka-online-servers-v3.css', import.meta.url), 'utf8');
+  assert.match(root, /rel="canonical" href="https:\/\/vortex-prime-emu\.com\/vodka\/online\/servers\/"/);
+  for (const [hash,search,expected] of [['','?fluxer=connected','/vodka/online/servers/?fluxer=connected'],['#hosting','','/vodka/online/hosting/'],['#constructor','','/vodka/online/servers/']]) {
+    let target;
+    vm.runInNewContext(script,{location:{hash,search,replace(url){target=url;}}});
+    assert.equal(target,expected);
+  }
+  assert.match(css, /repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(css, /object-fit: contain/);
 });
 
 
 test('server mode buttons and search work independently against real directory-shaped data', async () => {
   const page = await readFile(new URL('../docs/vodka/online/servers/index.html', import.meta.url), 'utf8');
   const hosting = await readFile(new URL('../docs/vodka/online/hosting/index.html', import.meta.url), 'utf8');
-  const script = await readFile(new URL('../docs/assets/js/vodka-online-v3.js', import.meta.url), 'utf8');
-  assert.doesNotMatch(page, /<select id="mode"|Search servers or game modes/);
+  const script = await readFile(new URL('../docs/assets/js/vodka-online-v4.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(page, /<select id="(?:mode|sort)"|Search servers or game modes|id="refresh"|Most players|Name A–Z/);
   assert.match(page, /placeholder="Search by server or developer name"/);
   assert.match(hosting, /name="developer" maxlength="64" required/);
   function node(tag, value = '') {
@@ -207,25 +206,28 @@ test('server mode buttons and search work independently against real directory-s
   const modes = ['all','roleplay','freeroam','racing'].map(mode => {
     const button = node('button'); button.dataset.serverMode = mode; return button;
   });
-  const list = node('list'), search = node('input'), sort = node('select','players'), status = node('p');
-  const elements = {'server-list':list, search, sort, 'list-status':status};
+  const list = node('list'), search = node('input'), status = node('p');
+  const elements = {'server-list':list, search, 'list-status':status};
   const records = [
     {name:'Strait City', developer:'North Studio', mode:'roleplay', description:'Racing is fun', players:4, capacity:32},
     {name:'Coastal Sprint', developer:'South Studio', mode:'racing', description:'North Studio fans', players:6, capacity:32},
     {name:'Island Escape', mode:'freeroam', description:'North Studio', players:2, capacity:32},
   ];
   const location = new URL('https://vortex-prime-emu.com/vodka/online/servers/?mode=racing');
+  let interval;
   const context = { URL, URLSearchParams, location, history:{replaceState(a,b,url){location.href=url.href;}},
     document:{getElementById:id=>elements[id]||null, createElement:node,
       querySelectorAll:q=>q==='[data-server-mode]'?modes:[], querySelector:q=>q==='.more'?node('details'):null, addEventListener(){}},
-    fetch:async()=>({ok:true,json:async()=>({servers:records})}), setInterval(){}, navigator:{} };
+    fetch:async()=>({ok:true,json:async()=>({servers:records})}), setInterval(fn,ms){interval=ms;}, navigator:{} };
   vm.runInNewContext(script,context);
   await new Promise(resolve=>setImmediate(resolve));
   const names=()=>list.children.filter(n=>n.tag==='article').map(n=>n.children[0].children[0].textContent);
   assert.deepEqual(names(),['Coastal Sprint']);
+  assert.equal(interval,30000);
   assert.equal(modes[3].attributes['aria-pressed'],'true');
   modes[0].listeners.click();
   assert.equal(location.search,'');
+  assert.deepEqual(names(),['Strait City','Coastal Sprint','Island Escape']);
   search.value='north studio'; search.listeners.input();
   assert.deepEqual(names(),['Strait City']);
   search.value='racing'; search.listeners.input();
