@@ -1,4 +1,5 @@
 import { readVodkaWebsiteSession } from './vodka-fluxer.js';
+import { normalizeListingDesign } from '../docs/assets/js/vodka-listing-design-v1.mjs';
 
 const SITE = 'https://vortex-prime-emu.com';
 const BASE = '/api/vodka/fluxer/servers';
@@ -18,18 +19,19 @@ export async function handleVodkaDirectory(request, env, path) {
   else if (path === BASE && method === 'POST') action = 'create';
   else if (path === BASE + '/mine' && method === 'GET') action = 'mine';
   else if (new RegExp('^' + BASE + '/[a-f0-9-]{36}$').test(path) && method === 'DELETE') action = 'delete';
+  else if (new RegExp('^' + BASE + '/[a-f0-9-]{36}/appearance$').test(path) && method === 'PATCH') action = 'appearance';
   else if (new RegExp('^' + BASE + '/[a-f0-9-]{36}/heartbeat$').test(path) && method === 'POST') action = 'heartbeat';
   else return reply({ error: 'Not found or method not allowed.' }, 404);
 
   let owner = null;
-  if (['create', 'mine', 'delete'].includes(action)) {
+  if (['create', 'mine', 'delete', 'appearance'].includes(action)) {
     if (method !== 'GET' && request.headers.get('Origin') !== SITE) return reply({ error: 'Invalid origin.' }, 403);
     const session = await readVodkaWebsiteSession(request, env);
     if (!session?.id) return reply({ error: 'Sign in with Fluxer to manage listings.' }, 401);
     owner = session.id;
   }
   let body = {};
-  if (action === 'create' || action === 'heartbeat') {
+  if (action === 'create' || action === 'heartbeat' || action === 'appearance') {
     if (Number(request.headers.get('Content-Length') || 0) > 4096) return reply({ error: 'Request too large.' }, 413);
     const raw = await request.text();
     if (raw.length > 4096) return reply({ error: 'Request too large.' }, 413);
@@ -67,11 +69,14 @@ function listing(body) {
   if (!name || name.length > 64 || !validHost(host) || description.length > 240 ||
       !Number.isInteger(port) || port < 1 || port > 65535 || !Number.isInteger(capacity) || capacity < 1 ||
       capacity > 65535 || !MODES.includes(body.mode)) return null;
-  return { name, host, port, capacity, description, developer, mode: body.mode };
+  let appearance;
+  try { appearance = normalizeListingDesign(body.appearance); } catch { return null; }
+  return { name, host, port, capacity, description, developer, mode: body.mode, appearance };
 }
 const publicEntry = (entry) => ({
   id: entry.id, name: entry.name, host: entry.host, port: entry.port, capacity: entry.capacity,
   description: entry.description, developer: entry.developer || '', mode: entry.mode, players: entry.players, updatedAt: entry.updatedAt,
+  appearance: entry.appearance || null,
 });
 
 export class VodkaDirectory {
@@ -104,6 +109,14 @@ export class VodkaDirectory {
         return reply({ server: publicEntry(record), heartbeatToken: secret }, 201);
       }
       if (!entry) return reply({ error: 'Listing not found.' }, 404);
+      if (action === 'appearance') {
+        if (entry.owner !== owner) return reply({ error: 'Forbidden.' }, 403);
+        let appearance;
+        try { appearance = normalizeListingDesign(body.appearance); } catch (err) { return reply({ error: err.message }, 400); }
+        entry.appearance = appearance;
+        await tx.put('server:' + id, entry);
+        return reply({ server: publicEntry(entry) });
+      }
       if (action === 'delete') {
         if (entry.owner !== owner) return reply({ error: 'Forbidden.' }, 403);
         await tx.delete('server:' + id);

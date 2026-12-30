@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
 import vm from 'node:vm';
+import { normalizeListingDesign, createListingCard } from '../docs/assets/js/vodka-listing-design-v1.mjs';
 import { handleVodkaFluxer } from '../cloudflare/vodka-fluxer.js';
 
 const env = {
@@ -45,7 +46,7 @@ test('VODKA Online has separate pages, three modes and shared sign-in', async ()
   assert.match(pages[1], /data-server-mode="racing"/);
   assert.match(pages[2], /value="racing"/);
   assert.doesNotMatch(pages[1] + pages[2], /value="other"/);
-  const script = await readFile(new URL('../docs/assets/js/vodka-online-v4.js', import.meta.url), 'utf8');
+  const script = await readFile(new URL('../docs/assets/js/vodka-online-v5.mjs', import.meta.url), 'utf8');
   assert.match(script, /\/api\/vodka\/fluxer\/servers/);
 });
 
@@ -150,6 +151,17 @@ test('directory requires sign-in and restricts listing ownership', async () => {
   assert.equal(publicList.servers[0].mode, 'racing');
   assert.equal(publicList.servers[0].developer, 'Example Studio');
   assert.equal(publicList.servers[0].owner, undefined);
+  const design = { layout:'banner', background:'#123456', accent:'#abcdef', artwork:'racing', tagline:'Weekend races', tags:['Events'] };
+  assert.equal((await act({action:'appearance',owner:'other',id:server.id,body:{appearance:design}})).status,403);
+  assert.equal((await act({action:'appearance',owner:'owner',id:server.id,body:{appearance:{...design,html:'<script>oops</script>'}}})).status,400);
+  const updated = await act({action:'appearance',owner:'owner',id:server.id,body:{appearance:design}});
+  assert.equal(updated.status,200);
+  assert.equal((await updated.json()).server.appearance.tagline,'Weekend races');
+  const updatedPublic = (await (await act({action:'list'})).json()).servers[0];
+  assert.equal(updatedPublic.appearance.artwork,'racing');
+  assert.equal(updatedPublic.players,2);
+  assert.equal(updatedPublic.tokenHash,undefined);
+  assert.equal((await act({action:'heartbeat',id:server.id,token:heartbeatToken,body:{players:3}})).status,200);
   const invalid = await act({ action: 'create', owner: 'owner', body: { name: 'Other', host: 'other.example.com', port: 30120, capacity: 32, mode: 'other' } });
   assert.equal(invalid.status, 400);
   assert.equal(publicList.servers[0].tokenHash, undefined);
@@ -194,7 +206,7 @@ test('root redirects to Servers, preserving login query and legacy links', async
 test('server mode buttons and search work independently against real directory-shaped data', async () => {
   const page = await readFile(new URL('../docs/vodka/online/servers/index.html', import.meta.url), 'utf8');
   const hosting = await readFile(new URL('../docs/vodka/online/hosting/index.html', import.meta.url), 'utf8');
-  const script = await readFile(new URL('../docs/assets/js/vodka-online-v4.js', import.meta.url), 'utf8');
+  const script = await readFile(new URL('../docs/assets/js/vodka-online-v5.mjs', import.meta.url), 'utf8');
   assert.doesNotMatch(page, /<select id="(?:mode|sort)"|Search servers or game modes|id="refresh"|Most players|Name A–Z/);
   assert.match(page, /placeholder="Search by server or developer name"/);
   assert.match(hosting, /name="developer" maxlength="64" required/);
@@ -220,7 +232,7 @@ test('server mode buttons and search work independently against real directory-s
     document:{getElementById:id=>elements[id]||null, createElement:node,
       querySelectorAll:q=>q==='[data-server-mode]'?modes:[], querySelector:q=>q==='.more'?node('details'):null, addEventListener(){}},
     fetch:async()=>({ok:true,json:async()=>({servers:records})}), setInterval(fn,ms){interval=ms;}, navigator:{} };
-  vm.runInNewContext(script,context);
+  vm.runInNewContext(script.replace(/^import[^\n]*\n/,''),{...context,createListingCard});
   await new Promise(resolve=>setImmediate(resolve));
   const names=()=>list.children.filter(n=>n.tag==='article').map(n=>n.children[0].children[0].textContent);
   assert.deepEqual(names(),['Coastal Sprint']);
@@ -251,4 +263,30 @@ test('Fluxer account controls are exclusive to VODKA Online, not the Vortex Prim
   assert.match(servers, /data-fluxer-account/);
   assert.match(servers, /data-fluxer-login/);
   assert.match(servers, /fluxer-account\.js/);
+});
+
+
+test('AI design data is validated and cannot introduce HTML, script, unsafe CSS or arbitrary URLs', () => {
+  const good=normalizeListingDesign({layout:'split',background:'#224466',accent:'#AABBCC',artwork:'custom',imageUrl:'https://i.imgur.com/demo.webp',tagline:'Welcome',tags:['Events','Friends']});
+  assert.equal(good.accent,'#aabbcc');
+  assert.deepEqual(good.tags,['Events','Friends']);
+  for(const bad of [
+    {html:'<img onerror=alert(1)>'},{layout:'arbitrary'},{accent:'url(https://example.com)'},
+    {artwork:'custom',imageUrl:'javascript:alert(1)'},{artwork:'custom',imageUrl:'https://localhost/x.png'},
+    {artwork:'custom',imageUrl:'https://i.imgur.com/a.svg'},
+    {artwork:'custom',imageUrl:'https://i.imgur.com@evil.test/a.png'},
+    {tags:['one','two','three','four','five']},
+    JSON.parse('{"__proto__":{"layout":"banner"}}'),
+  ]) assert.throws(()=>normalizeListingDesign(bad));
+});
+
+test('hosting includes a local design preview and data-only AI import, with no separate downloads', async () => {
+  const page=await readFile(new URL('../docs/vodka/online/hosting/index.html',import.meta.url),'utf8');
+  assert.match(page,/id="listing-preview"/);
+  assert.match(page,/id="copy-design-prompt"/);
+  assert.match(page,/id="import-design"/);
+  assert.match(page,/id="publish-listing"/);
+  assert.match(page,/vodka-hosting-v1\.mjs/);
+  assert.match(page,/data-platform="windows"/);
+  assert.doesNotMatch(page,/Download Windows server|Download server.toml/);
 });
