@@ -9,8 +9,8 @@
 <link rel="icon" type="image/webp" href="/assets/images/vodka-online-icon.webp">
 <link rel="stylesheet" href="/assets/css/fluxer-account.css">
 <link rel="stylesheet" href="/assets/css/vodka-online.css">
-<link rel="stylesheet" href="/assets/css/vodka-hosting-v1.css">
-<link rel="stylesheet" href="/assets/css/vodka-listing-design-v1.css">
+<link rel="stylesheet" href="/assets/css/vodka-hosting-v1.css?v=2">
+<link rel="stylesheet" href="/assets/css/vodka-listing-design-v1.css?v=2">
 </head>
 <body>
 <header class="top"><div class="shell nav">
@@ -33,49 +33,49 @@
 </section>
 <div class="host-workspace">
 <section class="host-setup">
-<h2>Choose your hosting environment</h2>
-<div class="host-platforms" role="group" aria-label="Hosting environment">
-<button type="button" data-platform="windows" aria-pressed="true">Windows</button>
-<button type="button" data-platform="linux" aria-pressed="false">Linux</button>
-<button type="button" data-platform="provider" aria-pressed="false">VPS / hosting provider</button>
+<div class="host-platforms"><span class="windows-label">Windows</span></div>
+<div class="host-steps">
+<h2>Run on Windows</h2>
+<p>Install the dedicated multiplayer runtime from VODKA’s Runtime section when available. No separate server archive is distributed here.</p>
+<ol><li><strong>Save your settings</strong><p>Generate <code>server.toml</code> using the settings panel. Save it beside your compatible <code>sixm-server.exe</code>. Back up existing settings before replacing them.</p></li><li><strong>Start your server</strong><p>Start the Windows dedicated server through VODKA and keep it running. Test connectivity before inviting players.</p></li><li><strong>Let players connect</strong><p>Automatic router mapping is requested for internet sessions when supported. Test from outside your network; not all routers or connections support automatic mapping.</p></li></ol>
 </div>
-<div class="host-steps" aria-live="polite">
-<h3 id="platform-title">Run on Windows</h3>
-<p id="platform-summary">Install the multiplayer runtime through VODKA's Runtime section when a dedicated server build is available.</p>
-<ol><li><strong>Prepare the runtime</strong><p id="platform-step">Use the compatible Windows server runtime supplied by VODKA. Keep existing server settings if updating.</p></li><li><strong>Configure your server</strong><p>Choose the server name, player limit and UDP port. Use the same details on the server and in your public listing.</p></li><li><strong>Start and test</strong><p>Start your server and confirm that players can connect before publishing. Automatic router mapping is attempted where supported; it is not guaranteed.</p></li></ol>
-</div>
-<div class="host-notice"><strong>Private servers</strong><p>You do not need a public listing to play privately. Configure access in your server runtime. The website only manages discovery.</p></div>
+<div class="host-notice"><strong>Public directory</strong><p>Public VODKA listings are registered separately below. The generated config keeps upstream public listing disabled; the VODKA runtime must support its own heartbeat and directory.</p></div>
 </section>
-<section class="host-settings panel"><h2>Public server settings</h2>
+<section class="host-settings panel"><h2>Server settings</h2>
+<form id="config-form">
+<label>Server name <input name="name" maxlength="48" required value="My VODKA server"></label>
+<div class="host-field-pair"><label>Player limit <input name="capacity" type="number" min="1" max="1024" value="32" required></label><label>UDP port <input name="port" type="number" min="1" max="65535" value="30120" required></label></div>
+<label>Who can join <select name="audience"><option value="friends">Friends with a code</option><option value="home">Local network</option><option value="public">Public VODKA server</option></select></label>
+<p id="audience-note" class="muted">Unlisted; an invitation code does not enforce an allowlist.</p>
+<button type="submit" class="primary">Download server.toml</button><p class="muted">Generated locally in your browser.</p><p id="config-status" role="status"></p>
+</form>
+</section></div>
+<section class="host-designer" id="public-listing">
+<div class="host-section-title"><h2>Publish a public server</h2><p>Set your directory details, then upload the finished design from your own AI.</p></div>
+<div class="host-designer-grid"><div class="panel host-editor">
 <form id="register-form">
 <label>Server name <input name="name" maxlength="64" required placeholder="My VODKA server"></label>
 <label>Public developer name <input name="developer" maxlength="64" required placeholder="Your studio or community"></label>
-<div class="host-field-pair"><label>Player limit <input name="capacity" type="number" min="1" max="65535" value="32" required></label><label>UDP port <input name="port" type="number" min="1" max="65535" value="30120" required></label></div>
+<div class="host-field-pair"><label>Player limit <input name="capacity" type="number" min="1" max="1024" value="32" required></label><label>UDP port <input name="port" type="number" min="1" max="65535" value="30120" required></label></div>
 <label>Game mode <select name="mode"><option value="roleplay">Roleplay</option><option value="freeroam" selected>Freeroam</option><option value="racing">Racing</option></select></label>
 <label>Public host or IP <input name="host" maxlength="253" required placeholder="server.example.com"></label>
 <label>Description <textarea name="description" maxlength="240" rows="3" placeholder="Tell players about your server"></textarea></label>
 </form>
-<p class="muted">These are public directory details, not a replacement for the runtime configuration.</p>
-</section></div>
-<section class="host-designer">
-<div class="host-section-title"><h2>Listing appearance</h2><p>Design your listing manually or bring a JSON design from your own AI.</p></div>
-<div class="host-designer-grid">
-<div class="panel host-editor">
-<div class="host-field-pair"><label>Layout <select id="design-layout"><option value="compact">Compact</option><option value="banner">Wide banner</option><option value="split">Side artwork</option></select></label><label>Artwork <select id="design-artwork"><option value="none">None</option><option value="play-your-way">Play Your Way</option><option value="roleplay">Roleplay</option><option value="freeroam">Freeroam</option><option value="racing">Racing</option><option value="custom">Custom hosted image</option></select></label></div>
-<label id="design-image-row" hidden>Public image URL <input id="design-image" type="url" maxlength="500" placeholder="https://i.imgur.com/example.webp"><small>PNG, JPEG or WebP on GitHub Raw, Imgur or Discord CDN. No source files needed.</small></label>
-<div class="host-field-pair"><label>Background <input type="color" id="design-background" value="#1b1b20"></label><label>Accent <input type="color" id="design-accent" value="#e4e4e7"></label></div>
-<label>Tagline <input id="design-tagline" maxlength="100" placeholder="Your server's headline"></label>
-<label>Tags <input id="design-tags" maxlength="100" placeholder="New players, Events, Community"><small>Up to four comma-separated tags.</small></label>
-<details class="host-ai"><summary>Import AI design</summary><p>Give your own AI the design prompt, then paste the JSON it returns. Only validated design data is accepted.</p><button type="button" class="secondary" id="copy-design-prompt">Copy AI prompt</button><label>Design JSON <textarea id="design-json" rows="7" maxlength="4096" placeholder='{"layout":"banner","background":"#182437","accent":"#81bff0","artwork":"roleplay","tagline":"Your world","tags":["Community"]}'></textarea></label><div class="actions"><button type="button" class="secondary" id="import-design">Apply JSON</button><button type="button" class="secondary" id="export-design">Copy current JSON</button></div></details><p id="design-status" role="status" class="muted"></p>
+<div class="host-upload">
+<h3>Upload your AI design</h3><p>Give the design specification to your AI. Upload its finished JSON file to preview the result. No repository access or website code is needed.</p>
+<div class="actions"><button type="button" class="secondary" id="copy-design-prompt">Copy AI instructions</button><button type="button" class="secondary" id="download-design-prompt">Download instructions</button></div>
+<label>Design file <input type="file" id="design-file" accept=".json,application/json"></label>
+<p id="design-status" role="status" class="muted"></p>
+</div></div>
+<div class="host-preview"><h3>Live preview</h3><div id="listing-preview"></div><p class="muted">This is how your listing appears in Servers. Upload a revised file to change it; nothing is public until you publish or save.</p></div>
 </div>
-<div class="host-preview"><h3>Live preview</h3><div id="listing-preview"></div><p class="muted">Players will see this design in the public server directory. Your changes are not public until you publish or save.</p></div>
-</div>
-<div class="host-publish"><p id="form-status" role="status" class="muted"></p><div class="actions"><button class="primary" id="publish-listing" type="submit" form="register-form">Publish public listing</button><button class="secondary" id="cancel-design-edit" type="button" hidden>Cancel edit</button></div>
+<div class="host-publish"><p id="form-status" role="status" class="muted"></p><div class="actions"><button class="primary" id="publish-listing" disabled type="submit" form="register-form">Publish public listing</button><button class="secondary" id="cancel-design-edit" type="button" hidden>Cancel edit</button></div>
 <div id="token-box" hidden><p>Save this heartbeat token securely. It is shown only once.</p><code id="token"></code></div></div>
 </section>
 <section class="host-managed"><h2>Your listings</h2><p id="owned-status" class="muted">Sign in with Fluxer to manage your listings.</p><div id="owned"></div></section>
 </main>
 <footer><div class="shell">VODKA Online · Vortex Prime <a href="/privacy/">Privacy</a> <a href="/">Vortex Prime home</a></div></footer>
 <script src="/assets/js/fluxer-account.js" defer></script>
-<script type="module" src="/assets/js/vodka-hosting-v1.mjs"></script>
+<script type="module" src="/assets/js/vodka-hosting-v1.mjs?v=2"></script>
 </body></html>
+

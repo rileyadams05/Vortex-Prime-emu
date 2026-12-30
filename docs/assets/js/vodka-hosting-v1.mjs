@@ -1,35 +1,35 @@
-import { DEFAULT_DESIGN, normalizeListingDesign, createListingCard } from './vodka-listing-design-v1.mjs';
+import { makeServerToml } from './vodka-server-config-v1.mjs';
+import { normalizeListingDesign, createListingCard } from './vodka-listing-design-v1.mjs?v=2';
 const $ = id => document.getElementById(id);
 const api = '/api/vodka/fluxer/servers';
 const form = $('register-form');
 let editing = null;
 let appearance = normalizeListingDesign();
-const platformCopy = {
-  windows: ['Run on Windows','Install the multiplayer runtime through VODKA’s Runtime section when a dedicated server build is available.','Use the compatible Windows server runtime supplied by VODKA. Keep existing server settings if updating.'],
-  linux: ['Run on Linux','Linux dedicated hosting is dependent on a compatible VODKA server runtime being released.','Use a supported Linux server build once available. Do not assume a Windows client or launcher can run a dedicated server.'],
-  provider: ['Run on a hosting provider','Use a provider that supports the VODKA dedicated runtime and an internet-reachable UDP endpoint.','Confirm the host supports the required OS and server runtime. Provider-specific packages and containers have not been verified.']
+const configForm = $('config-form');
+const configNotes = {
+  friends:'Unlisted; an invitation code does not enforce an allowlist.',
+  home:'Local network discovery only.',
+  public:'Public VODKA listing: publish below and configure your VODKA directory heartbeat. The upstream public list stays disabled.'
 };
-document.querySelectorAll('[data-platform]').forEach(button => button.addEventListener('click', () => {
-  const data=platformCopy[button.dataset.platform];
-  if(!data)return;
-  document.querySelectorAll('[data-platform]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-  ['platform-title','platform-summary','platform-step'].forEach((id,i)=>$(id).textContent=data[i]);
-}));
-const designFields = ['layout','artwork','image','background','accent','tagline','tags'];
-function readDesign() {
-  return normalizeListingDesign({
-    layout:$('design-layout').value, artwork:$('design-artwork').value,
-    imageUrl:$('design-artwork').value==='custom'?$('design-image').value.trim():'',
-    background:$('design-background').value, accent:$('design-accent').value,
-    tagline:$('design-tagline').value, tags:$('design-tags').value.split(',').map(v=>v.trim()).filter(Boolean)
-  });
+configForm.addEventListener('input',event=>{
+  $('audience-note').textContent=configNotes[configForm.elements.audience.value];
+  if(!editing&&['name','capacity','port'].includes(event.target.name))form.elements[event.target.name].value=event.target.value;
+  draw();
+});
+function download(name, content, type) {
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const a=document.createElement('a'); a.href=url; a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+configForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  try{download('server.toml',makeServerToml(Object.fromEntries(new FormData(configForm))),'application/toml');$('config-status').textContent='Configuration downloaded.';}
+  catch(err){$('config-status').textContent=err.message;}
+});
+let hasDesign=false;
 function fillDesign(value) {
   appearance=normalizeListingDesign(value);
-  for(const field of ['layout','artwork','background','accent','tagline']) $('design-'+field).value=appearance[field];
-  $('design-image').value=appearance.imageUrl;
-  $('design-tags').value=appearance.tags.join(', ');
-  $('design-image-row').hidden=appearance.artwork!=='custom';
+  hasDesign=Boolean(value);
   draw();
 }
 function currentServer() {
@@ -39,35 +39,34 @@ function currentServer() {
 }
 function saveDraft() {
   if(editing)return;
-  try { sessionStorage.setItem('vodka-listing-draft-v1', JSON.stringify({ fields:Object.fromEntries(new FormData(form)), appearance })); } catch {}
+  try { sessionStorage.setItem('vodka-listing-draft-v1', JSON.stringify({ fields:Object.fromEntries(new FormData(form)), appearance, hasDesign })); } catch {}
 }
 function restoreDraft() {
   try {
     const draft=JSON.parse(sessionStorage.getItem('vodka-listing-draft-v1')||'null');
     if(!draft)return false;
     for(const key of ['name','developer','capacity','port','mode','host','description']) if(typeof draft.fields?.[key]==='string')form.elements.namedItem(key).value=draft.fields[key];
-    fillDesign(draft.appearance);
+    fillDesign(draft.hasDesign ? draft.appearance : undefined);
     return true;
   } catch { return false; }
 }
-function draw() { $('listing-preview').replaceChildren(createListingCard(document,currentServer())); saveDraft(); }
-function sync() {
-  $('design-image-row').hidden=$('design-artwork').value!=='custom';
-  try { appearance=readDesign(); $('design-status').textContent=''; draw(); return true; }
-  catch(err) { $('design-status').textContent=err.message; return false; }
-}
-designFields.forEach(field=>$('design-'+field).addEventListener('input',sync));
+function draw() { const preview=$('listing-preview'); if(hasDesign)preview.replaceChildren(createListingCard(document,currentServer()));else {const hint=document.createElement('p');hint.className='muted';hint.textContent='Upload your AI design to preview it here.';preview.replaceChildren(hint);} $('publish-listing').disabled=!hasDesign;saveDraft(); }
 form.addEventListener('input',draw);
-const prompt = 'Create a VODKA Online public server card design. Return only a JSON object using these fields: layout (compact, banner, split), background and accent (six-digit hex colours), artwork (none, play-your-way, roleplay, freeroam, racing, custom), imageUrl (empty unless custom; public HTTPS PNG, JPEG or WebP from raw.githubusercontent.com, i.imgur.com, cdn.discordapp.com or media.discordapp.net), tagline (up to 100 characters), tags (array of up to four strings, maximum 24 characters each). Choose a style for my community. Example: '+JSON.stringify({...DEFAULT_DESIGN,layout:'banner',artwork:'roleplay',tagline:'Your world',tags:['Community']})+'. Do not return HTML, CSS, JavaScript, credentials or source files.';
-async function copyText(text, message) {
-  try { await navigator.clipboard.writeText(text); $('design-status').textContent=message; }
-  catch { $('design-json').value=text; $('design-json').select(); $('design-status').textContent='Select and copy the text manually.'; }
-}
-$('copy-design-prompt').addEventListener('click',()=>copyText(prompt,'AI design prompt copied.'));
-$('export-design').addEventListener('click',()=>{if(sync())copyText(JSON.stringify(appearance,null,2),'Design JSON copied.');});
-$('import-design').addEventListener('click',()=>{
-  try { const raw=$('design-json').value; if(raw.length>4096)throw new Error('Design JSON is too large.'); fillDesign(JSON.parse(raw)); $('design-status').textContent='Design applied to preview.'; }
-  catch(err){$('design-status').textContent='Invalid design: '+err.message;}
+const prompt = `Design my VODKA Online server listing. Deliver a single file named server-design.json, containing only a JSON object. No website source, credentials, HTML, CSS or JavaScript. Define your own layout by ordering and sizing components: columns is an integer 1–4; blocks is an array of unique objects with type (artwork, title, developer, tagline, description, tags), span (1–columns), align (left, center, right). Include title, developer and tags; other blocks are optional. Each row wraps automatically. Choose background and accent as six-digit hex colors, padding 8–32, gap 4–24, radius 0–24, imageRatio (wide, square, landscape), artwork (none, play-your-way, roleplay, freeroam, racing, custom), imageUrl (only with custom; direct HTTPS PNG/JPEG/WebP on raw.githubusercontent.com, i.imgur.com, cdn.discordapp.com or media.discordapp.net), tagline (up to 100 characters), tags (up to four 24-character strings). Do not include a layout field or use a template. Example: {"columns":3,"blocks":[{"type":"artwork","span":1,"align":"center"},{"type":"title","span":2,"align":"left"},{"type":"developer","span":3,"align":"left"},{"type":"tags","span":3,"align":"left"}],"background":"#182437","accent":"#81bff0","artwork":"roleplay","gap":12,"padding":16,"radius":10,"imageRatio":"landscape","tagline":"Your world","tags":["Community"]}. Make a unique design matching my server identity; keep text legible. Live server name, developer, mode, player count and connection control are supplied by VODKA.`;
+$('copy-design-prompt').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(prompt);$('design-status').textContent='Instructions copied.';}
+  catch{$('design-status').textContent='Use Download instructions instead.';}
+});
+$('download-design-prompt').addEventListener('click',()=>download('vodka-ai-design-instructions.txt',prompt,'text/plain'));
+$('design-file').addEventListener('change',async event=>{
+  const file=event.target.files[0];if(!file)return;
+  try {
+    if(!/\.json$/i.test(file.name)||file.size>3072)throw new Error('Choose a JSON design file under 3 KB.');
+    const parsed=JSON.parse(await file.text());
+    if(!Array.isArray(parsed.blocks))throw new Error('Ask your AI for a custom block layout using the instructions.');
+    fillDesign(parsed);
+    $('design-status').textContent=file.name+' — ready to preview.';
+  }catch(err){hasDesign=false;$('design-status').textContent='Invalid design: '+err.message;event.target.value='';draw();}
 });
 async function request(path, options={}) {
   const response=await fetch(path,{credentials:'same-origin',cache:'no-store',...options});
@@ -78,9 +77,10 @@ async function request(path, options={}) {
 function setEditing(server) {
   editing=server;
   for(const control of form.elements)control.disabled=Boolean(server);
+  $('design-file').value='';
   $('publish-listing').textContent=server?'Save listing appearance':'Publish public listing';
   $('cancel-design-edit').hidden=!server;
-  if(server)fillDesign(server.appearance);
+  if(server)fillDesign(server.appearance?.blocks ? server.appearance : undefined);
   else fillDesign();
   $('form-status').textContent=server?'Editing the appearance of '+server.name+'.':'';
 }
@@ -105,7 +105,7 @@ async function mine() {
 }
 form.addEventListener('submit',async event=>{
   event.preventDefault();
-  if(!sync()){$('form-status').textContent='Fix the design before publishing.';return;}
+  if(!hasDesign){$('form-status').textContent='Upload your AI design before publishing.';return;}
   const button=$('publish-listing'); button.disabled=true;
   try{
     const options={method:editing?'PATCH':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(editing?{appearance}:{...Object.fromEntries(new FormData(form)),appearance})};
@@ -116,10 +116,11 @@ form.addEventListener('submit',async event=>{
       $('token').textContent=result.heartbeatToken;$('token-box').hidden=false;
     }
     await mine();
-  }catch(err){$('form-status').textContent=err.message;}finally{button.disabled=false;}
+  }catch(err){$('form-status').textContent=err.message;}finally{button.disabled=!hasDesign;}
 });
 const more=document.querySelector('.more');
 document.addEventListener('click',event=>{if(more&&!more.contains(event.target))more.open=false;});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&more?.open){more.open=false;more.querySelector('summary').focus();}});
-if(!restoreDraft())fillDesign();
+if(!restoreDraft()){form.elements.name.value=configForm.elements.name.value;fillDesign();}
 mine();
+

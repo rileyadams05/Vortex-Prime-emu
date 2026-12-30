@@ -1,4 +1,4 @@
-import { createListingCard } from './vodka-listing-design-v1.mjs';
+import { createListingCard } from './vodka-listing-design-v1.mjs?v=2';
 (() => {
   const $ = id => document.getElementById(id);
   const api = '/api/vodka/fluxer/servers';
@@ -143,3 +143,4 @@ import { createListingCard } from './vodka-listing-design-v1.mjs';
   mine();
   if ($('server-list') || $('server-count') || document.querySelector('[data-mode-count]')) setInterval(refresh, 30000);
 })();
+

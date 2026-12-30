@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
+import { makeServerToml } from '../docs/assets/js/vodka-server-config-v1.mjs';
 import vm from 'node:vm';
 import { normalizeListingDesign, createListingCard } from '../docs/assets/js/vodka-listing-design-v1.mjs';
 import { handleVodkaFluxer } from '../cloudflare/vodka-fluxer.js';
@@ -151,7 +152,7 @@ test('directory requires sign-in and restricts listing ownership', async () => {
   assert.equal(publicList.servers[0].mode, 'racing');
   assert.equal(publicList.servers[0].developer, 'Example Studio');
   assert.equal(publicList.servers[0].owner, undefined);
-  const design = { layout:'banner', background:'#123456', accent:'#abcdef', artwork:'racing', tagline:'Weekend races', tags:['Events'] };
+  const design = { columns:3, blocks:[{type:'title',span:2,align:'left'},{type:'developer',span:1,align:'right'},{type:'tags',span:3,align:'left'}], background:'#123456', accent:'#abcdef', artwork:'racing', tagline:'Weekend races', tags:['Events'] };
   assert.equal((await act({action:'appearance',owner:'other',id:server.id,body:{appearance:design}})).status,403);
   assert.equal((await act({action:'appearance',owner:'owner',id:server.id,body:{appearance:{...design,html:'<script>oops</script>'}}})).status,400);
   const updated = await act({action:'appearance',owner:'owner',id:server.id,body:{appearance:design}});
@@ -159,6 +160,7 @@ test('directory requires sign-in and restricts listing ownership', async () => {
   assert.equal((await updated.json()).server.appearance.tagline,'Weekend races');
   const updatedPublic = (await (await act({action:'list'})).json()).servers[0];
   assert.equal(updatedPublic.appearance.artwork,'racing');
+  assert.deepEqual(updatedPublic.appearance.blocks,design.blocks);
   assert.equal(updatedPublic.players,2);
   assert.equal(updatedPublic.tokenHash,undefined);
   assert.equal((await act({action:'heartbeat',id:server.id,token:heartbeatToken,body:{players:3}})).status,200);
@@ -280,13 +282,37 @@ test('AI design data is validated and cannot introduce HTML, script, unsafe CSS 
   ]) assert.throws(()=>normalizeListingDesign(bad));
 });
 
-test('hosting includes a local design preview and data-only AI import, with no separate downloads', async () => {
+test('hosting includes Windows-only config download and data-only AI file upload', async () => {
   const page=await readFile(new URL('../docs/vodka/online/hosting/index.html',import.meta.url),'utf8');
   assert.match(page,/id="listing-preview"/);
   assert.match(page,/id="copy-design-prompt"/);
-  assert.match(page,/id="import-design"/);
+  assert.match(page,/id="design-file" accept="\.json,application\/json"/);
   assert.match(page,/id="publish-listing"/);
   assert.match(page,/vodka-hosting-v1\.mjs/);
-  assert.match(page,/data-platform="windows"/);
-  assert.doesNotMatch(page,/Download Windows server|Download server.toml/);
+  assert.match(page,/Run on Windows/);
+  assert.match(page,/Download server\.toml/);
+  assert.doesNotMatch(page,/Download Windows server|Run on Linux|id="design-layout"|id="design-json"/);
+});
+
+
+test('custom AI grid supports independent component arrangement and rejects invalid blocks',()=>{
+ const design=normalizeListingDesign({columns:4,blocks:[{type:'title',span:3,align:'center'},{type:'developer',span:1,align:'right'},{type:'tags',span:4,align:'left'}],padding:24,gap:8,radius:4});
+ assert.equal(design.columns,4);
+ assert.equal(design.blocks[0].span,3);
+ assert.throws(()=>normalizeListingDesign({...design,blocks:[...design.blocks,{type:'title',span:1,align:'left'}]}));
+ assert.throws(()=>normalizeListingDesign({...design,blocks:[{type:'title',span:99,align:'left'}]}));
+ assert.throws(()=>normalizeListingDesign({...design,blocks:[{type:'html',span:1,align:'left'}]}));
+});
+
+test('server.toml uses documented settings and does not join upstream public directory',()=>{
+ const data={name:'My "server"',capacity:32,port:30120,audience:'public'};
+ const config=makeServerToml(data);
+ assert.match(config,/who = "friends"/);
+ assert.match(config,/bind = "0\.0\.0\.0:30120"/);
+ assert.match(config,/max_players = 32/);
+ assert.match(config,/open_port = true/);
+ assert.match(config,/enabled = false/);
+ assert.match(makeServerToml({...data,audience:'home'}),/open_port = false/);
+ assert.throws(()=>makeServerToml({...data,port:65536}));
+ assert.throws(()=>makeServerToml({...data,name:'bad\nname'}));
 });
