@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import { handleVodkaFluxer } from '../cloudflare/vodka-fluxer.js';
 
@@ -150,4 +151,27 @@ test('directory requires sign-in and restricts listing ownership', async () => {
   assert.equal(publicList.servers[0].tokenHash, undefined);
   assert.equal((await act({ action: 'delete', id: server.id, owner: 'other' })).status, 403);
   assert.equal((await act({ action: 'delete', id: server.id, owner: 'owner' })).status, 200);
+});
+
+
+test('homepage uses the four supplied WebP artworks without a duplicate headline', async () => {
+  const home = await readFile(new URL('../docs/vodka/online/index.html', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../docs/assets/css/vodka-online.css', import.meta.url), 'utf8');
+  assert.match(home, /class="hero-art" src="\/assets\/images\/vodka-online-play-your-way\.webp" alt="Play Your Way"/);
+  assert.doesNotMatch(home, /<h1\b|Make it yours\./i);
+  assert.match(home, /href="\/vodka\/online\/servers\/">Browse servers/);
+  assert.match(home, /href="\/vodka\/online\/hosting\/">Host a server/);
+  assert.doesNotMatch(css, /vodka-online-modes\.webp|vodka-online-hero\.webp/);
+  for (const mode of ['roleplay','freeroam','racing']) {
+    assert.ok(home.includes('data-mode="' + mode + '"><img class="mode-art" src="/assets/images/vodka-online-' + mode + '.webp"'));
+  }
+  for (const [name, expected] of Object.entries({
+    roleplay: '6ffbc7a72d7bb11326c0257280f018d0c31b36fff6ff050af5ea45e37ebfe287',
+    freeroam: '1c2bfb1d5800c6fa976e9d3fb7d03ea02d2bda9417ff7f39b935c1f1aae86e92',
+    racing: '234b719651936733f97c0684681cf58ffe452e7b8b63ddabe035545cd8e004e5',
+    'play-your-way': 'd9ae589bee61d0ef14bfdec03d8f89db049874e3f2624a9b202c338098be2a7b',
+  })) {
+    const bytes = await readFile(new URL('../docs/assets/images/vodka-online-' + name + '.webp', import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), expected, name);
+  }
 });
