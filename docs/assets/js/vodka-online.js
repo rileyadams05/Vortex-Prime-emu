@@ -49,9 +49,15 @@
       $('server-count').textContent = servers.length;
       $('player-count').textContent = servers.reduce((n,s) => n + s.players, 0);
       $('directory-status').textContent = 'Online';
+      $('hero-players').textContent = servers.reduce((n,s) => n + s.players, 0) + ' players online';
+      $('hero-servers').textContent = servers.length + ' servers';
+      document.querySelectorAll('[data-mode-count]').forEach(el => { el.textContent = servers.filter(s => s.mode === el.dataset.modeCount).length + ' servers'; });
       render();
     } catch {
       $('directory-status').textContent = 'Unavailable';
+      $('hero-players').textContent = 'Player counts unavailable';
+      $('hero-servers').textContent = 'Directory offline';
+      document.querySelectorAll('[data-mode-count]').forEach(el => { el.textContent = 'Browse servers'; });
       $('server-count').textContent = '—';
       $('player-count').textContent = '—';
       $('list-status').textContent = 'The directory is unavailable. Please try again.';
@@ -108,6 +114,24 @@
     } catch (err) { $('form-status').textContent = err.message; }
     finally { submit.disabled = false; }
   });
+  document.querySelectorAll('[data-mode]').forEach(card => card.addEventListener('click', () => {
+    $('mode').value = card.dataset.mode;
+    if ($('directory-status').textContent === 'Online') render();
+  }));
+  const more = document.querySelector('.more');
+  more.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { more.open = false; }));
+  document.addEventListener('click', event => { if (!more.contains(event.target)) more.open = false; });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && more.open) { more.open = false; more.querySelector('summary').focus(); } });
+  function updateNav() {
+    const hash = location.hash || '#home';
+    document.querySelectorAll('.nav nav > a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === hash);
+      if (a.getAttribute('href') === hash) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('hashchange', updateNav);
+  updateNav();
   refresh();
   mine();
   setInterval(refresh, 30000);

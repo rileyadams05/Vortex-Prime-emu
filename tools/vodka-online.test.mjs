@@ -23,6 +23,10 @@ test('VODKA Online exposes its own directory and preserves website sign-in', asy
   assert.match(page, /data-fluxer-login/);
   assert.match(page, /id="server-list"/);
   assert.match(page, /id="register-form"/);
+  assert.match(page, /vodka-online-icon\.webp/);
+  for (const anchor of ["#community", "#releases", "#resources", "#stats", "#about"]) assert.ok(page.includes(`href="${anchor}"`));
+  assert.match(page, /href="#docs">Docs<\/a>/);
+  assert.match(page, /<details class="more">/);
   assert.match(script, /\/api\/vodka\/fluxer\/servers/);
   assert.doesNotMatch(page, /https:\/\/fastermp\.app/);
 });
