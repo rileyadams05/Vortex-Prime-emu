@@ -247,7 +247,7 @@ test('Fluxer account controls are exclusive to VODKA Online, not the Vortex Prim
   const main = await readFile(new URL('../docs/index.html', import.meta.url), 'utf8');
   const servers = await readFile(new URL('../docs/vodka/online/servers/index.html', import.meta.url), 'utf8');
   assert.doesNotMatch(main, /data-fluxer-|fluxer-account\.(?:css|js)|\/api\/vodka\/fluxer/);
-  assert.match(main, /href="\/vodka\/online\/servers\/"[^>]*>GTA VI online<\/a>/);
+  assert.match(main, /href="\/vodka\/online\/"[^>]*>GTA VI online<\/a>/);
   assert.match(servers, /data-fluxer-account/);
   assert.match(servers, /data-fluxer-login/);
   assert.match(servers, /fluxer-account\.js/);
