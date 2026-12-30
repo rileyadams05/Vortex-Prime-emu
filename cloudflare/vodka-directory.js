@@ -3,6 +3,7 @@ import { readVodkaWebsiteSession } from './vodka-fluxer.js';
 const SITE = 'https://vortex-prime-emu.com';
 const BASE = '/api/vodka/fluxer/servers';
 const TTL = 90_000;
+const MODES = ['roleplay', 'freeroam', 'racing'];
 const reply = (data, status = 200) => Response.json(data, {
   status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
 });
@@ -63,7 +64,7 @@ function listing(body) {
   const port = Number(body.port), capacity = Number(body.capacity);
   if (!name || name.length > 64 || !validHost(host) || description.length > 240 ||
       !Number.isInteger(port) || port < 1 || port > 65535 || !Number.isInteger(capacity) || capacity < 1 ||
-      capacity > 65535 || !['roleplay', 'freeroam', 'other'].includes(body.mode)) return null;
+      capacity > 65535 || !MODES.includes(body.mode)) return null;
   return { name, host, port, capacity, description, mode: body.mode };
 }
 const publicEntry = (entry) => ({
@@ -87,7 +88,7 @@ export class VodkaDirectory {
         const entries = await tx.list({ prefix: 'server:' });
         const values = [...entries.values()];
         if (action === 'mine') return reply({ servers: values.filter(e => e.owner === owner).map(publicEntry) });
-        return reply({ servers: values.filter(e => e.updatedAt && Date.now() - e.updatedAt < TTL).map(publicEntry) });
+        return reply({ servers: values.filter(e => MODES.includes(e.mode) && e.updatedAt && Date.now() - e.updatedAt < TTL).map(publicEntry) });
       }
       if (action === 'create') {
         const data = listing(body);

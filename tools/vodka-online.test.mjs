@@ -16,19 +16,31 @@ const cookieValue = (response, name) => {
   return entry.split(';', 1)[0];
 };
 
-test('VODKA Online exposes its own directory and preserves website sign-in', async () => {
-  const page = await readFile(new URL('../docs/vodka/online/index.html', import.meta.url), 'utf8');
+test('VODKA Online has separate pages, three modes and shared sign-in', async () => {
+  const readPage = (route = '') => readFile(new URL('../docs/vodka/online/' + route + 'index.html', import.meta.url), 'utf8');
+  const home = await readPage();
+  const routes = ['servers','hosting','docs','community','release-notes','resources','player-stats','about'];
+  const pages = [home, ...await Promise.all(routes.map(route => readPage(route + '/')))];
+  for (const page of pages) {
+    assert.match(page, /data-fluxer-account/);
+    assert.match(page, /data-fluxer-login/);
+    assert.match(page, /vodka-online-icon\.webp/);
+    assert.equal((page.match(/aria-current="page"/g) || []).length, 1);
+    for (const route of routes) assert.ok(page.includes('href="/vodka/online/' + route + '/"'));
+  }
+  assert.deepEqual([...home.matchAll(/data-mode="([^"]+)"/g)].map(m => m[1]), ['roleplay','freeroam','racing']);
+  for (const mode of ['roleplay','freeroam','racing']) assert.ok(home.includes('/servers/?mode=' + mode));
+  assert.doesNotMatch(home, /id="(?:server-list|register-form|stats|community|docs|releases|resources|about)"|VODKA Online guide|Live servers/);
+  assert.match(pages[1], /id="server-list"/);
+  assert.match(pages[2], /id="register-form"/);
+  assert.match(pages[3], /VODKA Online guide/);
+  assert.match(pages[4], /Join Discord/);
+  assert.match(pages[7], /id="player-count"/);
+  assert.match(pages[1], /value="racing"/);
+  assert.match(pages[2], /value="racing"/);
+  assert.doesNotMatch(pages[1] + pages[2], /value="other"/);
   const script = await readFile(new URL('../docs/assets/js/vodka-online.js', import.meta.url), 'utf8');
-  assert.match(page, /data-fluxer-account/);
-  assert.match(page, /data-fluxer-login/);
-  assert.match(page, /id="server-list"/);
-  assert.match(page, /id="register-form"/);
-  assert.match(page, /vodka-online-icon\.webp/);
-  for (const anchor of ["#community", "#releases", "#resources", "#stats", "#about"]) assert.ok(page.includes(`href="${anchor}"`));
-  assert.match(page, /href="#docs">Docs<\/a>/);
-  assert.match(page, /<details class="more">/);
   assert.match(script, /\/api\/vodka\/fluxer\/servers/);
-  assert.doesNotMatch(page, /https:\/\/fastermp\.app/);
 });
 
 test('each login gets new state and S256 challenge, with no secret in the URL', async () => {
@@ -120,7 +132,7 @@ test('directory requires sign-in and restricts listing ownership', async () => {
     method: 'POST', body: JSON.stringify(payload),
   }));
   const created = await act({ action: 'create', owner: 'owner', body: {
-    name: 'Test server', host: 'server.example.com', port: 30120, capacity: 32, mode: 'freeroam',
+    name: 'Test server', host: 'server.example.com', port: 30120, capacity: 32, mode: 'racing',
   } });
   assert.equal(created.status, 201);
   const { server, heartbeatToken } = await created.json();
@@ -129,6 +141,9 @@ test('directory requires sign-in and restricts listing ownership', async () => {
   assert.equal((await act({ action: 'heartbeat', id: server.id, token: heartbeatToken, body: { players: 2 } })).status, 200);
   const publicList = await (await act({ action: 'list' })).json();
   assert.equal(publicList.servers[0].players, 2);
+  assert.equal(publicList.servers[0].mode, 'racing');
+  const invalid = await act({ action: 'create', owner: 'owner', body: { name: 'Other', host: 'other.example.com', port: 30120, capacity: 32, mode: 'other' } });
+  assert.equal(invalid.status, 400);
   assert.equal(publicList.servers[0].tokenHash, undefined);
   assert.equal((await act({ action: 'delete', id: server.id, owner: 'other' })).status, 403);
   assert.equal((await act({ action: 'delete', id: server.id, owner: 'owner' })).status, 200);

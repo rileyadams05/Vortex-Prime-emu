@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10100f">
+<meta name="description" content="Explore VODKA Online multiplayer servers and publish your own dedicated server.">
+<title>Hosting | VODKA Online</title>
+<link rel="icon" type="image/webp" href="/assets/images/vodka-online-icon.webp">
+<link rel="stylesheet" href="/assets/css/fluxer-account.css">
+<link rel="stylesheet" href="/assets/css/vodka-online.css">
+</head>
+<body>
+<header class="top"><div class="shell nav">
+<a class="brand" href="/vodka/online/"><img class="mark" src="/assets/images/vodka-online-icon.webp" alt=""> VODKA <small>ONLINE</small></a>
+<nav aria-label="Main navigation">
+<a href="/vodka/online/">Home</a><a href="/vodka/online/servers/">Servers</a><a class="active" aria-current="page" href="/vodka/online/hosting/">Hosting</a><a href="/vodka/online/docs/">Docs</a><a href="/vodka/online/community/">Community</a>
+<details class="more"><summary>More <span aria-hidden="true">⌄</span></summary><div class="more-menu">
+<a href="/vodka/online/release-notes/"><span aria-hidden="true">▤</span> Release notes</a><a href="/vodka/online/resources/"><span aria-hidden="true">◇</span> Resources</a><a href="/vodka/online/player-stats/"><span aria-hidden="true">↗</span> Player stats</a><a href="/vodka/online/about/"><span aria-hidden="true">ⓘ</span> About VODKA Online</a></div></details>
+</nav>
+<div class="fluxer-account" data-fluxer-account>
+<button class="fluxer-account__toggle" type="button" data-fluxer-toggle aria-label="Account" aria-expanded="false" aria-haspopup="menu"><span class="fluxer-account__guest" data-fluxer-guest aria-hidden="true">◎</span><img class="fluxer-account__avatar" data-fluxer-avatar alt="" hidden><span class="fluxer-account__name" data-fluxer-name>Account</span><span aria-hidden="true">⌄</span></button>
+<div class="fluxer-account__menu" data-fluxer-menu role="menu" hidden><a href="/api/vodka/fluxer/login" data-fluxer-login role="menuitem">Log in with Fluxer</a><button type="button" data-fluxer-logout role="menuitem" hidden>Log out</button><p data-fluxer-error role="alert" hidden></p></div>
+</div>
+</div></header>
+<main class="shell page-shell" data-page="hosting">
+<section id="hosting" class="section panel">
+<div class="eyebrow">COMMUNITY HOSTING</div><h1 class="page-title">Host a dedicated server</h1>
+<p>Run the VODKA dedicated server on your PC or hosting provider. Enable public listing in the server configuration and connect it to this directory.</p>
+<div class="actions"><button class="primary" id="register-toggle" type="button" aria-expanded="false">Create listing</button><a class="secondary" href="/vodka/online/docs/">Hosting guide</a></div>
+<form id="register-form" hidden>
+<label>Server name <input name="name" maxlength="64" required></label>
+<label>Public host or IP <input name="host" maxlength="253" required placeholder="server.example.com"></label>
+<label>UDP port <input name="port" type="number" min="1" max="65535" value="30120" required></label>
+<label>Game mode <select name="mode"><option value="freeroam">Freeroam</option><option value="roleplay">Roleplay</option><option value="racing">Racing</option></select></label>
+<label>Description <input name="description" maxlength="240"></label>
+<label>Maximum players <input name="capacity" type="number" min="1" max="65535" value="32" required></label>
+<button class="primary" type="submit">Create listing</button>
+</form>
+<p id="form-status" role="status" class="muted"></p>
+<div id="token-box" hidden><p>Save this heartbeat token securely. It is shown only once.</p><code id="token"></code></div>
+<div id="owned"></div>
+</section>
+</main>
+<footer><div class="shell">VODKA Online · Vortex Prime <a href="/privacy/">Privacy</a> <a href="/">Vortex Prime home</a></div></footer>
+<script src="/assets/js/fluxer-account.js" defer></script>
+<script src="/assets/js/vodka-online.js" defer></script>
+</body></html>

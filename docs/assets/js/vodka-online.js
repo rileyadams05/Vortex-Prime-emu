@@ -2,6 +2,10 @@
   const $ = id => document.getElementById(id);
   const api = '/api/vodka/fluxer/servers';
   let servers = [];
+  let directoryAvailable = false;
+  const modes = ['roleplay', 'freeroam', 'racing'];
+  const setText = (id, value) => { if ($(id)) $(id).textContent = value; };
+  const modeLabels = {roleplay:'Roleplay',freeroam:'Freeroam',racing:'Racing'};
   const element = (tag, text, className) => {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -15,6 +19,7 @@
     return data;
   }
   function render() {
+    if (!$('server-list') || !directoryAvailable) return;
     const search = $('search').value.trim().toLowerCase(), mode = $('mode').value;
     const filtered = servers.filter(s => (mode === 'all' || s.mode === mode) &&
       [s.name, s.description, s.mode].join(' ').toLowerCase().includes(search));
@@ -31,7 +36,7 @@
       const card = element('article', undefined, 'server-card');
       const info = element('div');
       info.append(element('h3', server.name), element('p', server.description || 'Community server'),
-        element('span', server.mode + ' · ' + server.players + '/' + server.capacity + ' players', 'tag'));
+        element('span', (modeLabels[server.mode] || server.mode) + ' · ' + server.players + '/' + server.capacity + ' players', 'tag'));
       const button = element('button', 'Copy address', 'secondary');
       button.type = 'button';
       button.addEventListener('click', async () => {
@@ -43,28 +48,31 @@
     }
   }
   async function refresh() {
+    if (!$('server-list') && !$('server-count') && !document.querySelector('[data-mode-count]')) return;
     try {
       const data = await request(api);
-      servers = data.servers;
-      $('server-count').textContent = servers.length;
-      $('player-count').textContent = servers.reduce((n,s) => n + s.players, 0);
-      $('directory-status').textContent = 'Online';
-      $('hero-players').textContent = servers.reduce((n,s) => n + s.players, 0) + ' players online';
-      $('hero-servers').textContent = servers.length + ' servers';
-      document.querySelectorAll('[data-mode-count]').forEach(el => { el.textContent = servers.filter(s => s.mode === el.dataset.modeCount).length + ' servers'; });
+      if (!Array.isArray(data.servers)) throw new Error('Invalid directory response');
+      servers = data.servers.filter(server => modes.includes(server.mode));
+      directoryAvailable = true;
+      setText('server-count', servers.length);
+      setText('player-count', servers.reduce((n,s) => n + s.players, 0));
+      setText('directory-status', 'Online');
+      document.querySelectorAll('[data-mode-count]').forEach(el => {
+        el.textContent = servers.filter(s => s.mode === el.dataset.modeCount).length + ' servers';
+      });
       render();
     } catch {
-      $('directory-status').textContent = 'Unavailable';
-      $('hero-players').textContent = 'Player counts unavailable';
-      $('hero-servers').textContent = 'Directory offline';
-      document.querySelectorAll('[data-mode-count]').forEach(el => { el.textContent = 'Browse servers'; });
-      $('server-count').textContent = '—';
-      $('player-count').textContent = '—';
-      $('list-status').textContent = 'The directory is unavailable. Please try again.';
-      $('server-list').replaceChildren();
+      directoryAvailable = false;
+      servers = [];
+      setText('directory-status', 'Unavailable');
+      setText('server-count', '—');
+      setText('player-count', '—');
+      setText('list-status', 'The directory is unavailable. Please try again.');
+      $('server-list')?.replaceChildren();
     }
   }
   async function mine() {
+    if (!$('owned')) return;
     try {
       const { servers: owned } = await request(api + '/mine');
       const root = $('owned');
@@ -84,9 +92,19 @@
       }
     } catch { /* Sign-in is required for owner listings. */ }
   }
-  for (const id of ['search','mode','sort']) $(id).addEventListener('input', render);
-  $('refresh').addEventListener('click', refresh);
-  $('register-toggle').addEventListener('click', async () => {
+  if ($('mode')) {
+    const selectedMode = new URLSearchParams(location.search).get('mode');
+    if (modes.includes(selectedMode)) $('mode').value = selectedMode;
+    $('mode').addEventListener('change', () => {
+      const url = new URL(location.href);
+      if ($('mode').value === 'all') url.searchParams.delete('mode');
+      else url.searchParams.set('mode', $('mode').value);
+      history.replaceState(null, '', url);
+    });
+  }
+  for (const id of ['search','mode','sort']) $(id)?.addEventListener('input', render);
+  $('refresh')?.addEventListener('click', refresh);
+  $('register-toggle')?.addEventListener('click', async () => {
     const session = await request('/api/vodka/fluxer/session').catch(() => null);
     if (!session?.connected) {
       location.assign('/api/vodka/fluxer/login');
@@ -97,7 +115,7 @@
     $('register-toggle').setAttribute('aria-expanded', String(!form.hidden));
     await mine();
   });
-  $('register-form').addEventListener('submit', async event => {
+  $('register-form')?.addEventListener('submit', async event => {
     event.preventDefault();
     const form = event.currentTarget;
     const body = Object.fromEntries(new FormData(form));
@@ -114,25 +132,17 @@
     } catch (err) { $('form-status').textContent = err.message; }
     finally { submit.disabled = false; }
   });
-  document.querySelectorAll('[data-mode]').forEach(card => card.addEventListener('click', () => {
-    $('mode').value = card.dataset.mode;
-    if ($('directory-status').textContent === 'Online') render();
-  }));
   const more = document.querySelector('.more');
   more.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { more.open = false; }));
   document.addEventListener('click', event => { if (!more.contains(event.target)) more.open = false; });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && more.open) { more.open = false; more.querySelector('summary').focus(); } });
-  function updateNav() {
-    const hash = location.hash || '#home';
-    document.querySelectorAll('.nav nav > a').forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === hash);
-      if (a.getAttribute('href') === hash) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
-    });
+  // Preserve the old fragment links with a redirect to the dedicated route.
+  if (location.pathname.replace(/\/$/, '') === '/vodka/online') {
+    const routes = {servers:'servers',hosting:'hosting',docs:'docs',community:'community',releases:'release-notes',resources:'resources',stats:'player-stats',about:'about'};
+    const route = routes[location.hash.slice(1)];
+    if (route) { location.replace('/vodka/online/' + route + '/' + location.search); return; }
   }
-  window.addEventListener('hashchange', updateNav);
-  updateNav();
   refresh();
   mine();
-  setInterval(refresh, 30000);
+  if ($('server-list') || $('server-count') || document.querySelector('[data-mode-count]')) setInterval(refresh, 30000);
 })();
