@@ -157,13 +157,13 @@ test('directory requires sign-in and restricts listing ownership', async () => {
 test('homepage uses the four supplied WebP artworks without a duplicate headline', async () => {
   const home = await readFile(new URL('../docs/vodka/online/index.html', import.meta.url), 'utf8');
   const css = await readFile(new URL('../docs/assets/css/vodka-online.css', import.meta.url), 'utf8');
-  assert.match(home, /class="hero-art" src="\/assets\/images\/vodka-online-play-your-way\.webp" alt="Play Your Way"/);
+  assert.match(home, /class="home-banner-image" src="\/assets\/images\/vodka-online-play-your-way\.webp" alt="Play Your Way"/);
   assert.doesNotMatch(home, /<h1\b|Make it yours\./i);
   assert.match(home, /href="\/vodka\/online\/servers\/">Browse servers/);
   assert.match(home, /href="\/vodka\/online\/hosting\/">Host a server/);
   assert.doesNotMatch(css, /vodka-online-modes\.webp|vodka-online-hero\.webp/);
   for (const mode of ['roleplay','freeroam','racing']) {
-    assert.ok(home.includes('data-mode="' + mode + '"><img class="mode-art" src="/assets/images/vodka-online-' + mode + '.webp"'));
+    assert.ok(home.includes('data-mode="' + mode + '"><img class="home-mode-image" src="/assets/images/vodka-online-' + mode + '.webp"'));
   }
   for (const [name, expected] of Object.entries({
     roleplay: '6ffbc7a72d7bb11326c0257280f018d0c31b36fff6ff050af5ea45e37ebfe287',
@@ -174,4 +174,16 @@ test('homepage uses the four supplied WebP artworks without a duplicate headline
     const bytes = await readFile(new URL('../docs/assets/images/vodka-online-' + name + '.webp', import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), expected, name);
   }
+});
+
+
+test('homepage layout has a fresh isolated stylesheet and responsive uncropped image sizing', async () => {
+  const home = await readFile(new URL('../docs/vodka/online/index.html', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../docs/assets/css/vodka-online-home-v2.css', import.meta.url), 'utf8');
+  assert.match(home, /href="\/assets\/css\/vodka-online-home-v2\.css"/);
+  assert.doesNotMatch(home, /class="(?:hero|mode-card|mode-grid|shell hero|shell content-shell)(?:\s|")/);
+  assert.match(css, /\.home-banner-image\s*\{[^}]*width:\s*100%;[^}]*height:\s*auto/);
+  assert.match(css, /\.home-mode-image\s*\{[^}]*width:\s*100%;[^}]*height:\s*auto/);
+  assert.match(css, /\.home-mode-grid\s*\{[^}]*repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.doesNotMatch(css, /url\(|background-image|object-fit:\s*cover/);
 });
