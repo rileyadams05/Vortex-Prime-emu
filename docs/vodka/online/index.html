@@ -1,97 +1,66 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="VODKA Online: optional FasterMP integration and Fluxer website sign-in.">
-  <meta name="theme-color" content="#09090b">
-  <title>VODKA Online | Vortex Prime EMU</title>
-  <link rel="stylesheet" href="/assets/css/fluxer-account.css">
-  <style>
-    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #09090b; color: #fafafa; }
-    * { box-sizing: border-box; }
-    body { margin: 0; line-height: 1.6; }
-    a { color: #fafafa; text-underline-offset: .16em; }
-    a:hover { color: #d4d4d8; }
-    a:focus-visible, button:focus-visible { outline: 3px solid #fafafa; outline-offset: 3px; }
-    .wrap { width: min(1060px, calc(100% - 2rem)); margin: 0 auto; }
-    header { border-bottom: 1px solid #303036; padding: 1.1rem 0; }
-    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .header-actions { display: flex; align-items: center; gap: 1.4rem; }
-    .brand { color: #fff; font-weight: 800; text-decoration: none; }
-    main { padding: 3rem 0 5rem; }
-    h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.08; margin: .5rem 0 1rem; }
-    h2 { font-size: 1.45rem; margin: 0 0 .8rem; }
-    h3 { font-size: 1.1rem; margin: 0 0 .65rem; }
-    p { color: #c4c4cc; margin: .4rem 0 1rem; }
-    .lead { font-size: 1.15rem; max-width: 750px; }
-    .status { display: inline-block; color: #fcd34d; border: 1px solid #785e23; background: #302815; border-radius: 999px; padding: .3rem .75rem; font-weight: 700; font-size: .8rem; }
-    .panel { border: 1px solid #3f3f46; border-radius: 16px; background: #18181b; padding: 1.4rem; margin: 2rem 0; }
-    .panel p:last-child { margin-bottom: 0; }
-    .guide-topic { padding: 1.25rem 0; }
-    .guide-topic + .guide-topic { border-top: 1px solid #3f3f46; }
-    .guide-topic:last-child { padding-bottom: 0; }
-    .guide-topic p:last-child { margin-bottom: 0; }
-    .guide-topic code { color: #e4e4e7; background: #27272a; border-radius: 4px; padding: .1rem .3rem; }
-    .steps { padding-left: 1.4rem; color: #c4c4cc; }
-    .steps li { margin: .85rem 0; padding-left: .2rem; }
-    footer { border-top: 1px solid #303036; padding: 2rem 0; color: #a1a1aa; font-size: .9rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10100f">
+<meta name="description" content="Explore VODKA Online multiplayer servers and publish your own dedicated server.">
+<title>VODKA Online | Vortex Prime</title>
+<link rel="stylesheet" href="/assets/css/fluxer-account.css">
+<link rel="stylesheet" href="/assets/css/vodka-online.css">
 </head>
 <body>
-  <header><div class="wrap"><a class="brand" href="/">Vortex Prime EMU</a><div class="header-actions"><div class="fluxer-account" data-fluxer-account>
-    <button class="fluxer-account__toggle" type="button" data-fluxer-toggle aria-label="Account" aria-expanded="false" aria-haspopup="menu">
-      <span class="fluxer-account__guest" data-fluxer-guest aria-hidden="true">◎</span><img class="fluxer-account__avatar" data-fluxer-avatar alt="" hidden><span class="fluxer-account__name" data-fluxer-name>Account</span><span class="fluxer-account__chevron" aria-hidden="true">⌄</span>
-    </button>
-    <div class="fluxer-account__menu" data-fluxer-menu role="menu" hidden>
-      <a href="/api/vodka/fluxer/login" data-fluxer-login role="menuitem">Log in</a>
-      <button type="button" data-fluxer-logout role="menuitem" hidden>Log out</button>
-      <p data-fluxer-error role="alert" hidden></p>
-    </div>
-  </div></div></div></header>
-  <main class="wrap">
-    <h1>VODKA Online</h1>
-    <p class="lead">VODKA Online is the planned optional launcher integration for <a href="https://fastermp.app/" target="_blank" rel="noopener noreferrer">FasterMP</a>. Players will be able to install FasterMP from VODKA, browse its live public servers and player counts, and join compatible servers from VODKA’s Online screen. FasterMP provides the multiplayer client and server network; VODKA provides the launcher experience.</p>
-    <span class="status">Launcher integration in progress</span>
-
-    <section class="panel" aria-labelledby="guide-title">
-      <h2 id="guide-title">VODKA Online and FasterMP setup guide</h2>
-      <p>Use the official FasterMP guides below for the current way to play, show a server on a website, or host one. VODKA Online is being built as an optional way to do the player steps from inside VODKA.</p>
-
-      <div class="guide-topic">
-        <h3><a href="https://fastermp.app/docs/quick-play" target="_blank" rel="noopener noreferrer">Play and find a server: FasterMP Quick Play ↗</a></h3>
-        <p>Start with FasterMP’s Quick Play guide. It links to installation help if you have not installed the client yet. Once your character has loaded, open the in-game browser with <code>F8</code> (or <code>Home</code> on some profiles). Choose Quick Play to search public servers, or select a specific server and choose Join. You can also browse the <a href="https://fastermp.app/servers" target="_blank" rel="noopener noreferrer">live public server directory</a> to inspect a server before joining.</p>
-        <p>Check a server’s access rules before joining. Some are open to guests; others may require an invite, allowlist approval, password, or Fluxer sign-in. FasterMP’s guide explains the <em>Join with Fluxer</em> option for servers that require it, plus what to check if a server does not respond or needs a different client build.</p>
-      </div>
-
-      <div class="guide-topic">
-        <h3>How VODKA Online is planned to work</h3>
-        <ol class="steps">
-          <li>Choose the optional FasterMP client in VODKA. VODKA will download it from FasterMP and verify the release before installing it.</li>
-          <li>Open VODKA’s Online screen to see FasterMP’s public servers and current player counts, then choose a compatible server.</li>
-          <li>VODKA will start the game with FasterMP enabled for that session and join the selected server. Guest servers will remain usable without Fluxer; for a server requiring Fluxer, the player will approve access for that server.</li>
-        </ol>
-        <p>Installation and server joining from VODKA are still in progress. The FasterMP Quick Play guide above covers the current player setup.</p>
-      </div>
-
-      <div class="guide-topic">
-        <h3><a href="https://fastermp.app/widgets" target="_blank" rel="noopener noreferrer">Show a server on your website: FasterMP Widgets ↗</a></h3>
-        <p>If you host or promote a public server, use FasterMP’s widget builder to find its listing, preview a live status card, and copy the embed code for your website. The card can show its current player count and a link to its server profile. Only public listings appear in the builder; check the profile before copying if servers have similar names. A private server or a server no longer listed will not have a public widget.</p>
-      </div>
-
-      <div class="guide-topic">
-        <h3><a href="https://fastermp.app/hosting" target="_blank" rel="noopener noreferrer">Create and manage a server: FasterMP Hosting ↗</a></h3>
-        <p>FasterMP’s hosting page covers Windows, Linux, Docker, Portainer, Pterodactyl, and Calagopus. Choose your platform there, download the official server build, and configure its name, player limit, UDP port, and who can join. The page can generate a <code>server.toml</code> settings file. For internet players, allow inbound UDP on your chosen port and forward that port on your router if needed.</p>
-        <p>Keep the server private for local play or friends with an invite code, or choose the public audience to list it in FasterMP’s server directory. The hosting page links to the full hosting, network, and troubleshooting guides. Server creation, configuration, and listings are handled by FasterMP and the server host.</p>
-      </div>
-
-      <div class="guide-topic">
-        <h3>FasterMP credits</h3>
-        <p>FasterMP provides the multiplayer client, public server directory, and hosting tools; independent hosts run their own servers. VODKA is an optional launcher integration. See FasterMP’s <a href="https://fastermp.app/docs" target="_blank" rel="noopener noreferrer">documentation</a> and <a href="https://fastermp.app/about" target="_blank" rel="noopener noreferrer">project credits</a>. Applicable license notices are retained when FasterMP components are distributed.</p>
-      </div>
-    </section>
-  </main>
-  <footer><div class="wrap">Vortex Prime EMU · <a href="/privacy/">Privacy information</a></div></footer>
-  <script src="/assets/js/fluxer-account.js" defer></script>
-</body>
-</html>
+<header class="top"><div class="shell nav">
+<a class="brand" href="/vodka/online/"><span class="mark">V</span> VODKA <small>ONLINE</small></a>
+<nav aria-label="Main navigation">
+<a class="active" href="#home">Home</a><a href="#servers">Servers</a><a href="#hosting">Hosting</a><a href="#docs">Documentation</a>
+</nav>
+<div class="fluxer-account" data-fluxer-account>
+<button class="fluxer-account__toggle" type="button" data-fluxer-toggle aria-label="Account" aria-expanded="false" aria-haspopup="menu"><span class="fluxer-account__guest" data-fluxer-guest aria-hidden="true">◎</span><img class="fluxer-account__avatar" data-fluxer-avatar alt="" hidden><span class="fluxer-account__name" data-fluxer-name>Account</span><span aria-hidden="true">⌄</span></button>
+<div class="fluxer-account__menu" data-fluxer-menu role="menu" hidden><a href="/api/vodka/fluxer/login" data-fluxer-login role="menuitem">Log in with Fluxer</a><button type="button" data-fluxer-logout role="menuitem" hidden>Log out</button><p data-fluxer-error role="alert" hidden></p></div>
+</div>
+</div></header>
+<main id="home" class="shell">
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow"><span class="dot"></span> VODKA MULTIPLAYER</div>
+<h1>Multiplayer.<br><em>Your world.</em></h1>
+<p>Discover community servers, play with friends and host your own dedicated world through VODKA Online.</p>
+<div class="actions"><a class="primary" href="#servers">Browse servers <span aria-hidden="true">→</span></a><a class="secondary" href="#hosting">Host a server</a></div></div>
+<div class="hero-art" aria-hidden="true"><div class="orbit one"></div><div class="orbit two"></div><div class="orbit three"></div><span class="art-mark">V</span><i class="node n1"></i><i class="node n2"></i><i class="node n3"></i></div>
+</section>
+<section class="stats" aria-label="Directory statistics"><div><span>Public servers</span><strong id="server-count">—</strong></div><div><span>Reported players</span><strong id="player-count">—</strong></div><div><span>Directory status</span><strong id="directory-status">Connecting</strong></div></section>
+<section id="servers" class="section">
+<div class="section-head"><div><div class="eyebrow">SERVER DIRECTORY</div><h2>Live servers</h2></div><button class="secondary" id="refresh" type="button">Refresh</button></div>
+<div class="filters"><label class="search"><span class="sr">Search servers</span><input id="search" type="search" placeholder="Search servers or game modes"></label>
+<label><span class="sr">Game mode</span><select id="mode"><option value="all">All modes</option><option value="roleplay">Roleplay</option><option value="freeroam">Freeroam</option><option value="other">Other</option></select></label>
+<label><span class="sr">Sort servers</span><select id="sort"><option value="players">Most players</option><option value="name">Name A–Z</option></select></label></div>
+<p id="list-status" class="muted" role="status" aria-live="polite">Loading directory…</p>
+<div id="server-list" class="server-list"></div>
+</section>
+<section id="hosting" class="section panel">
+<div class="eyebrow">COMMUNITY HOSTING</div><h2>Host a dedicated server</h2>
+<p>Run the VODKA dedicated server on your PC or hosting provider. Enable public listing in the server configuration and connect it to this directory.</p>
+<div class="actions"><button class="primary" id="register-toggle" type="button" aria-expanded="false">Create listing</button><a class="secondary" href="#docs">Hosting guide</a></div>
+<form id="register-form" hidden>
+<label>Server name <input name="name" maxlength="64" required></label>
+<label>Public host or IP <input name="host" maxlength="253" required placeholder="server.example.com"></label>
+<label>UDP port <input name="port" type="number" min="1" max="65535" value="30120" required></label>
+<label>Game mode <select name="mode"><option value="freeroam">Freeroam</option><option value="roleplay">Roleplay</option><option value="other">Other</option></select></label>
+<label>Description <input name="description" maxlength="240"></label>
+<label>Maximum players <input name="capacity" type="number" min="1" max="65535" value="32" required></label>
+<button class="primary" type="submit">Create listing</button>
+</form>
+<p id="form-status" role="status" class="muted"></p>
+<div id="token-box" hidden><p>Save this heartbeat token securely. It is shown only once.</p><code id="token"></code></div>
+<div id="owned"></div>
+</section>
+<section id="docs" class="section"><div class="eyebrow">GETTING STARTED</div><h2>VODKA Online guide</h2>
+<div class="guide"><article><h3>Play</h3><p>Enable multiplayer in VODKA’s Runtime section. Browse the server list in VODKA Online and select a compatible server.</p></article>
+<article><h3>Host</h3><p>Start the dedicated server through VODKA. Automatic router mapping is attempted where supported. Confirm internet reachability before publishing.</p></article>
+<article><h3>List your server</h3><p>Sign in with Fluxer and create a listing above. Configure your server’s directory heartbeat with the returned token. Listings expire when heartbeats stop. Player counts are reported by the host.</p></article></div>
+</section>
+</main>
+<footer><div class="shell">VODKA Online · Vortex Prime <a href="/privacy/">Privacy</a> <a href="/">Vortex Prime home</a></div></footer>
+<script src="/assets/js/fluxer-account.js" defer></script>
+<script src="/assets/js/vodka-online.js" defer></script>
+</body></html>
