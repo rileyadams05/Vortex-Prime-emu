@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
+import { readFile, access } from 'node:fs/promises';
 import test from 'node:test';
-import { makeServerToml } from '../docs/assets/js/vodka-server-config-v1.mjs';
-import vm from 'node:vm';
-import { normalizeListingDesign, createListingCard } from '../docs/assets/js/vodka-listing-design-v1.mjs';
+import { normalizeListingDesign } from '../docs/assets/js/vodka-listing-design-v1.mjs';
 import { handleVodkaFluxer } from '../cloudflare/vodka-fluxer.js';
 
 const env = {
@@ -19,37 +16,6 @@ const cookieValue = (response, name) => {
   assert.ok(entry, `Missing ${name} cookie`);
   return entry.split(';', 1)[0];
 };
-
-test('VODKA Online has separate pages, three modes and shared sign-in', async () => {
-  const readPage = (route = '') => readFile(new URL('../docs/vodka/online/' + route + 'index.html', import.meta.url), 'utf8');
-  const home = await readPage();
-  const routes = ['servers','hosting','docs','community','release-notes','resources','player-stats','about'];
-  const pages = [null, ...await Promise.all(routes.map(route => readPage(route + '/')))];
-  for (const page of pages.slice(1)) {
-    assert.doesNotMatch(page, /<a[^>]*>Home<\/a>/);
-    assert.match(page, /class="brand" href="\/vodka\/online\/servers\/"/);
-    assert.match(page, /data-fluxer-account/);
-    assert.match(page, /data-fluxer-login/);
-    assert.match(page, /vodka-online-icon\.webp/);
-    assert.equal((page.match(/class="menu-icon"/g) || []).length, 4);
-    assert.match(page, /class="menu-chevron"/);
-    assert.equal((page.match(/aria-current="page"/g) || []).length, 1);
-    for (const route of routes) assert.ok(page.includes('href="/vodka/online/' + route + '/"'));
-  }
-  assert.match(home, /vodka-online-entry-v1\.js/);
-  assert.doesNotMatch(home, /<nav|home-banner|home-mode-card/);
-  assert.match(pages[1], /id="server-list"/);
-  assert.match(pages[2], /id="register-form"/);
-  assert.match(pages[3], /VODKA Online guide/);
-  assert.match(pages[4], /official VODKA Online community is coming soon/);
-  assert.doesNotMatch(pages[4], /discord\.gg|Join Discord/i);
-  assert.match(pages[7], /id="player-count"/);
-  assert.match(pages[1], /data-server-mode="racing"/);
-  assert.match(pages[2], /value="racing"/);
-  assert.doesNotMatch(pages[1] + pages[2], /value="other"/);
-  const script = await readFile(new URL('../docs/assets/js/vodka-online-v5.mjs', import.meta.url), 'utf8');
-  assert.match(script, /\/api\/vodka\/fluxer\/servers/);
-});
 
 test('each login gets new state and S256 challenge, with no secret in the URL', async () => {
   const first = await call('api/vodka/fluxer/login');
@@ -172,102 +138,6 @@ test('directory requires sign-in and restricts listing ownership', async () => {
 });
 
 
-test('server filters use all four original WebP artworks', async () => {
-  const page = await readFile(new URL('../docs/vodka/online/servers/index.html', import.meta.url), 'utf8');
-  for (const [mode, asset] of Object.entries({all:'play-your-way',roleplay:'roleplay',freeroam:'freeroam',racing:'racing'})) {
-    assert.match(page, new RegExp('data-server-mode="' + mode + '"[^>]*><span class="server-art-frame"><img src="/assets/images/vodka-online-' + asset + '\\.webp"'));
-  }
-  for (const [name, expected] of Object.entries({
-    roleplay: '6ffbc7a72d7bb11326c0257280f018d0c31b36fff6ff050af5ea45e37ebfe287',
-    freeroam: '1c2bfb1d5800c6fa976e9d3fb7d03ea02d2bda9417ff7f39b935c1f1aae86e92',
-    racing: '234b719651936733f97c0684681cf58ffe452e7b8b63ddabe035545cd8e004e5',
-    'play-your-way': 'd9ae589bee61d0ef14bfdec03d8f89db049874e3f2624a9b202c338098be2a7b',
-  })) {
-    const bytes = await readFile(new URL('../docs/assets/images/vodka-online-' + name + '.webp', import.meta.url));
-    assert.equal(createHash('sha256').update(bytes).digest('hex'), expected, name);
-  }
-});
-
-
-test('root redirects to Servers, preserving login query and legacy links', async () => {
-  const root = await readFile(new URL('../docs/vodka/online/index.html', import.meta.url), 'utf8');
-  const script = await readFile(new URL('../docs/assets/js/vodka-online-entry-v1.js', import.meta.url), 'utf8');
-  const css = await readFile(new URL('../docs/assets/css/vodka-online-servers-v4.css', import.meta.url), 'utf8');
-  assert.match(root, /rel="canonical" href="https:\/\/vortex-prime-emu\.com\/vodka\/online\/servers\/"/);
-  for (const [hash,search,expected] of [['','?fluxer=connected','/vodka/online/servers/?fluxer=connected'],['#hosting','','/vodka/online/hosting/'],['#constructor','','/vodka/online/servers/']]) {
-    let target;
-    vm.runInNewContext(script,{location:{hash,search,replace(url){target=url;}}});
-    assert.equal(target,expected);
-  }
-  assert.match(css, /repeat\(4, minmax\(0, 1fr\)\)/);
-  assert.match(css, /object-fit: cover/);
-  assert.doesNotMatch(css, /object-fit: contain/);
-});
-
-
-test('server mode buttons and search work independently against real directory-shaped data', async () => {
-  const page = await readFile(new URL('../docs/vodka/online/servers/index.html', import.meta.url), 'utf8');
-  const hosting = await readFile(new URL('../docs/vodka/online/hosting/index.html', import.meta.url), 'utf8');
-  const script = await readFile(new URL('../docs/assets/js/vodka-online-v5.mjs', import.meta.url), 'utf8');
-  assert.doesNotMatch(page, /<select id="(?:mode|sort)"|Search servers or game modes|id="refresh"|Most players|Name A–Z/);
-  assert.match(page, /placeholder="Search by server or developer name"/);
-  assert.match(hosting, /name="developer" maxlength="64" required/);
-  function node(tag, value = '') {
-    return { tag, value, textContent: '', children: [], attributes: {}, listeners: {}, dataset: {},
-      append(...nodes) { this.children.push(...nodes); }, replaceChildren() { this.children = []; },
-      setAttribute(k,v) { this.attributes[k]=v; }, addEventListener(k,fn) { this.listeners[k]=fn; },
-      querySelectorAll() { return []; }, contains() { return false; } };
-  }
-  const modes = ['all','roleplay','freeroam','racing'].map(mode => {
-    const button = node('button'); button.dataset.serverMode = mode; return button;
-  });
-  const list = node('list'), search = node('input'), status = node('p');
-  const elements = {'server-list':list, search, 'list-status':status};
-  const records = [
-    {name:'Strait City', developer:'North Studio', mode:'roleplay', description:'Racing is fun', players:4, capacity:32},
-    {name:'Coastal Sprint', developer:'South Studio', mode:'racing', description:'North Studio fans', players:6, capacity:32},
-    {name:'Island Escape', mode:'freeroam', description:'North Studio', players:2, capacity:32},
-  ];
-  const location = new URL('https://vortex-prime-emu.com/vodka/online/servers/?mode=racing');
-  let interval;
-  const context = { URL, URLSearchParams, location, history:{replaceState(a,b,url){location.href=url.href;}},
-    document:{getElementById:id=>elements[id]||null, createElement:node,
-      querySelectorAll:q=>q==='[data-server-mode]'?modes:[], querySelector:q=>q==='.more'?node('details'):null, addEventListener(){}},
-    fetch:async()=>({ok:true,json:async()=>({servers:records})}), setInterval(fn,ms){interval=ms;}, navigator:{} };
-  vm.runInNewContext(script.replace(/^import[^\n]*\n/,''),{...context,createListingCard});
-  await new Promise(resolve=>setImmediate(resolve));
-  const names=()=>list.children.filter(n=>n.tag==='article').map(n=>n.children[0].children[0].textContent);
-  assert.deepEqual(names(),['Coastal Sprint']);
-  assert.equal(interval,30000);
-  assert.equal(modes[3].attributes['aria-pressed'],'true');
-  modes[0].listeners.click();
-  assert.equal(location.search,'');
-  assert.deepEqual(names(),['Strait City','Coastal Sprint','Island Escape']);
-  search.value='north studio'; search.listeners.input();
-  assert.deepEqual(names(),['Strait City']);
-  search.value='racing'; search.listeners.input();
-  assert.deepEqual(names(),[]);
-  search.value='coastal'; search.listeners.input();
-  assert.deepEqual(names(),['Coastal Sprint']);
-  modes[1].listeners.click();
-  assert.deepEqual(names(),[]);
-  search.value=''; search.listeners.input();
-  assert.deepEqual(names(),['Strait City']);
-  assert.equal(location.search,'?mode=roleplay');
-});
-
-
-test('Fluxer account controls are exclusive to VODKA Online, not the Vortex Prime landing page', async () => {
-  const main = await readFile(new URL('../docs/index.html', import.meta.url), 'utf8');
-  const servers = await readFile(new URL('../docs/vodka/online/servers/index.html', import.meta.url), 'utf8');
-  assert.doesNotMatch(main, /data-fluxer-|fluxer-account\.(?:css|js)|\/api\/vodka\/fluxer/);
-  assert.match(main, /href="\/vodka\/online\/"[^>]*>GTA VI online<\/a>/);
-  assert.match(servers, /data-fluxer-account/);
-  assert.match(servers, /data-fluxer-login/);
-  assert.match(servers, /fluxer-account\.js/);
-});
-
-
 test('AI design data is validated and cannot introduce HTML, script, unsafe CSS or arbitrary URLs', () => {
   const good=normalizeListingDesign({layout:'split',background:'#224466',accent:'#AABBCC',artwork:'custom',imageUrl:'https://i.imgur.com/demo.webp',tagline:'Welcome',tags:['Events','Friends']});
   assert.equal(good.accent,'#aabbcc');
@@ -282,19 +152,6 @@ test('AI design data is validated and cannot introduce HTML, script, unsafe CSS 
   ]) assert.throws(()=>normalizeListingDesign(bad));
 });
 
-test('hosting includes Windows-only config download and data-only AI file upload', async () => {
-  const page=await readFile(new URL('../docs/vodka/online/hosting/index.html',import.meta.url),'utf8');
-  assert.match(page,/id="listing-preview"/);
-  assert.match(page,/id="copy-design-prompt"/);
-  assert.match(page,/id="design-file" accept="\.json,application\/json"/);
-  assert.match(page,/id="publish-listing"/);
-  assert.match(page,/vodka-hosting-v1\.mjs/);
-  assert.match(page,/Run on Windows/);
-  assert.match(page,/Download server\.toml/);
-  assert.doesNotMatch(page,/Download Windows server|Run on Linux|id="design-layout"|id="design-json"/);
-});
-
-
 test('custom AI grid supports independent component arrangement and rejects invalid blocks',()=>{
  const design=normalizeListingDesign({columns:4,blocks:[{type:'title',span:3,align:'center'},{type:'developer',span:1,align:'right'},{type:'tags',span:4,align:'left'}],padding:24,gap:8,radius:4});
  assert.equal(design.columns,4);
@@ -304,15 +161,11 @@ test('custom AI grid supports independent component arrangement and rejects inva
  assert.throws(()=>normalizeListingDesign({...design,blocks:[{type:'html',span:1,align:'left'}]}));
 });
 
-test('server.toml uses documented settings and does not join upstream public directory',()=>{
- const data={name:'My "server"',capacity:32,port:30120,audience:'public'};
- const config=makeServerToml(data);
- assert.match(config,/who = "friends"/);
- assert.match(config,/bind = "0\.0\.0\.0:30120"/);
- assert.match(config,/max_players = 32/);
- assert.match(config,/open_port = true/);
- assert.match(config,/enabled = false/);
- assert.match(makeServerToml({...data,audience:'home'}),/open_port = false/);
- assert.throws(()=>makeServerToml({...data,port:65536}));
- assert.throws(()=>makeServerToml({...data,name:'bad\nname'}));
+
+test('VODKA Online website is retired while VODKA project remains on the homepage', async () => {
+  const page=await readFile(new URL('../docs/index.html',import.meta.url),'utf8');
+  assert.match(page,/aria-label="VODKA project"/);
+  assert.doesNotMatch(page,/\/vodka\/online\/|GTA VI online|data-fluxer-/i);
+  await assert.rejects(access(new URL('../docs/vodka/online/index.html',import.meta.url)),{code:'ENOENT'});
+  await assert.rejects(access(new URL('../docs/vodka/online/servers/index.html',import.meta.url)),{code:'ENOENT'});
 });

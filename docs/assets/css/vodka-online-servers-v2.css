@@ -1,7 +1,0 @@
-/* Server mode filters use accessible buttons, independent of text search. */
-.server-mode-filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 15px; }
-.server-mode-filter { padding: 10px 19px; border: 1px solid #393940; border-radius: 6px; background: #1b1b20; color: #c5c5cb; font: inherit; font-weight: 650; transition: background-color .15s, color .15s, border-color .15s; }
-.server-mode-filter:hover { background: #303036; color: #fff; }
-.server-mode-filter[aria-pressed="true"] { background: #e4e4e7; color: #17171b; border-color: #e4e4e7; }
-.server-developer { color: #b9b7be; font-size: .88rem; margin: 0 0 7px; }
-@media (max-width: 640px) { .server-mode-filter { flex: 1 1 42%; padding: 10px 12px; } }
